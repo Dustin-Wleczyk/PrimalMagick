@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.test.ftux;
 
+import net.minecraft.world.level.block.AbstractBedBlock;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
 import com.verdantartifice.primalmagick.common.books.BooksPM;
 import com.verdantartifice.primalmagick.common.crafting.WandTransforms;
@@ -64,7 +65,10 @@ public class FtuxTests extends AbstractBaseTest {
         // Place a bed and sleep in it
         BlockPos bedPos = new BlockPos(2, 2, 2);
         TestUtils.placeBed(helper, bedPos);
-        player.startSleepInBed(helper.absolutePos(bedPos));
+        BlockPos absoluteBedPos = helper.absolutePos(bedPos);
+        var bedState = player.level().getBlockState(absoluteBedPos);
+        var bed = (AbstractBedBlock) bedState.getBlock();
+        player.startSleepInBed(bed, bedState, bed.getBedRule(player.level(), absoluteBedPos), absoluteBedPos);
         player.stopSleeping();
         
         // Succeed once the player has been marked as having had the dream and received the dream journal

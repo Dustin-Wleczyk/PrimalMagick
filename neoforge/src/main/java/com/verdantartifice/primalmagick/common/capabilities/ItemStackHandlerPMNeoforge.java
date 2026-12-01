@@ -7,8 +7,9 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.util.Util;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.IndexModifier;
+import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
@@ -104,6 +105,9 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
         ItemStack retVal;
         try (Transaction tx = Transaction.openRoot()) {
             ItemResource resource = this.getResource(slot);
+            if (resource.isEmpty() || amount <= 0) {
+                return ItemStack.EMPTY;
+            }
             retVal = resource.toStack(this.extract(slot, resource, amount, tx));
             if (!simulate) {
                 tx.commit();
@@ -114,6 +118,9 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
 
     @Override
     public ItemStack extractItem(ItemStack stack, boolean simulate) {
+        if (stack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
         ItemStack retVal;
         try (Transaction tx = Transaction.openRoot()) {
             ItemResource resource = ItemResource.of(stack);
@@ -129,7 +136,8 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
     public boolean transactSlots(boolean simulate, List<SlotOperation> slotOperations) {
         boolean success;
         try (Transaction tx = Transaction.openRoot()) {
-            success = slotOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performSlotTransactionOperation(simulate, op, tx)));
+            // Stage every operation so later operations see earlier writes.
+            success = slotOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performSlotTransactionOperation(false, op, tx)));
             if (success && !simulate) {
                 tx.commit();
             }
@@ -155,7 +163,8 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
     public boolean transact(boolean simulate, List<HandlerOperation> handlerOperations) {
         boolean success;
         try (Transaction tx = Transaction.openRoot()) {
-            success = handlerOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performHandlerTransactionOperations(simulate, op, tx)));
+            // Stage every operation so later operations see earlier writes.
+            success = handlerOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performHandlerTransactionOperations(false, op, tx)));
             if (success && !simulate) {
                 tx.commit();
             }
@@ -185,6 +194,45 @@ public class ItemStackHandlerPMNeoforge extends ItemStacksResourceHandler implem
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
         return this.validityFuncOverride.map(f -> f.test(slot, stack)).orElseGet(() -> super.isValid(slot, ItemResource.of(stack)));
+    }
+
+    @Override
+    protected int getCapacity(int slot, ItemResource resource) {
+        int capacity = super.getCapacity(slot, resource);
+        return this.limitFuncOverride.map(limit -> Math.min(limit.apply(slot), capacity)).orElse(capacity);
+    }
+
+    // Tile recipes also insert into output slots, so only the sided capability filters external insertion.
+    private final ResourceHandler<ItemResource> externalView = new DelegatingResourceHandler<>(this) {
+        @Override
+        public boolean isValid(int slot, ItemResource resource) {
+            return resource.isEmpty() || ItemStackHandlerPMNeoforge.this.isItemValid(this.convertIndex(slot), resource.toStack());
+        }
+
+        @Override
+        public long getCapacityAsLong(int slot, ItemResource resource) {
+            return this.isValid(slot, resource) ? super.getCapacityAsLong(slot, resource) : 0;
+        }
+
+        @Override
+        public int insert(int slot, ItemResource resource, int amount, TransactionContext transaction) {
+            TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+            return this.isValid(slot, resource) ? super.insert(slot, resource, amount, transaction) : 0;
+        }
+
+        @Override
+        public int insert(ItemResource resource, int amount, TransactionContext transaction) {
+            TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+            int inserted = 0;
+            for (int slot = 0; slot < this.size() && inserted < amount; slot++) {
+                inserted += this.insert(slot, resource, amount - inserted, transaction);
+            }
+            return inserted;
+        }
+    };
+
+    public ResourceHandler<ItemResource> externalView() {
+        return this.externalView;
     }
 
     @Override

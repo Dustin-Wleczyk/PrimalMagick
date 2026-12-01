@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:marble_wall"
+        "recipes": "primalmagick:marble_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

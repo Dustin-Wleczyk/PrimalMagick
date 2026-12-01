@@ -8,7 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.phys.Vec2;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
@@ -21,7 +20,6 @@ public class DisplayInfoBuilder {
     protected boolean showToast = true;
     protected boolean announceChat = true;
     protected boolean hidden = false;
-    protected Optional<Vec2> location = Optional.empty();
     
     protected DisplayInfoBuilder(String id) {
         this.id = id;
@@ -65,10 +63,6 @@ public class DisplayInfoBuilder {
         return this;
     }
     
-    public DisplayInfoBuilder location(float x, float y) {
-        this.location = Optional.of(new Vec2(x, y));
-        return this;
-    }
     
     private void validate() {
         if (this.iconStack == null) {
@@ -86,8 +80,6 @@ public class DisplayInfoBuilder {
     
     public DisplayInfo build() {
         this.validate();
-        DisplayInfo retVal = new DisplayInfo(this.iconStack, makeTitle(this.id), makeDescription(this.id), this.background, this.type, this.showToast, this.announceChat, this.hidden);
-        this.location.ifPresent(loc -> retVal.setLocation(loc.x, loc.y));
-        return retVal;
+        return new DisplayInfo(this.iconStack, makeTitle(this.id), makeDescription(this.id), this.background, this.type, this.showToast, this.announceChat, this.hidden);
     }
 }

@@ -1,15 +1,5 @@
 {
-  "accentBlockState": {
-    "Name": "primalmagick:stained_skyglass_red",
-    "Properties": {
-      "down": "false",
-      "east": "false",
-      "north": "false",
-      "south": "false",
-      "up": "false",
-      "west": "false"
-    }
-  },
+  "accentBlockState": "primalmagick:stained_skyglass_red",
   "hiddenLootTable": "primalmagick:gameplay/empty",
   "languageId": "primalmagick:forbidden",
   "shelfLootTable": "primalmagick:gameplay/library/forbidden",

@@ -11,8 +11,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.VillagerTrade;
 
-import java.util.List;
-import java.util.Optional;
 
 public class VillagerTradesPM {
     public static final ResourceKey<VillagerTrade> LIBRARIAN_1_MYSTICAL_RELIC_FRAGMENT_EMERALD = key("librarian/1/mystical_relic_fragment_emerald");
@@ -27,23 +25,23 @@ public class VillagerTradesPM {
 
     public static void bootstrap(BootstrapContext<VillagerTrade> context) {
         register(context, LIBRARIAN_1_MYSTICAL_RELIC_FRAGMENT_EMERALD,
-                new VillagerTrade(new TradeCost(ItemsPM.MYSTICAL_RELIC_FRAGMENT.get(), 3), new ItemStackTemplate(Items.EMERALD), 12, 2, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(ItemsPM.MYSTICAL_RELIC_FRAGMENT.get(), 3), new ItemStackTemplate(Items.EMERALD), 12, 2, 0.05F).build());
         register(context, LIBRARIAN_2_EMERALD_OBSERVATION_NOTES,
-                new VillagerTrade(new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ItemsPM.OBSERVATION_NOTES.get()), 12, 5, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ItemsPM.OBSERVATION_NOTES.get()), 12, 5, 0.05F).build());
         register(context, LIBRARIAN_3_MYSTICAL_RELIC_EMERALD,
-                new VillagerTrade(new TradeCost(ItemsPM.MYSTICAL_RELIC.get(), 1), new ItemStackTemplate(Items.EMERALD, 5), 12, 20, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(ItemsPM.MYSTICAL_RELIC.get(), 1), new ItemStackTemplate(Items.EMERALD, 5), 12, 20, 0.05F).build());
         register(context, LIBRARIAN_4_EMERALD_THEORY_NOTES,
-                new VillagerTrade(new TradeCost(Items.EMERALD, 16), new ItemStackTemplate(ItemsPM.THEORY_NOTES.get()), 12, 15, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(Items.EMERALD, 16), new ItemStackTemplate(ItemsPM.THEORY_NOTES.get()), 12, 15, 0.05F).build());
         register(context, WANDERING_TRADER_EMERALD_OBSERVATION_NOTES,
-                new VillagerTrade(new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ItemsPM.OBSERVATION_NOTES.get()), 12, 5, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ItemsPM.OBSERVATION_NOTES.get()), 12, 5, 0.05F).build());
         register(context, WANDERING_TRADER_EMERALD_THEORY_NOTES,
-                new VillagerTrade(new TradeCost(Items.EMERALD, 16), new ItemStackTemplate(ItemsPM.THEORY_NOTES.get()), 12, 15, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(Items.EMERALD, 16), new ItemStackTemplate(ItemsPM.THEORY_NOTES.get()), 12, 15, 0.05F).build());
         register(context, FRIENDLY_WITCH_EMERALD_MYSTICAL_RELIC_FRAGMENT,
-                new VillagerTrade(new TradeCost(Items.EMERALD, 1), new ItemStackTemplate(ItemsPM.MYSTICAL_RELIC_FRAGMENT.get()), 12, 5, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(Items.EMERALD, 1), new ItemStackTemplate(ItemsPM.MYSTICAL_RELIC_FRAGMENT.get()), 12, 5, 0.05F).build());
         register(context, FRIENDLY_WITCH_EMERALD_BLOOD_NOTES,
-                new VillagerTrade(new TradeCost(Items.EMERALD, 4), new ItemStackTemplate(ItemsPM.BLOOD_NOTES.get()), 12, 5, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(Items.EMERALD, 4), new ItemStackTemplate(ItemsPM.BLOOD_NOTES.get()), 12, 5, 0.05F).build());
         register(context, FRIENDLY_WITCH_EMERALD_SHEEP_TOME,
-                new VillagerTrade(new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ItemsPM.SHEEP_TOME.get()), 12, 5, 0.05F, Optional.empty(), List.of()));
+                VillagerTrade.builder(new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ItemsPM.SHEEP_TOME.get()), 12, 5, 0.05F).build());
     }
 
     public static Holder.Reference<VillagerTrade> register(BootstrapContext<VillagerTrade> context, ResourceKey<VillagerTrade> resourceKey, VillagerTrade villagerTrade) {

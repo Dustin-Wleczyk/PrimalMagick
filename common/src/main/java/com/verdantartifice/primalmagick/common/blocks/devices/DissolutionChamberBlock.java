@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.devices.DissolutionChamberTileEntity;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -34,8 +33,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class DissolutionChamberBlock extends BaseEntityBlock {
-    public static final MapCodec<DissolutionChamberBlock> CODEC = simpleCodec(DissolutionChamberBlock::new);
-    
     protected static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     
     public DissolutionChamberBlock(Block.Properties properties) {
@@ -102,9 +99,4 @@ public class DissolutionChamberBlock extends BaseEntityBlock {
         level.updateNeighbourForOutputSignal(pos, this);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

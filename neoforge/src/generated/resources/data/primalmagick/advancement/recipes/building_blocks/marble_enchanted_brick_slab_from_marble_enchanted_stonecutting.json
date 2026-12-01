@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:marble_enchanted_brick_slab_from_marble_enchanted_stonecutting"
+        "recipes": "primalmagick:marble_enchanted_brick_slab_from_marble_enchanted_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

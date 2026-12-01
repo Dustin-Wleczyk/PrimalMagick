@@ -4,7 +4,7 @@ import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.loot.LootTablesPM;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.ResourceKey;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.function.BiConsumer;
 
@@ -27,19 +27,19 @@ import java.util.function.BiConsumer;
  * @author Daedalus4096
  */
 public class TreefolkBarteringLootTables extends AbstractGameplayLootTableSubProvider {
-    public TreefolkBarteringLootTables(HolderLookup.Provider registries) {
+    public TreefolkBarteringLootTables(LootTableSubProvider.Context registries) {
         super(registries, LootTablesPM::treefolkBartering);
     }
     
     @Override
     protected void addTables(BiConsumer<ResourceKey<LootTable>, Builder> writer) {
-        HolderGetter<Enchantment> enchLookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-        this.registerLootTable(writer, LootTablesPM.TREEFOLK_BARTERING, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.TREEFOLK_BARTERING_FOOD).setWeight(30))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.TREEFOLK_BARTERING_SAPLINGS).setWeight(25))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.TREEFOLK_BARTERING_SEEDS).setWeight(25))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.TREEFOLK_BARTERING_JUNK).setWeight(15))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.TREEFOLK_BARTERING_TREASURE).setWeight(5))));
+        HolderGetter<Enchantment> enchLookup = this.registries.lookup(Registries.ENCHANTMENT);
+        this.registerLootTable(writer, LootTablesPM.TREEFOLK_BARTERING, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.TREEFOLK_BARTERING_FOOD)).setWeight(30))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.TREEFOLK_BARTERING_SAPLINGS)).setWeight(25))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.TREEFOLK_BARTERING_SEEDS)).setWeight(25))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.TREEFOLK_BARTERING_JUNK)).setWeight(15))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.TREEFOLK_BARTERING_TREASURE)).setWeight(5))));
         this.registerLootTable(writer, LootTablesPM.TREEFOLK_BARTERING_FOOD, LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(LootItem.lootTableItem(Items.CARROT).setWeight(10))
                 .add(LootItem.lootTableItem(Items.POTATO).setWeight(10))

@@ -74,7 +74,7 @@ public class ArcanometerSpecialRenderer implements NoDataSpecialModelRenderer {
     private void renderScreenItem(Minecraft mc, ItemStack screenStack, PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, int overlayCoords, int outlineColor) {
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.4375D, 0.405D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F));
         poseStack.scale(0.2F, 0.2F, 0.0001F);
         ItemStackRenderState state = new ItemStackRenderState();
         mc.getItemModelResolver().updateForTopItem(state, screenStack, ItemDisplayContext.GUI, mc.level, null, 0);
@@ -90,7 +90,7 @@ public class ArcanometerSpecialRenderer implements NoDataSpecialModelRenderer {
         }
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.35D, 0.405D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F));
         poseStack.scale(scale, scale, 0.0001F);
         EntityRenderDispatcher erd = mc.getEntityRenderDispatcher();
         EntityRenderState renderState = erd.extractEntity(entity, mc.getDeltaTracker().getGameTimeDeltaPartialTick(true));

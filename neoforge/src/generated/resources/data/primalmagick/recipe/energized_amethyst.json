@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "ingredients": [
     "#c:gems/amethyst",
     "primalmagick:essence_shard_earth",

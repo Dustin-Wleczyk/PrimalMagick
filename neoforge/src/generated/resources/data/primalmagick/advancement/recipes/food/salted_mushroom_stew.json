@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_mushroom_stew"
+        "recipes": "primalmagick:salted_mushroom_stew"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

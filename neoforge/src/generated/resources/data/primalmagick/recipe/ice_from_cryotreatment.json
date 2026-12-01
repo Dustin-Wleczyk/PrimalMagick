@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "ingredients": [
     "minecraft:water_bucket",
     "primalmagick:essence_dust_sea"

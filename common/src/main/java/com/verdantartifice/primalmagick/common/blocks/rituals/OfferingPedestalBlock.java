@@ -1,6 +1,6 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.rituals.IRitualStabilizer;
 import com.verdantartifice.primalmagick.common.tiles.rituals.OfferingPedestalTileEntity;
@@ -37,8 +37,6 @@ import java.awt.Color;
  * @author Daedalus4096
  */
 public class OfferingPedestalBlock extends BaseEntityBlock implements IRitualStabilizer {
-    public static final MapCodec<OfferingPedestalBlock> CODEC = simpleCodec(OfferingPedestalBlock::new);
-    
     protected static final VoxelShape SHAPE = VoxelShapeUtils.fromModel(ResourceUtils.loc("block/offering_pedestal"));
     
     public OfferingPedestalBlock(Block.Properties properties) {
@@ -103,7 +101,7 @@ public class OfferingPedestalBlock extends BaseEntityBlock implements IRitualSta
                 ItemStack stack = pedestalTile.getItem().copy();
                 pedestalTile.removeItem();
                 if (!stack.isEmpty() && !pPlayer.getInventory().add(stack)) {
-                    pPlayer.drop(stack, false);
+                    pPlayer.drop(stack, false, Prediction.SERVER_ONLY);
                 }
                 pPlayer.getInventory().setChanged();
                 pLevel.playSound(null, pPos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
@@ -152,9 +150,4 @@ public class OfferingPedestalBlock extends BaseEntityBlock implements IRitualSta
         level.updateNeighbourForOutputSignal(pos, this);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

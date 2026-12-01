@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.util;
 
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
@@ -254,7 +255,7 @@ public class InventoryUtils {
         }
         
         if (!refundStack.isEmpty() && !player.addItem(refundStack)) {
-            ItemEntity entity = player.drop(refundStack, false);
+            ItemEntity entity = player.drop(refundStack, false, Prediction.SERVER_ONLY);
             if (entity != null) {
                 entity.setNoPickUpDelay();
                 entity.setTarget(player.getUUID());

@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.loot.modifiers;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -31,7 +33,7 @@ public class RelicFragmentsModifier extends LootModifier {
     protected final int minCount;
     protected final int maxCount;
 
-    public RelicFragmentsModifier(LootItemCondition[] conditionsIn, int priority, TagKey<EntityType<?>> targetTag, int minCount, int maxCount) {
+    public RelicFragmentsModifier(Optional<Holder<LootItemCondition>> conditionsIn, int priority, TagKey<EntityType<?>> targetTag, int minCount, int maxCount) {
         super(conditionsIn, priority);
         this.targetTag = targetTag;
         this.minCount = minCount;

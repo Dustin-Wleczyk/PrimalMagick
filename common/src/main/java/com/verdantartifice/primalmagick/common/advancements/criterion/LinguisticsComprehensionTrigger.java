@@ -4,12 +4,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -27,10 +27,10 @@ public class LinguisticsComprehensionTrigger extends SimpleCriterionTrigger<Ling
         this.trigger(player, triggerInstance -> triggerInstance.matches(language, value));
     }
     
-    public static record TriggerInstance(Optional<ContextAwarePredicate> player, ResourceKey<BookLanguage> language, int threshold) implements SimpleCriterionTrigger.SimpleInstance {
+    public static record TriggerInstance(Optional<Holder<LootItemCondition>> player, ResourceKey<BookLanguage> language, int threshold) implements SimpleCriterionTrigger.SimpleInstance {
         public static Codec<LinguisticsComprehensionTrigger.TriggerInstance> codec() {
             return RecordCodecBuilder.create(instance -> instance.group(
-                    EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(LinguisticsComprehensionTrigger.TriggerInstance::player), 
+                    LootItemCondition.CODEC.optionalFieldOf("player").forGetter(LinguisticsComprehensionTrigger.TriggerInstance::player),
                     ResourceKey.codec(RegistryKeysPM.BOOK_LANGUAGES).fieldOf("language").forGetter(LinguisticsComprehensionTrigger.TriggerInstance::language),
                     Codec.INT.fieldOf("threshold").forGetter(LinguisticsComprehensionTrigger.TriggerInstance::threshold)
                 ).apply(instance, LinguisticsComprehensionTrigger.TriggerInstance::new));
@@ -44,7 +44,7 @@ public class LinguisticsComprehensionTrigger extends SimpleCriterionTrigger<Ling
             return this.language.equals(language) && value >= this.threshold;
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
            return this.player;
         }
     }

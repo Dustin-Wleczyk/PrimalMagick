@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class SetSpellNamePacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("set_spell_name");
+    public static final CustomPacketPayload.Type<SetSpellNamePacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SetSpellNamePacket> STREAM_CODEC = StreamCodec.ofMember(SetSpellNamePacket::encode, SetSpellNamePacket::decode);
 
     protected final int windowId;
@@ -27,8 +28,9 @@ public class SetSpellNamePacket implements IMessageToServer {
         this.name = name;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SetSpellNamePacket> type() {
+        return TYPE;
     }
 
     public static void encode(SetSpellNamePacket message, RegistryFriendlyByteBuf buf) {

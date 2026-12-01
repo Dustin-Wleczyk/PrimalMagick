@@ -2,11 +2,11 @@ package com.verdantartifice.primalmagick.common.advancements.criterion;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -25,9 +25,9 @@ public class ManaNetworkRouteLengthTrigger extends SimpleCriterionTrigger<ManaNe
         this.trigger(player, triggerInstance -> triggerInstance.matches(dist));
     }
 
-    public record TriggerInstance(Optional<ContextAwarePredicate> player, double threshold) implements SimpleCriterionTrigger.SimpleInstance {
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, double threshold) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<ManaNetworkRouteLengthTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(ManaNetworkRouteLengthTrigger.TriggerInstance::player),
+                LootItemCondition.CODEC.optionalFieldOf("player").forGetter(ManaNetworkRouteLengthTrigger.TriggerInstance::player),
                 Codec.DOUBLE.fieldOf("threshold").forGetter(ManaNetworkRouteLengthTrigger.TriggerInstance::threshold)
             ).apply(instance, ManaNetworkRouteLengthTrigger.TriggerInstance::new));
 
@@ -39,7 +39,7 @@ public class ManaNetworkRouteLengthTrigger extends SimpleCriterionTrigger<ManaNe
             return value >= this.threshold;
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
             return this.player;
         }
     }

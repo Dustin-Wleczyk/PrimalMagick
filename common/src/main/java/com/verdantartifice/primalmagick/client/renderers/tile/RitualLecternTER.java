@@ -55,10 +55,13 @@ public class RitualLecternTER implements BlockEntityRenderer<RitualLecternTileEn
         if (renderState.hasBook) {
             poseStack.pushPose();
             poseStack.translate(0.5F, 1.0625F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-renderState.yRot));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(67.5F));
+            poseStack.rotate(Axis.YP.rotationDegrees(-renderState.yRot));
+            poseStack.rotate(Axis.ZP.rotationDegrees(67.5F));
             poseStack.translate(0.0F, -0.125F, 0.0F);
-            submitNodeCollector.submitModel(this.bookModel, BOOK_STATE, poseStack, renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, EnchantTableRenderer.BOOK_TEXTURE, this.sprites, 0, renderState.breakProgress);
+            submitNodeCollector.submitModel(this.bookModel, BOOK_STATE, poseStack, renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, EnchantTableRenderer.BOOK_TEXTURE, this.sprites, 0);
+            if (renderState.breakProgress != null) {
+                submitNodeCollector.order(1).submitCrumblingOverlay(this.bookModel, BOOK_STATE, poseStack, EnchantTableRenderer.BOOK_TEXTURE.renderType(this.bookModel.renderType()), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, renderState.breakProgress);
+            }
             poseStack.popPose();
         }
     }

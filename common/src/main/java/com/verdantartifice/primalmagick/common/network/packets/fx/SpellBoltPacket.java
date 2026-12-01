@@ -19,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public class SpellBoltPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("spell_bolt");
+    public static final CustomPacketPayload.Type<SpellBoltPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SpellBoltPacket> STREAM_CODEC = StreamCodec.composite(
             Vec3.STREAM_CODEC, p -> p.source,
             Vec3.STREAM_CODEC, p -> p.target,
@@ -39,8 +40,9 @@ public class SpellBoltPacket implements IMessageToClient {
         this(Vec3.atCenterOf(source), Vec3.atCenterOf(target), color);
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SpellBoltPacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<SpellBoltPacket> ctx) {

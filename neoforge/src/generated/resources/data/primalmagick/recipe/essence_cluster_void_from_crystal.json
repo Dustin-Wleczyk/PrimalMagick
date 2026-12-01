@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "expertiseGroup": "primalmagick:essence_cluster",
   "group": "essence_cluster",
   "key": {

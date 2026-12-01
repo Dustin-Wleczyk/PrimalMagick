@@ -6,6 +6,7 @@ import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.apache.logging.log4j.LogManager;
@@ -27,20 +28,15 @@ public class UpdateAffinitiesConfigPacketNeoforge implements CustomPacketPayload
         this.affinities = new ArrayList<>(affinities);
     }
 
+    private static final StreamCodec<FriendlyByteBuf, List<AbstractAffinity<?, ?>>> AFFINITIES_CODEC =
+            AbstractAffinity.dispatchStreamCodec().apply(ByteBufCodecs.list());
+
     public static void encode(UpdateAffinitiesConfigPacketNeoforge message, FriendlyByteBuf buf) {
-        buf.writeCollection(message.affinities, UpdateAffinitiesConfigPacketNeoforge::toNetwork);
+        AFFINITIES_CODEC.encode(buf, message.affinities);
     }
 
     public static UpdateAffinitiesConfigPacketNeoforge decode(FriendlyByteBuf buf) {
-        return new UpdateAffinitiesConfigPacketNeoforge(buf.readList(UpdateAffinitiesConfigPacketNeoforge::fromNetwork));
-    }
-
-    public static AbstractAffinity<?, ?> fromNetwork(FriendlyByteBuf buf) {
-        return AbstractAffinity.dispatchStreamCodec().decode(buf);
-    }
-
-    public static void toNetwork(FriendlyByteBuf buf, AbstractAffinity<?, ?> affinity) {
-        AbstractAffinity.dispatchStreamCodec().encode(buf, affinity);
+        return new UpdateAffinitiesConfigPacketNeoforge(AFFINITIES_CODEC.decode(buf));
     }
 
     @Override
@@ -52,13 +48,10 @@ public class UpdateAffinitiesConfigPacketNeoforge implements CustomPacketPayload
     public static void onMessage(final UpdateAffinitiesConfigPacketNeoforge message, final IPayloadContext context) {
         context.enqueueWork(() -> {
             AffinityManager.getOrCreateInstance().replaceAffinities(message.affinities);
-        }).exceptionally(e -> {
-            LOGGER.error("Config task failed to replace affinity data");
-            context.disconnect(Component.literal("Config task failed to replace affinity data"));   // TODO Localize
+        }).thenRun(() -> context.reply(AcknowledgeAffinitiesConfigPacketNeoforge.INSTANCE)).exceptionally(e -> {
+            LOGGER.error("Config task failed to replace affinity data", e);
+            context.disconnect(Component.literal("Config task failed to replace affinity data"));
             return null;
-        }).thenAccept($ -> {
-            // Reply with acknowledgement
-            context.reply(AcknowledgeAffinitiesConfigPacketNeoforge.INSTANCE);
         });
     }
 }

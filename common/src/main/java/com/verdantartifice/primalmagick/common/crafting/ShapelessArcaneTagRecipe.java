@@ -14,6 +14,7 @@ import com.verdantartifice.primalmagick.common.sources.SourceList;
 import com.verdantartifice.primalmagick.common.util.ItemUtils;
 import com.verdantartifice.primalmagick.common.util.StreamCodecUtils;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -129,7 +130,7 @@ public class ShapelessArcaneTagRecipe extends NormalArcaneCraftingRecipe {
         return List.of(
                 new ShapelessArcaneCraftingRecipeDisplay(
                         this.ingredients.stream().map(Ingredient::display).toList(),
-                        new SlotDisplay.TagSlotDisplay(this.resultTag), // FIXME Does this need a custom display to show count?
+                        BuiltInRegistries.ITEM.get(this.resultTag).<SlotDisplay>map(SlotDisplay.TagSlotDisplay::new).orElse(SlotDisplay.Empty.INSTANCE), // FIXME Does this need a custom display to show count?
                         this.manaCosts,
                         this.requirement,
                         new ExpertiseRecipeDisplay(this),

@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "ingredients": [
     "minecraft:magma_cream",
     "primalmagick:essence_dust_sea"

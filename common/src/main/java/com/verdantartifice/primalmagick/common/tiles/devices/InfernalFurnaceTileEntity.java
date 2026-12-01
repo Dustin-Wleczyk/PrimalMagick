@@ -47,7 +47,6 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
@@ -236,7 +235,7 @@ public abstract class InfernalFurnaceTileEntity extends AbstractTileSidedInvento
             
             // Handle supercharge burn
             if (!entity.isSupercharged() && fuelPopulated && canBurn(recipeHolder, entity, furnaceMaxStackSize)) {
-                entity.superchargeTimeTotal = entity.getSuperchargeDuration(fuelStack, serverLevel.fuelValues());
+                entity.superchargeTimeTotal = entity.getSuperchargeDuration(fuelStack, serverLevel);
                 entity.superchargeTime = entity.superchargeTimeTotal;
                 if (entity.isSupercharged()) {
                     shouldMarkDirty = true;
@@ -330,12 +329,12 @@ public abstract class InfernalFurnaceTileEntity extends AbstractTileSidedInvento
         }
     }
     
-    protected int getSuperchargeDuration(ItemStack pFuel, FuelValues fuelValues) {
+    protected int getSuperchargeDuration(ItemStack pFuel, ServerLevel level) {
         if (pFuel.isEmpty()) {
             return 0;
         } else {
             // Shorten based on speed boost
-            return Services.EVENTS.getBurnTime(pFuel, RecipeType.SMELTING, fuelValues) / SUPERCHARGE_MULTIPLIER;
+            return this.getCookingFuelDuration(level, pFuel, this.getItem(INPUT_INV_INDEX, 0), this.getItem(OUTPUT_INV_INDEX, 0)) / SUPERCHARGE_MULTIPLIER;
         }
     }
 

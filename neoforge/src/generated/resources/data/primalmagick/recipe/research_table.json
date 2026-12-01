@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "ingredients": [
     "primalmagick:wood_table",
     "minecraft:book",

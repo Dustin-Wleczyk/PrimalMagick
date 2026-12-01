@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.datagen.loot_tables;
 
+import net.minecraft.core.registries.Registries;
 import com.verdantartifice.primalmagick.common.books.BookDefinition;
 import com.verdantartifice.primalmagick.common.books.BookLanguage;
 import com.verdantartifice.primalmagick.common.books.BookLanguagesPM;
@@ -10,7 +11,7 @@ import com.verdantartifice.primalmagick.common.items.books.StaticBookItem;
 import com.verdantartifice.primalmagick.common.loot.LootTablesPM;
 import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
@@ -26,8 +27,7 @@ import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
@@ -38,67 +38,67 @@ import java.util.function.Supplier;
  * @author Daedalus4096
  */
 public class LibraryLootTables extends AbstractGameplayLootTableSubProvider {
-    public LibraryLootTables(HolderLookup.Provider registries) {
+    public LibraryLootTables(LootTableSubProvider.Context registries) {
         super(registries, LootTablesPM::library);
     }
     
     @Override
     protected void addTables(BiConsumer<ResourceKey<LootTable>, Builder> writer) {
         // Register top level loot tables
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_EARTH, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(6F))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_EARTH).setWeight(40))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SKY).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SUN).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_TRADE).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN).setWeight(10))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_HALLOWED).setWeight(5))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_EARTH, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(6))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_EARTH)).setWeight(40))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SKY)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SUN)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_TRADE)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN)).setWeight(10))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_HALLOWED)).setWeight(5))
                 .add(EmptyLootItem.emptyItem().setWeight(40))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_SEA, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(6F))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SEA).setWeight(40))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SKY).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_MOON).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_TRADE).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN).setWeight(10))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_HALLOWED).setWeight(5))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_SEA, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(6))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SEA)).setWeight(40))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SKY)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_MOON)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_TRADE)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN)).setWeight(10))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_HALLOWED)).setWeight(5))
                 .add(EmptyLootItem.emptyItem().setWeight(40))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_SKY, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(6F))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SKY).setWeight(40))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_EARTH).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SEA).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_TRADE).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN).setWeight(10))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_HALLOWED).setWeight(5))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_SKY, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(6))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SKY)).setWeight(40))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_EARTH)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SEA)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_TRADE)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN)).setWeight(10))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_HALLOWED)).setWeight(5))
                 .add(EmptyLootItem.emptyItem().setWeight(40))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_SUN, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(6F))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SUN).setWeight(40))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_MOON).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_EARTH).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_TRADE).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN).setWeight(10))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_HALLOWED).setWeight(5))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_SUN, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(6))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SUN)).setWeight(40))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_MOON)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_EARTH)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_TRADE)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN)).setWeight(10))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_HALLOWED)).setWeight(5))
                 .add(EmptyLootItem.emptyItem().setWeight(40))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_MOON, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(6F))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_MOON).setWeight(40))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SUN).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_SEA).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_TRADE).setWeight(20))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN).setWeight(10))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_HALLOWED).setWeight(5))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_MOON, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(6))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_MOON)).setWeight(40))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SUN)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_SEA)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_TRADE)).setWeight(20))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN)).setWeight(10))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_HALLOWED)).setWeight(5))
                 .add(EmptyLootItem.emptyItem().setWeight(40))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_FORBIDDEN, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(6F))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_TRADE).setWeight(5))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN).setWeight(40))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_HALLOWED).setWeight(20))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_FORBIDDEN, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(6))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_TRADE)).setWeight(5))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN)).setWeight(40))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_HALLOWED)).setWeight(20))
                 .add(EmptyLootItem.emptyItem().setWeight(20))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_WELCOME, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_WELCOME, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(autoTranslatingBook(this.registries, BooksPM.WELCOME))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_WARNING, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_WARNING, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(autoTranslatingBook(this.registries, BooksPM.WARNING))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_HIDDEN, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(UniformGenerator.between(5F, 10F))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_TRADE).setWeight(5))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN).setWeight(40))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CULTURE_HALLOWED).setWeight(20))));
-        this.registerLootTable(writer, LootTablesPM.LIBRARY_ARCHAEOLOGY, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F))
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_HIDDEN, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.between(5, 10))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_TRADE)).setWeight(5))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_FORBIDDEN)).setWeight(40))
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CULTURE_HALLOWED)).setWeight(20))));
+        this.registerLootTable(writer, LootTablesPM.LIBRARY_ARCHAEOLOGY, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_EPIC_EARTH, BookLanguagesPM.EARTH, 1))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_EPIC_SEA, BookLanguagesPM.SEA, 1))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_EPIC_SKY, BookLanguagesPM.SKY, 1))
@@ -113,42 +113,42 @@ public class LibraryLootTables extends AbstractGameplayLootTableSubProvider {
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_COMMON, BookLanguagesPM.EARTH, 12))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_UNCOMMON, BookLanguagesPM.EARTH, 6))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_RARE, BookLanguagesPM.EARTH, 2))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CATALOG_TREASURE).setWeight(1))));
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CATALOG_TREASURE)).setWeight(1))));
         this.registerLootTable(writer, LootTablesPM.LIBRARY_CULTURE_SEA, LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_COMMON, BookLanguagesPM.SEA, 12))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_UNCOMMON, BookLanguagesPM.SEA, 6))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_RARE, BookLanguagesPM.SEA, 2))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CATALOG_TREASURE).setWeight(1))));
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CATALOG_TREASURE)).setWeight(1))));
         this.registerLootTable(writer, LootTablesPM.LIBRARY_CULTURE_SKY, LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_COMMON, BookLanguagesPM.SKY, 12))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_UNCOMMON, BookLanguagesPM.SKY, 6))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_RARE, BookLanguagesPM.SKY, 2))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CATALOG_TREASURE).setWeight(1))));
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CATALOG_TREASURE)).setWeight(1))));
         this.registerLootTable(writer, LootTablesPM.LIBRARY_CULTURE_SUN, LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_COMMON, BookLanguagesPM.SUN, 12))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_UNCOMMON, BookLanguagesPM.SUN, 6))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_RARE, BookLanguagesPM.SUN, 2))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CATALOG_TREASURE).setWeight(1))));
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CATALOG_TREASURE)).setWeight(1))));
         this.registerLootTable(writer, LootTablesPM.LIBRARY_CULTURE_MOON, LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_COMMON, BookLanguagesPM.MOON, 12))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_UNCOMMON, BookLanguagesPM.MOON, 6))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_RARE, BookLanguagesPM.MOON, 2))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CATALOG_TREASURE).setWeight(1))));
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CATALOG_TREASURE)).setWeight(1))));
         this.registerLootTable(writer, LootTablesPM.LIBRARY_CULTURE_TRADE, LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_COMMON, BookLanguagesPM.TRADE, 12))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_UNCOMMON, BookLanguagesPM.TRADE, 6))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_RARE, BookLanguagesPM.TRADE, 2))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CATALOG_TREASURE).setWeight(1))));
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CATALOG_TREASURE)).setWeight(1))));
         this.registerLootTable(writer, LootTablesPM.LIBRARY_CULTURE_FORBIDDEN, LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_COMMON, BookLanguagesPM.FORBIDDEN, 6))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_UNCOMMON, BookLanguagesPM.FORBIDDEN, 10))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_RARE, BookLanguagesPM.FORBIDDEN, 4))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CATALOG_TREASURE).setWeight(1))));
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CATALOG_TREASURE)).setWeight(1))));
         this.registerLootTable(writer, LootTablesPM.LIBRARY_CULTURE_HALLOWED, LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_COMMON, BookLanguagesPM.HALLOWED, 4))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_UNCOMMON, BookLanguagesPM.HALLOWED, 6))
                 .add(catalog(this.registries, LootTablesPM.LIBRARY_CATALOG_RARE, BookLanguagesPM.HALLOWED, 10))
-                .add(NestedLootTable.lootTableReference(LootTablesPM.LIBRARY_CATALOG_TREASURE).setWeight(1))));
+                .add(NestedLootTable.lootTableReference(this.registries.lookup(Registries.LOOT_TABLE).getOrThrow(LootTablesPM.LIBRARY_CATALOG_TREASURE)).setWeight(1))));
 
         // Register common catalog loot table
         LootPool.Builder commonPool = LootPool.lootPool()
@@ -236,26 +236,26 @@ public class LibraryLootTables extends AbstractGameplayLootTableSubProvider {
         // Generate treasure catalog loot table
         // FIXME Figure out why serialization can't find the mod's "enchantable" item tags
         LootPool.Builder enchPool = LootPool.lootPool();
-//        var enchLookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+//        var enchLookup = this.registries.lookup(Registries.ENCHANTMENT);
 //        enchLookup.listElements().filter(enchRef -> enchRef.key().identifier().getNamespace().equals(Constants.MOD_ID)).forEach(enchRef -> {
 //            enchPool.add(enchantedBook(enchRef));
 //        });
         this.registerLootTable(writer, LootTablesPM.LIBRARY_CATALOG_TREASURE, LootTable.lootTable().withPool(enchPool));
     }
     
-    protected static LootPoolEntryContainer.Builder<?> catalog(HolderLookup.Provider registries, ResourceKey<LootTable> lootTable, ResourceKey<BookLanguage> languageKey, int weight) {
-        Holder<BookLanguage> langHolder = registries.lookupOrThrow(RegistryKeysPM.BOOK_LANGUAGES).getOrThrow(languageKey);
-        return NestedLootTable.lootTableReference(lootTable).setWeight(weight).apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_LANGUAGE.get(), langHolder));
+    protected static LootPoolEntryContainer.Builder<?> catalog(LootTableSubProvider.Context registries, ResourceKey<LootTable> lootTable, ResourceKey<BookLanguage> languageKey, int weight) {
+        Holder<BookLanguage> langHolder = registries.lookup(RegistryKeysPM.BOOK_LANGUAGES).getOrThrow(languageKey);
+        return NestedLootTable.lootTableReference(registries.lookup(Registries.LOOT_TABLE).getOrThrow(lootTable)).setWeight(weight).apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_LANGUAGE.get(), langHolder));
     }
     
-    protected static LootPoolEntryContainer.Builder<?> book(HolderLookup.Provider registries, ResourceKey<BookDefinition> bookDefKey, Rarity rarity, int weight) {
+    protected static LootPoolEntryContainer.Builder<?> book(LootTableSubProvider.Context registries, ResourceKey<BookDefinition> bookDefKey, Rarity rarity, int weight) {
         Supplier<StaticBookItem> itemSupplier = switch (rarity) {
             case UNCOMMON -> ItemsPM.STATIC_BOOK_UNCOMMON;
             case RARE -> ItemsPM.STATIC_BOOK_RARE;
             case EPIC -> ItemsPM.STATIC_TABLET;
             default -> ItemsPM.STATIC_BOOK;
         };
-        Holder<BookDefinition> bookHolder = registries.lookupOrThrow(RegistryKeysPM.BOOKS).getOrThrow(bookDefKey);
+        Holder<BookDefinition> bookHolder = registries.lookup(RegistryKeysPM.BOOKS).getOrThrow(bookDefKey);
         return LootItem.lootTableItem(itemSupplier.get()).setWeight(weight).apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_DEFINITION.get(), bookHolder));
     }
     
@@ -263,9 +263,9 @@ public class LibraryLootTables extends AbstractGameplayLootTableSubProvider {
         return LootItem.lootTableItem(Items.BOOK).setWeight(ench.value().definition().weight()).apply(new EnchantRandomlyFunction.Builder().withEnchantment(ench));
     }
     
-    protected static LootPoolEntryContainer.Builder<?> autoTranslatingBook(HolderLookup.Provider registries, ResourceKey<BookDefinition> bookKey) {
-        Holder<BookDefinition> bookHolder = registries.lookupOrThrow(RegistryKeysPM.BOOKS).getOrThrow(bookKey);
-        Holder<BookLanguage> langHolder = registries.lookupOrThrow(RegistryKeysPM.BOOK_LANGUAGES).getOrThrow(BookLanguagesPM.BABELTONGUE);
+    protected static LootPoolEntryContainer.Builder<?> autoTranslatingBook(LootTableSubProvider.Context registries, ResourceKey<BookDefinition> bookKey) {
+        Holder<BookDefinition> bookHolder = registries.lookup(RegistryKeysPM.BOOKS).getOrThrow(bookKey);
+        Holder<BookLanguage> langHolder = registries.lookup(RegistryKeysPM.BOOK_LANGUAGES).getOrThrow(BookLanguagesPM.BABELTONGUE);
         return LootItem.lootTableItem(ItemsPM.STATIC_BOOK.get()).setWeight(1).apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_LANGUAGE.get(), langHolder))
                 .apply(SetComponentsFunction.setComponent(DataComponentsPM.BOOK_DEFINITION.get(), bookHolder));
     }

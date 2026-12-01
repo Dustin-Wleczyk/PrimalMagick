@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:hallowood_stairs"
+        "recipes": "primalmagick:hallowood_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

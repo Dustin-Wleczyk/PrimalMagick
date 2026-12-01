@@ -24,7 +24,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -330,7 +330,7 @@ public class AttunementTests extends AbstractBaseTest {
         var player = makeMockServerPlayer(helper, true);
 
         // Create a test target
-        var target = helper.spawnWithNoFreeWill(EntityType.COW, player.position());
+        var target = helper.spawnWithNoFreeWill(EntityTypes.COW, player.position());
 
         // Confirm that bleeding is not inflicted upon the target without player attunement
         MutableFloat damage1 = new MutableFloat(2F);
@@ -356,7 +356,7 @@ public class AttunementTests extends AbstractBaseTest {
         player.setHealth(startHealth);
 
         // Create a test target
-        var target = helper.spawnWithNoFreeWill(EntityType.COW, player.position());
+        var target = helper.spawnWithNoFreeWill(EntityTypes.COW, player.position());
 
         // Confirm that the player is not healed without attunement
         MutableFloat damage1 = new MutableFloat(12F);   // Do enough damage to force the RNG
@@ -384,8 +384,8 @@ public class AttunementTests extends AbstractBaseTest {
         var player = makeMockServerPlayer(helper, true);
 
         // Create a pair of test targets
-        var target1 = helper.spawnWithNoFreeWill(EntityType.COW, player.blockPosition().north());
-        var target2 = helper.spawnWithNoFreeWill(EntityType.COW, player.blockPosition().west());
+        var target1 = helper.spawnWithNoFreeWill(EntityTypes.COW, player.blockPosition().north());
+        var target2 = helper.spawnWithNoFreeWill(EntityTypes.COW, player.blockPosition().west());
 
         // Confirm that the secondary target is not harmed when striking the primary target without attunement
         CombatEvents.onAttack(target1, player.damageSources().playerAttack(player), damage);
@@ -429,7 +429,7 @@ public class AttunementTests extends AbstractBaseTest {
         var player = makeMockServerPlayer(helper);
 
         // Create a test mob to simulate attacking
-        var attacker = helper.spawnWithNoFreeWill(EntityType.WOLF, player.position());
+        var attacker = helper.spawnWithNoFreeWill(EntityTypes.WOLF, player.position());
 
         // Confirm that the player takes normal damage without attunement
         MutableFloat damage1 = new MutableFloat(startingDamage);
@@ -456,7 +456,7 @@ public class AttunementTests extends AbstractBaseTest {
         var player = makeMockServerPlayer(helper);
 
         // Create a test target
-        var target = helper.spawnWithNoFreeWill(EntityType.COW, player.position());
+        var target = helper.spawnWithNoFreeWill(EntityTypes.COW, player.position());
 
         // Confirm that the target takes normal damage without attunement
         MutableFloat damage1 = new MutableFloat(startingDamage);
@@ -483,7 +483,7 @@ public class AttunementTests extends AbstractBaseTest {
         var player = makeMockServerPlayer(helper);
 
         // Create a test undead target
-        var target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, player.position());
+        var target = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, player.position());
 
         // Confirm that the target takes normal damage without attunement
         MutableFloat damage1 = new MutableFloat(startingDamage);

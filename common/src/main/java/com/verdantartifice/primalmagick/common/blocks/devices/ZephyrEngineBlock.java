@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.particles.ParticleTypesPM;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import net.minecraft.core.Direction;
@@ -16,8 +15,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class ZephyrEngineBlock extends AbstractWindGeneratorBlock {
-    public static final MapCodec<ZephyrEngineBlock> CODEC = simpleCodec(ZephyrEngineBlock::new);
-    
     public ZephyrEngineBlock(Block.Properties properties) {
         super(properties);
     }
@@ -37,9 +34,4 @@ public class ZephyrEngineBlock extends AbstractWindGeneratorBlock {
         return ParticleTypesPM.AIR_CURRENT.get();
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

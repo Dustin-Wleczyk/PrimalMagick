@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 
 public class UnlockDisciplinePacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("unlock_discipline");
+    public static final CustomPacketPayload.Type<UnlockDisciplinePacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, UnlockDisciplinePacket> STREAM_CODEC = StreamCodec.ofMember(UnlockDisciplinePacket::encode, UnlockDisciplinePacket::decode);
 
     protected final ResourceKey<ResearchDiscipline> disciplineKey;
@@ -31,8 +32,9 @@ public class UnlockDisciplinePacket implements IMessageToClient {
         this.disciplineKey = disciplineKey;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<UnlockDisciplinePacket> type() {
+        return TYPE;
     }
 
     public static void encode(UnlockDisciplinePacket message, RegistryFriendlyByteBuf buf) {

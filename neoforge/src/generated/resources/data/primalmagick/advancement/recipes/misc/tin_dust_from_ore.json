@@ -34,7 +34,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:tin_dust_from_ore"
+        "recipes": "primalmagick:tin_dust_from_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

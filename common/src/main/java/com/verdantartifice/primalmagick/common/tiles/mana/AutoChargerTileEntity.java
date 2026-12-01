@@ -27,7 +27,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import org.apache.commons.lang3.mutable.MutableInt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -99,15 +98,17 @@ public abstract class AutoChargerTileEntity extends AbstractTileSidedInventoryPM
         Level level = this.getLevel();
         ItemStack chargeStack = this.getItem(INPUT_INV_INDEX, 0);
         if (level != null && !level.isClientSide() && chargeStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())) {
-            MutableInt actualReceived = new MutableInt(0);
-            chargeStack.update(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY, manaCap -> {
-                actualReceived.setValue(manaCap.receiveMana(source, maxReceive, simulate));
-                return manaCap;
-            });
-            if (!simulate && actualReceived.intValue() > 0) {
+            ManaStorage mana = chargeStack.getOrDefault(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY);
+            if (simulate) {
+                return mana.receiveMana(source, maxReceive, true);
+            }
+            ManaStorage chargedMana = mana.copy();
+            int actualReceived = chargedMana.receiveMana(source, maxReceive, false);
+            if (actualReceived > 0) {
+                chargeStack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), chargedMana);
                 this.setChanged();
             }
-            return actualReceived.intValue();
+            return actualReceived;
         }
         return 0;
     }

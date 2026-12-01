@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.rewards;
 
+import net.minecraft.util.Prediction;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -71,7 +72,7 @@ public class LootTableReward extends AbstractReward<LootTableReward> {
         for (int index = 0; index < this.pullCount; index++) {
             for (ItemStack stack : level.getServer().reloadableRegistries().getLootTable(this.lootTable).getRandomItems(params)) {
                 if (!player.addItem(stack)) {
-                    ItemEntity entity = player.drop(stack, false);
+                    ItemEntity entity = player.drop(stack, false, Prediction.SERVER_ONLY);
                     if (entity != null) {
                         entity.setNoPickUpDelay();
                         entity.setTarget(player.getUUID());

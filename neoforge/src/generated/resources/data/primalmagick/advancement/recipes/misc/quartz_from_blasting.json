@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:quartz_from_blasting"
+        "recipes": "primalmagick:quartz_from_blasting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_cooked_beef"
+        "recipes": "primalmagick:salted_cooked_beef"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

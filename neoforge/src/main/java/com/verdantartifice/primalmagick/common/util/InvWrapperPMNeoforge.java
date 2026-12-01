@@ -3,6 +3,7 @@ package com.verdantartifice.primalmagick.common.util;
 import com.verdantartifice.primalmagick.common.inventory.IItemHandlerPMNeoforge;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.transfer.IndexModifier;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
@@ -20,6 +21,11 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
     public InvWrapperPMNeoforge(Container container) {
         this.inner = VanillaContainerWrapper.of(container);
         this.inv = container;
+    }
+
+    public InvWrapperPMNeoforge(ResourceHandler<ItemResource> handler) {
+        this.inner = handler;
+        this.inv = new RecipeContainerWrapper(handler);
     }
 
     @Override
@@ -52,6 +58,9 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
         ItemStack retVal;
         try (Transaction tx = Transaction.openRoot()) {
             ItemResource resource = this.inner.getResource(slot);
+            if (resource.isEmpty() || amount <= 0) {
+                return ItemStack.EMPTY;
+            }
             retVal = resource.toStack(this.inner.extract(slot, resource, amount, tx));
             if (!simulate) {
                 tx.commit();
@@ -62,6 +71,9 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
 
     @Override
     public ItemStack extractItem(ItemStack stack, boolean simulate) {
+        if (stack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
         ItemStack retVal;
         try (Transaction tx = Transaction.openRoot()) {
             ItemResource resource = ItemResource.of(stack);
@@ -77,7 +89,8 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
     public boolean transactSlots(boolean simulate, List<SlotOperation> slotOperations) {
         boolean success;
         try (Transaction tx = Transaction.openRoot()) {
-            success = slotOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performSlotTransactionOperation(simulate, op, tx)));
+            // Stage every operation so later operations see earlier writes.
+            success = slotOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performSlotTransactionOperation(false, op, tx)));
             if (success && !simulate) {
                 tx.commit();
             }
@@ -103,7 +116,8 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
     public boolean transact(boolean simulate, List<HandlerOperation> handlerOperations) {
         boolean success;
         try (Transaction tx = Transaction.openRoot()) {
-            success = handlerOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performHandlerTransactionOperations(simulate, op, tx)));
+            // Stage every operation so later operations see earlier writes.
+            success = handlerOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performHandlerTransactionOperations(false, op, tx)));
             if (success && !simulate) {
                 tx.commit();
             }
@@ -177,14 +191,18 @@ public class InvWrapperPMNeoforge implements IItemHandlerPMNeoforge {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public void set(int index, @NotNull ItemResource resource, int amount) {
+        if (this.inner instanceof IndexModifier<?> modifier) {
+            ((IndexModifier<ItemResource>) modifier).set(index, resource, amount);
+            return;
+        }
         try (Transaction tx = Transaction.openRoot()) {
             ItemResource existing = this.inner.getResource(index);
-            if (!existing.isEmpty()) {
-                this.extract(index, existing, this.inner.getAmountAsInt(index), tx);
-            }
-            if (!resource.isEmpty()) {
-                this.insert(index, resource, amount, tx);
+            int currentAmount = this.inner.getAmountAsInt(index);
+            if ((!existing.isEmpty() && this.extract(index, existing, currentAmount, tx) != currentAmount)
+                    || (!resource.isEmpty() && this.insert(index, resource, amount, tx) != amount)) {
+                return;
             }
             tx.commit();
         }

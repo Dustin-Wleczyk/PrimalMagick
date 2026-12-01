@@ -22,7 +22,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -88,7 +88,7 @@ public class FrostDamageSpellPayload extends AbstractDamageSpellPayload<FrostDam
     protected float getTotalDamage(Entity target, SpellPackage spell, ItemStack spellSource, LivingEntity caster, HolderLookup.Provider registries) {
         float retVal = super.getTotalDamage(target, spell, spellSource, caster, registries);
         // TODO Make a tag for frost damage sensitivity
-        if (target.getType() == EntityType.ENDERMAN) {
+        if (target.getType() == EntityTypes.ENDERMAN) {
             // Endermen are hurt by water
             retVal *= 1.5F;
         }

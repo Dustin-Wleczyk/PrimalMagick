@@ -1,6 +1,6 @@
 package com.verdantartifice.primalmagick.client.gui.radial;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -16,8 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import org.apache.logging.log4j.util.TriConsumer;
+import org.lwjgl.sdl.SDLMouse;
 import org.joml.Matrix3x2f;
-import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -396,7 +396,7 @@ public class GenericRadialMenu {
     {
         Screen owner = host.getScreen();
         Window mainWindow = minecraft.getWindow();
-        GLFW.glfwSetCursorPos(mainWindow.handle(), (int) (x * mainWindow.getScreenWidth() / owner.width), (int) (y * mainWindow.getScreenHeight() / owner.height));
+        SDLMouse.SDL_WarpMouseInWindow(mainWindow.handle(), (int) (x * mainWindow.getScreenWidth() / owner.width), (int) (y * mainWindow.getScreenHeight() / owner.height));
     }
 
     private static final double TWO_PI = 2.0 * Math.PI;
@@ -449,12 +449,8 @@ public class GenericRadialMenu {
             int windowWidth = mainWindow.getScreenWidth();
             int windowHeight = mainWindow.getScreenHeight();
 
-            double[] xPos = new double[1];
-            double[] yPos = new double[1];
-            GLFW.glfwGetCursorPos(mainWindow.handle(), xPos, yPos);
-
-            double scaledX = xPos[0] - (windowWidth / 2.0f);
-            double scaledY = yPos[0] - (windowHeight / 2.0f);
+            double scaledX = Minecraft.getInstance().mouseHandler.xpos() - (windowWidth / 2.0f);
+            double scaledY = Minecraft.getInstance().mouseHandler.ypos() - (windowHeight / 2.0f);
 
             double distance = Math.sqrt(scaledX * scaledX + scaledY * scaledY);
             double radius = radiusOut * (windowWidth / (float) owner.width) * 0.975;
@@ -464,7 +460,7 @@ public class GenericRadialMenu {
                 double fixedX = scaledX * radius / distance;
                 double fixedY = scaledY * radius / distance;
 
-                GLFW.glfwSetCursorPos(mainWindow.handle(), (int) (windowWidth / 2 + fixedX), (int) (windowHeight / 2 + fixedY));
+                SDLMouse.SDL_WarpMouseInWindow(mainWindow.handle(), (int) (windowWidth / 2 + fixedX), (int) (windowHeight / 2 + fixedY));
             }
         }
     }

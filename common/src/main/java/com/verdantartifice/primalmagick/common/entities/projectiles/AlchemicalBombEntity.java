@@ -155,8 +155,8 @@ public class AlchemicalBombEntity extends ThrowableItemProjectile implements Ite
                     double multiplier = (entity == struckEntity) ? 1.0D : 1.0D - Math.sqrt(distanceSq) / 4.0D;
                     for (MobEffectInstance effectInstance : effects) {
                         Holder<MobEffect> effect = effectInstance.getEffect();
-                        if (level instanceof ServerLevel serverLevel && effect.value().isInstantenous()) {
-                            effect.value().applyInstantenousEffect(serverLevel, this, this.getOwner(), entity, effectInstance.getAmplifier(), multiplier);
+                        if (level instanceof ServerLevel serverLevel && effect.value().isInstantaneous()) {
+                            effect.value().applyInstantaneousEffect(serverLevel, this, this.getOwner(), entity, effectInstance.getAmplifier(), multiplier);
                         } else {
                             int scaledDuration = (int)(multiplier * (double)effectInstance.getDuration() + 0.5D);
                             if (scaledDuration > 20) {
@@ -176,7 +176,7 @@ public class AlchemicalBombEntity extends ThrowableItemProjectile implements Ite
             level.removeBlock(pos, false);
         } else if (CampfireBlock.isLitCampfire(state)) {
             level.levelEvent(null, 1009, pos, 0);
-            CampfireBlock.dowse(this.getOwner(), level, pos, state);
+            CampfireBlock.douse(this.getOwner(), level, pos, state);
             level.setBlockAndUpdate(pos, state.setValue(CampfireBlock.LIT, false));
         }
     }

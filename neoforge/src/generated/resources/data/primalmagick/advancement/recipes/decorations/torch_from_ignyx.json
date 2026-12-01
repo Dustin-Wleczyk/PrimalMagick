@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:torch_from_ignyx"
+        "recipes": "primalmagick:torch_from_ignyx"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

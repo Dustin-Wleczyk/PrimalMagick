@@ -8,7 +8,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import org.jetbrains.annotations.NotNull;
 
@@ -19,21 +19,21 @@ import java.util.concurrent.CompletableFuture;
  * 
  * @author Daedalus4096
  */
-public class RecipeSerializerTagsProviderPMNeoforge extends IntrinsicHolderTagsProvider<RecipeSerializer<?>> {
+public class RecipeSerializerTagsProviderPMNeoforge extends TagsProvider<RecipeSerializer<?>> {
     public RecipeSerializerTagsProviderPMNeoforge(PackOutput output, CompletableFuture<Provider> future) {
-        super(output, Registries.RECIPE_SERIALIZER, future, serializer -> BuiltInRegistries.RECIPE_SERIALIZER.getResourceKey(serializer).get(), Constants.MOD_ID);
+        super(output, Registries.RECIPE_SERIALIZER, future, Constants.MOD_ID);
     }
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider pProvider) {
         this.tag(RecipeSerializerTagsExt.CREATE_AUTOMATION_IGNORE)
-                .addOptional(RecipeSerializersPM.SHAPED_ARCANE.get())
-                .addOptional(RecipeSerializersPM.SHAPELESS_ARCANE.get())
-                .addOptional(RecipeSerializersPM.SHAPELESS_ARCANE_TAG.get())
-                .addOptional(RecipeSerializersPM.RITUAL.get())
-                .addOptional(RecipeSerializersPM.RUNECARVING.get())
-                .addOptional(RecipeSerializersPM.CONCOCTING.get())
-                .addOptional(RecipeSerializersPM.DISSOLUTION.get())
-                .addOptional(RecipeSerializersPM.DISSOLUTION_TAG.get());
+                .addOptional(RecipeSerializersPM.SHAPED_ARCANE.getKey())
+                .addOptional(RecipeSerializersPM.SHAPELESS_ARCANE.getKey())
+                .addOptional(RecipeSerializersPM.SHAPELESS_ARCANE_TAG.getKey())
+                .addOptional(RecipeSerializersPM.RITUAL.getKey())
+                .addOptional(RecipeSerializersPM.RUNECARVING.getKey())
+                .addOptional(RecipeSerializersPM.CONCOCTING.getKey())
+                .addOptional(RecipeSerializersPM.DISSOLUTION.getKey())
+                .addOptional(RecipeSerializersPM.DISSOLUTION_TAG.getKey());
     }
 }

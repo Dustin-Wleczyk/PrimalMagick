@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.datagen.loot_tables;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -22,19 +21,19 @@ import java.util.function.Supplier;
 public abstract class AbstractGameplayLootTableSubProvider implements LootTableSubProvider {
     protected static final Logger LOGGER = LogManager.getLogger();
 
-    protected final HolderLookup.Provider registries;
+    protected final LootTableSubProvider.Context registries;
     protected final Map<ResourceKey<LootTable>, LootTable.Builder> lootTables = new HashMap<>();
     protected final Set<ResourceKey<LootTable>> registeredLootTableTypes = new HashSet<>();
     protected final Supplier<Set<ResourceKey<LootTable>>> expectedTableSupplier;
     
-    protected AbstractGameplayLootTableSubProvider(HolderLookup.Provider registries, Supplier<Set<ResourceKey<LootTable>>> expectedTableSupplier) {
+    protected AbstractGameplayLootTableSubProvider(LootTableSubProvider.Context registries, Supplier<Set<ResourceKey<LootTable>>> expectedTableSupplier) {
         this.registries = registries;
         this.expectedTableSupplier = expectedTableSupplier;
     }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> pOutput) {
-        this.addTables(pOutput);
+    public void run() {
+        this.addTables(this.registries::accept);
         this.checkExpectations();
     }
 

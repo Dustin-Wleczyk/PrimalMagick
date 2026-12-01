@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:cobbled_deepslate_from_earthshatter_hammer"
+        "recipes": "primalmagick:cobbled_deepslate_from_earthshatter_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -4,12 +4,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.stats.Stat;
 import com.verdantartifice.primalmagick.common.stats.StatsManager;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -27,10 +27,10 @@ public class StatValueTrigger extends SimpleCriterionTrigger<StatValueTrigger.Tr
         this.trigger(player, triggerInstance -> triggerInstance.matches(stat, value));
     }
     
-    public static record TriggerInstance(Optional<ContextAwarePredicate> player, Stat stat, int threshold) implements SimpleCriterionTrigger.SimpleInstance {
+    public static record TriggerInstance(Optional<Holder<LootItemCondition>> player, Stat stat, int threshold) implements SimpleCriterionTrigger.SimpleInstance {
         public static Codec<StatValueTrigger.TriggerInstance> codec() {
             return RecordCodecBuilder.create(instance -> instance.group(
-                    EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(StatValueTrigger.TriggerInstance::player), 
+                    LootItemCondition.CODEC.optionalFieldOf("player").forGetter(StatValueTrigger.TriggerInstance::player),
                     Identifier.CODEC.fieldOf("stat").xmap(loc -> StatsManager.getStat(loc), stat -> stat.key()).forGetter(StatValueTrigger.TriggerInstance::stat),
                     Codec.INT.fieldOf("threshold").forGetter(StatValueTrigger.TriggerInstance::threshold)
                 ).apply(instance, StatValueTrigger.TriggerInstance::new));
@@ -44,7 +44,7 @@ public class StatValueTrigger extends SimpleCriterionTrigger<StatValueTrigger.Tr
             return this.stat.equals(stat) && value >= this.threshold;
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
            return this.player;
         }
     }

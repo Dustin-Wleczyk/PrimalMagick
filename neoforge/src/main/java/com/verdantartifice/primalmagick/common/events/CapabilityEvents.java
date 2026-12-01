@@ -54,7 +54,7 @@ public class CapabilityEvents {
 
     private static ResourceHandler<ItemResource> cast(final IItemHandlerPM handler) {
         if (handler instanceof ItemStackHandlerPMNeoforge nfHandler) {
-            return nfHandler;
+            return nfHandler.externalView();
         } else {
             return null;
         }

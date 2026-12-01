@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.loot.modifiers;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -34,7 +36,7 @@ public class GuillotineModifier extends LootModifier {
     protected final Item item;
     protected final float chance;
 
-    public GuillotineModifier(LootItemCondition[] conditionsIn, int priority, TagKey<EntityType<?>> targetTag, Item item, float chance) {
+    public GuillotineModifier(Optional<Holder<LootItemCondition>> conditionsIn, int priority, TagKey<EntityType<?>> targetTag, Item item, float chance) {
         super(conditionsIn, priority);
         this.targetTag = targetTag;
         this.item = item;

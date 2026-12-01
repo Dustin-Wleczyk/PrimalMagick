@@ -9,6 +9,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.Sensor;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -42,7 +43,7 @@ public class NearestValidFertilizableBlockSensor extends Sensor<PathfinderMob> {
                     BlockPos scanPos = blockPos.offset(x, y, z);
                     BlockState scanState = pLevel.getBlockState(scanPos);
                     if (scanState.getBlock() instanceof BonemealableBlock bonemealable && 
-                            bonemealable.isValidBonemealTarget(pLevel, scanPos, scanState) &&
+                            bonemealable.isValidBonemealTarget(pLevel, scanPos, scanState, BonemealSource.MOB) &&
                             !scanState.is(BlockTagsPM.TREEFOLK_FERTILIZE_EXEMPT)) {
                         nearby.add(scanPos);
                     }

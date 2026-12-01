@@ -1,18 +1,12 @@
 package com.verdantartifice.primalmagick.common.items.misc;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.entity.FuelValues;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 
 public class IgnyxItemNeoforge extends IgnyxItem{
     public IgnyxItemNeoforge(Properties properties) {
-        super(properties);
-    }
-
-    @Override
-    public int getBurnTime(@NotNull ItemStack itemStack, @Nullable RecipeType<?> recipeType, @NotNull FuelValues fuelValues) {
-        return BURN_TICKS;
+        super(properties.component(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(BURN_TICKS), new ResolvableFloat.Constant(1.0F))));
     }
 }

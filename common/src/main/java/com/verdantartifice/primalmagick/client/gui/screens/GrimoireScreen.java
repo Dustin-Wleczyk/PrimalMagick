@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.client.gui.screens;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.verdantartifice.primalmagick.Constants;
 import com.verdantartifice.primalmagick.client.config.KeyBindings;
 import com.verdantartifice.primalmagick.client.crafting.ClientRecipes;
@@ -94,7 +95,6 @@ import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringDecomposer;
-import net.minecraft.util.Tuple;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -107,7 +107,6 @@ import net.minecraft.world.level.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -495,7 +494,9 @@ public class GrimoireScreen extends Screen {
         }
     }
     
-    private Tuple<List<String>, List<PageSprite>> parseText(String rawText) {
+    private record ParsedText(List<String> lines, List<PageSprite> images) {}
+
+    private ParsedText parseText(String rawText) {
         // Process text
         rawText = rawText.replace("<BR>", "~B\n\n");
         rawText = rawText.replace("<LINE>", "~L");
@@ -546,7 +547,7 @@ public class GrimoireScreen extends Screen {
             parsedText.addAll(this.font.getSplitter().splitLines(FormattedText.of(str), 124, Style.EMPTY));   // list formatted string to width
         }
         
-        return new Tuple<>(parsedText.stream().map(FormattedText::getString).collect(Collectors.toList()), images);
+        return new ParsedText(parsedText.stream().map(FormattedText::getString).collect(Collectors.toList()), images);
     }
     
     protected void parseEntryPages(ResearchEntryKey entryKey) {
@@ -589,9 +590,9 @@ public class GrimoireScreen extends Screen {
         
         // Process text
         int lineHeight = this.font.lineHeight;
-        Tuple<List<String>, List<PageSprite>> parsedData = this.parseText(rawText.toString());
-        List<String> parsedText = parsedData.getA();
-        List<PageSprite> images = parsedData.getB();
+        ParsedText parsedData = this.parseText(rawText.toString());
+        List<String> parsedText = parsedData.lines();
+        List<PageSprite> images = parsedData.images();
         
         // First page has less available space to account for title
         int heightRemaining = 137;
@@ -788,9 +789,9 @@ public class GrimoireScreen extends Screen {
         
         // Process text
         int lineHeight = this.font.lineHeight;
-        Tuple<List<String>, List<PageSprite>> parsedData = this.parseText(rawText);
-        List<String> parsedText = parsedData.getA();
-        List<PageSprite> images = parsedData.getB();
+        ParsedText parsedData = this.parseText(rawText);
+        List<String> parsedText = parsedData.lines();
+        List<PageSprite> images = parsedData.images();
         
         // Starting with the second page, so we have more space available
         int heightRemaining = 165;
@@ -914,9 +915,9 @@ public class GrimoireScreen extends Screen {
         
         // Process text
         int lineHeight = this.font.lineHeight;
-        Tuple<List<String>, List<PageSprite>> parsedData = this.parseText(rawText);
-        List<String> parsedText = parsedData.getA();
-        List<PageSprite> images = parsedData.getB();
+        ParsedText parsedData = this.parseText(rawText);
+        List<String> parsedText = parsedData.lines();
+        List<PageSprite> images = parsedData.images();
         
         // Starting with the second page, so we have more space available
         int heightRemaining = 165;
@@ -990,9 +991,9 @@ public class GrimoireScreen extends Screen {
         
         // Process text
         int lineHeight = this.font.lineHeight;
-        Tuple<List<String>, List<PageSprite>> parsedData = this.parseText(rawText);
-        List<String> parsedText = parsedData.getA();
-        List<PageSprite> images = parsedData.getB();
+        ParsedText parsedData = this.parseText(rawText);
+        List<String> parsedText = parsedData.lines();
+        List<PageSprite> images = parsedData.images();
         
         // First page has less available space to account for title and rune combination
         int heightRemaining = 113;
@@ -1183,9 +1184,9 @@ public class GrimoireScreen extends Screen {
         
         // Process text
         int lineHeight = this.font.lineHeight;
-        Tuple<List<String>, List<PageSprite>> parsedData = this.parseText(rawText);
-        List<String> parsedText = parsedData.getA();
-        List<PageSprite> images = parsedData.getB();
+        ParsedText parsedData = this.parseText(rawText);
+        List<String> parsedText = parsedData.lines();
+        List<PageSprite> images = parsedData.images();
         
         // First page has less available space to account for title
         int heightRemaining = 137;
@@ -1292,7 +1293,7 @@ public class GrimoireScreen extends Screen {
         if (!this.knowledge.getResearchTopicHistory().isEmpty()) {
             AbstractResearchTopic<?> lastTopic = this.knowledge.getResearchTopicHistory().pop();
             this.knowledge.setLastResearchTopic(lastTopic);
-            this.minecraft.setScreen(new GrimoireScreen());
+            this.minecraft.gui.setScreen(new GrimoireScreen());
             return true;
         }
         return false;
@@ -1311,7 +1312,7 @@ public class GrimoireScreen extends Screen {
             this.pushCurrentHistoryTopic();
         }
         this.setTopic(newTopic);
-        this.minecraft.setScreen(new GrimoireScreen());
+        this.minecraft.gui.setScreen(new GrimoireScreen());
     }
     
     protected void updateNavButtonVisibility() {
@@ -1364,11 +1365,11 @@ public class GrimoireScreen extends Screen {
             if (this.goBack()) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
             }
-        } else if (event.button() == GLFW.GLFW_MOUSE_BUTTON_4) {
+        } else if (event.button() == InputConstants.MOUSE_BUTTON_4) {
             if (this.prevPage()) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
             }
-        } else if (event.button() == GLFW.GLFW_MOUSE_BUTTON_5) {
+        } else if (event.button() == InputConstants.MOUSE_BUTTON_5) {
             if (this.nextPage()) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundsPM.PAGE.get(), 1.0F, 1.0F));
             }

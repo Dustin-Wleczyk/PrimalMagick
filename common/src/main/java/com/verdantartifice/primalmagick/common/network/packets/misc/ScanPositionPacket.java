@@ -36,6 +36,7 @@ import java.util.concurrent.CompletableFuture;
  */
 public class ScanPositionPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("scan_position");
+    public static final CustomPacketPayload.Type<ScanPositionPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, ScanPositionPacket> STREAM_CODEC = StreamCodec.ofMember(ScanPositionPacket::encode, ScanPositionPacket::decode);
 
     protected static final Logger LOGGER = LogManager.getLogger();
@@ -48,8 +49,9 @@ public class ScanPositionPacket implements IMessageToServer {
         this.toolStack = toolStack;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<ScanPositionPacket> type() {
+        return TYPE;
     }
 
     public static void encode(ScanPositionPacket message, RegistryFriendlyByteBuf buf) {

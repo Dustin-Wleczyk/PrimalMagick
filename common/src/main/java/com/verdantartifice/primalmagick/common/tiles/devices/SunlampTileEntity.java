@@ -46,7 +46,7 @@ public class SunlampTileEntity extends AbstractTilePM {
             }
 
             // If location is ordinary air and dark enough and in line-of-sight, spawn a glow field there
-            final BlockPos finalPos = new BlockPos(bp);
+            final BlockPos finalPos = bp.immutable();
             if (state.getBlock() instanceof SunlampBlock lampBlock) {
                 lampBlock.getGlowField(level.registryAccess()).ifPresent(glow -> {
                     if ( level.isEmptyBlock(finalPos) &&

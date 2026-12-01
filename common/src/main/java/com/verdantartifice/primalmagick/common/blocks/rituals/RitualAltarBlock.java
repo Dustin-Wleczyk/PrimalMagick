@@ -1,6 +1,6 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.common.rituals.ISaltPowered;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.rituals.RitualAltarTileEntity;
@@ -33,8 +33,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class RitualAltarBlock extends BaseEntityBlock implements ISaltPowered {
-    public static final MapCodec<RitualAltarBlock> CODEC = simpleCodec(RitualAltarBlock::new);
-    
     public RitualAltarBlock(Block.Properties properties) {
         super(properties);
     }
@@ -86,7 +84,7 @@ public class RitualAltarBlock extends BaseEntityBlock implements ISaltPowered {
                     ItemStack stack = altarTile.getItem().copy();
                     altarTile.removeItem();
                     if (!stack.isEmpty() && !player.getInventory().add(stack)) {
-                        player.drop(stack, false);
+                        player.drop(stack, false, Prediction.SERVER_ONLY);
                     }
                     player.getInventory().setChanged();
                     worldIn.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
@@ -105,9 +103,4 @@ public class RitualAltarBlock extends BaseEntityBlock implements ISaltPowered {
         }
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

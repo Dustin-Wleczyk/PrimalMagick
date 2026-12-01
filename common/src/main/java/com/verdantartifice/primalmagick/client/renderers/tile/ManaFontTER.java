@@ -62,14 +62,23 @@ public class ManaFontTER implements BlockEntityRenderer<AbstractManaFontTileEnti
 
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.coreRotation));    // Spin the core around its Y-axis
-        poseStack.mulPose(Axis.ZP.rotationDegrees(45.0F));  // Tilt the core onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(45.0F));  // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.coreRotation));    // Spin the core around its Y-axis
+        poseStack.rotate(Axis.ZP.rotationDegrees(45.0F));  // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(45.0F));  // Tilt the core onto its diagonal
         poseStack.scale(baseScale, baseScale, baseScale);
         poseStack.scale(coreScale, coreScale, coreScale);
-        submitNodeCollector.submitModelPart(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid),
-                renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.context.sprites().get(CORE), ARGB.opaque(renderState.coreColor),
-                renderState.breakProgress);
+        submitNodeCollector.submitModelPart(
+                this.manaCubeModel.root(),
+                poseStack,
+                CORE.renderType(RenderTypes::entitySolid),
+                renderState.lightCoords,
+                OverlayTexture.NO_OVERLAY,
+                this.context.sprites().get(CORE),
+                ARGB.opaque(renderState.coreColor)
+        );
+        if (renderState.breakProgress != null) {
+            submitNodeCollector.order(1).submitCrumblingOverlay(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid), renderState.lightCoords, OverlayTexture.NO_OVERLAY, ARGB.opaque(renderState.coreColor), renderState.breakProgress);
+        }
         poseStack.popPose();
     }
 

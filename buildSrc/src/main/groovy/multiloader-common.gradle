@@ -73,7 +73,6 @@ processResources {
             'neoforge_version'             : neoforge_version,
             'neoforge_loader_version_range': neoforge_loader_version_range,
             'common_network_version'       : common_network_version,
-            'common_network_mc_version'    : common_network_mc_version,
             'credits'                      : credits,
             'jei_version'                  : jei_version,
             'java_version'                 : java_version

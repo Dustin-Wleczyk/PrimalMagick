@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:marble_tiles_from_marble_raw_stonecutting"
+        "recipes": "primalmagick:marble_tiles_from_marble_raw_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

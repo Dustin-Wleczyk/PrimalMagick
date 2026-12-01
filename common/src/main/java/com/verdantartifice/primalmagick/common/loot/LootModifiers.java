@@ -46,7 +46,7 @@ public class LootModifiers {
 
     public static ObjectArrayList<ItemStack> bloodNotes(ObjectArrayList<ItemStack> generatedLoot, LootContext context, TagKey<EntityType<?>> targetTag) {
         // Random chance is controlled by the RandomChanceWithLooting condition in the modifier JSON
-        Entity targetEntity = context.getParameter(LootContextParams.THIS_ENTITY);
+        Entity targetEntity = context.getOptional(LootContextParams.THIS_ENTITY);
         if (targetEntity.is(targetTag)) {
             generatedLoot.add(new ItemStack(ItemsPM.BLOOD_NOTES.get()));
         }
@@ -55,7 +55,7 @@ public class LootModifiers {
 
     public static ObjectArrayList<ItemStack> bloodyFlesh(ObjectArrayList<ItemStack> generatedLoot, LootContext context, TagKey<EntityType<?>> targetTag) {
         // Random chance is controlled by the RandomChanceWithLooting condition in the modifier JSON
-        Entity targetEntity = context.getParameter(LootContextParams.THIS_ENTITY);
+        Entity targetEntity = context.getOptional(LootContextParams.THIS_ENTITY);
         if (targetEntity.is(targetTag)) {
             generatedLoot.add(new ItemStack(ItemsPM.BLOODY_FLESH.get()));
         }
@@ -64,8 +64,8 @@ public class LootModifiers {
 
     public static ObjectArrayList<ItemStack> bonusNugget(ObjectArrayList<ItemStack> generatedLoot, LootContext context, float chance,
                                                          Map<TagKey<Block>, TagKey<Item>> nuggetMap) {
-        BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
-        ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
+        BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
+        ItemInstance tool = context.getOptional(LootContextParams.TOOL);
         int enchantmentLevel = tool == null ? 0 : tool.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).getLevel(context.getResolver().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(EnchantmentsPM.LUCKY_STRIKE));
         if (state != null && enchantmentLevel > 0) {
             nuggetMap.forEach((blockTag, itemTag) -> {
@@ -81,7 +81,7 @@ public class LootModifiers {
     }
 
     public static ObjectArrayList<ItemStack> bountyFarming(ObjectArrayList<ItemStack> generatedLoot, LootContext context, float chance) {
-        BlockState blockState = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
+        BlockState blockState = context.getOptional(LootContextParams.BLOCK_STATE);
         if (blockState != null) {
             ResourceKey<LootTable> tableKey = blockState.getBlock().getLootTable().orElse(null);
             if (tableKey != null) {
@@ -98,7 +98,7 @@ public class LootModifiers {
     }
 
     private static ObjectArrayList<ItemStack> bountyInner(ObjectArrayList<ItemStack> generatedLoot, LootContext context, float chance, LootTable table) {
-        ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
+        ItemInstance tool = context.getOptional(LootContextParams.TOOL);
         int enchantmentLevel = tool == null ? 0 : tool.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).getLevel(context.getResolver().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(EnchantmentsPM.BOUNTY));
         for (int index = 0; index < enchantmentLevel; index++) {
             if (context.getRandom().nextFloat() < chance) {
@@ -111,7 +111,7 @@ public class LootModifiers {
     }
 
     public static ObjectArrayList<ItemStack> essenceThief(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        if (context.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof LivingEntity victim) {
+        if (context.getOptional(LootContextParams.THIS_ENTITY) instanceof LivingEntity victim) {
             int enchantLevel = getEnchantLevel(context, EnchantmentsPM.ESSENCE_THIEF);
             if (enchantLevel > 0) {
                 // The affinity data is needed at the time of loot modification, so if it's not ready then we have no choice but to wait
@@ -138,7 +138,7 @@ public class LootModifiers {
     }
 
     private static int getEnchantLevel(LootContext context, ResourceKey<Enchantment> key) {
-        if (context.getOptionalParameter(LootContextParams.ATTACKING_ENTITY) instanceof LivingEntity killer) {
+        if (context.getOptional(LootContextParams.ATTACKING_ENTITY) instanceof LivingEntity killer) {
             // Get the highest enchantment level among held items that could hold the Essence Thief enchantment
             Holder<Enchantment> enchantHolder = context.getResolver().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key);
             return enchantHolder.value().getSlotItems(killer).values().stream().mapToInt(stack -> stack.getEnchantments().getLevel(enchantHolder)).max().orElse(0);
@@ -149,7 +149,7 @@ public class LootModifiers {
 
     public static ObjectArrayList<ItemStack> guillotine(ObjectArrayList<ItemStack> generatedLoot, LootContext context, TagKey<EntityType<?>> targetTag,
                                                         Item item, float chance) {
-        if (context.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof LivingEntity livingTarget && generatedLoot.stream().noneMatch(stack -> stack.is(item))) {
+        if (context.getOptional(LootContextParams.THIS_ENTITY) instanceof LivingEntity livingTarget && generatedLoot.stream().noneMatch(stack -> stack.is(item))) {
             int enchantLevel = getEnchantLevel(context, EnchantmentsPM.GUILLOTINE);
             if (livingTarget.is(targetTag) && enchantLevel > 0 && context.getRandom().nextFloat() < (chance * enchantLevel)) {
                 generatedLoot.add(new ItemStack(item));
@@ -160,7 +160,7 @@ public class LootModifiers {
 
     public static ObjectArrayList<ItemStack> relicFragments(ObjectArrayList<ItemStack> generatedLoot, LootContext context, TagKey<EntityType<?>> targetTag,
                                                             int minCount, int maxCount) {
-        Entity targetEntity = context.getParameter(LootContextParams.THIS_ENTITY);
+        Entity targetEntity = context.getOptional(LootContextParams.THIS_ENTITY);
         int count = context.getRandom().nextInt(maxCount - minCount + 1) + minCount;
         if (targetEntity.is(targetTag) && count > 0) {
             generatedLoot.add(new ItemStack(ItemsPM.MYSTICAL_RELIC_FRAGMENT.get(), count));

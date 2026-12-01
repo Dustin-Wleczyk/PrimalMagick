@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.client.renderers.itemstack;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.mojang.serialization.Codec;
@@ -78,21 +79,21 @@ public class ManaOrbSpecialRenderer implements SpecialModelRenderer<DeviceTier> 
 
         // Draw the orb core
         poseStack.pushPose();
-        submitNodeCollector.submitModelPart(coreModel.root(), poseStack, coreModel.renderType(coreTexture), lightCoords, overlayCoords, null, false, hasFoil, -1, null, outlineColor);
+        submitNodeCollector.submitModelPart(coreModel.root(), poseStack, hasFoil ? RenderTypes.entitySolidGlint(coreTexture) : coreModel.renderType(coreTexture), lightCoords, overlayCoords, null, -1, outlineColor);
         poseStack.popPose();
 
         // Draw the orbiting nuggets
         for (int nuggetIndex = 0; nuggetIndex < 4; nuggetIndex++) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(45 + (90 * nuggetIndex)));
+            poseStack.rotate(Axis.YP.rotationDegrees(45 + (90 * nuggetIndex)));
             if (this.animate) {
-                poseStack.mulPose(Axis.YP.rotationDegrees(rot));
+                poseStack.rotate(Axis.YP.rotationDegrees(rot));
             }
             poseStack.translate(0.25D, -0.0625D, 0D);
             if (this.animate) {
                 poseStack.translate(bobDelta, 0D, 0D);
             }
-            submitNodeCollector.submitModelPart(this.nuggetModel.root(), poseStack, this.nuggetModel.renderType(TEXTURE_NUGGET), lightCoords, overlayCoords, null, false, hasFoil, -1, null, outlineColor);
+            submitNodeCollector.submitModelPart(this.nuggetModel.root(), poseStack, hasFoil ? RenderTypes.entitySolidGlint(TEXTURE_NUGGET) : this.nuggetModel.renderType(TEXTURE_NUGGET), lightCoords, overlayCoords, null, -1, outlineColor);
             poseStack.popPose();
         }
 
@@ -109,7 +110,7 @@ public class ManaOrbSpecialRenderer implements SpecialModelRenderer<DeviceTier> 
         this.archmageCoreModel.root().getExtentsForGui(poseStack, consumer);
         for (int nuggetIndex = 0; nuggetIndex < 4; nuggetIndex++) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(45 + (90 * nuggetIndex)));
+            poseStack.rotate(Axis.YP.rotationDegrees(45 + (90 * nuggetIndex)));
             poseStack.translate(0.25D, -0.0625D, 0D);
             this.nuggetModel.root().getExtentsForGui(poseStack, consumer);
             poseStack.popPose();

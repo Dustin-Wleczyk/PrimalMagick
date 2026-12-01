@@ -5,9 +5,9 @@ import com.verdantartifice.primalmagick.common.blocks.trees.AbstractPhasingLogBl
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.platform.Services;
-import net.minecraft.advancements.criterion.StatePropertiesPredicate;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.resources.ResourceKey;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraft.world.level.storage.loot.IntRange;
+import net.minecraft.world.level.storage.loot.IntLimit;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -32,13 +32,13 @@ import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -47,7 +47,6 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.OptionalInt;
 import java.util.Set;
-import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -62,7 +61,7 @@ public abstract class AbstractBlockLootTableProvider extends BlockLootSubProvide
     
     protected final Set<Identifier> registeredBlocks = new HashSet<>();
     
-    public AbstractBlockLootTableProvider(HolderLookup.Provider registries) {
+    public AbstractBlockLootTableProvider(LootTableSubProvider.Context registries) {
         super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
@@ -72,8 +71,8 @@ public abstract class AbstractBlockLootTableProvider extends BlockLootSubProvide
     protected abstract void generate();
     
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> writer) {
-        super.generate(writer);
+    public void run() {
+        super.run();
         this.checkExpectations();
     }
 
@@ -101,78 +100,78 @@ public abstract class AbstractBlockLootTableProvider extends BlockLootSubProvide
     }
     
     protected void registerBasicTable(Block block) {
-        LootPool.Builder poolBuilder = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block))
+        LootPool.Builder poolBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block))
                 .when(ExplosionCondition.survivesExplosion());
         LootTable.Builder tableBuilder = LootTable.lootTable().withPool(poolBuilder);
         this.registerLootTableBuilder(block, tableBuilder);
     }
     
     protected void registerSlabTable(Block block) {
-        LootPool.Builder poolBuilder = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block)
-                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0F))
-                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE)))
+        LootPool.Builder poolBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block)
+                .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2))
+                    .when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE)))
                 ).apply(ApplyExplosionDecay.explosionDecay()));
         LootTable.Builder tableBuilder = LootTable.lootTable().withPool(poolBuilder);
         this.registerLootTableBuilder(block, tableBuilder);
     }
     
     protected void registerLeavesTable(Block leavesBlock, Block saplingBlock, float[] saplingFortuneChances) {
-        Holder<Enchantment> fortuneHolder = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        Holder<Enchantment> fortuneHolder = this.enchantments.getOrThrow(Enchantments.FORTUNE);
         float[] stickFortuneChances = new float[] { 0.02F, 0.022222223F, 0.025F, 0.033333335F, 0.1F };
-        LootItemCondition.Builder shearsOrSilkTouch = Services.ITEM_ABILITIES.makeShearsDigLootCondition().or(hasSilkTouch());
+        LootItemCondition.Builder shearsOrSilkTouch = AnyOfCondition.anyOf(Services.ITEM_ABILITIES.makeShearsDigLootCondition()).or(this.hasSilkTouch());
         LootPoolEntryContainer.Builder<?> saplingEntryBuilder = LootItem.lootTableItem(saplingBlock).when(ExplosionCondition.survivesExplosion()).when(BonusLevelTableCondition.bonusLevelFlatChance(fortuneHolder, saplingFortuneChances));
         LootPoolEntryContainer.Builder<?> leavesEntryBuilder = LootItem.lootTableItem(leavesBlock).when(shearsOrSilkTouch);
-        LootPool.Builder saplingAndLeavesPool = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(leavesEntryBuilder.otherwise(saplingEntryBuilder));
-        LootPoolEntryContainer.Builder<?> stickEntryBuilder = LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))).apply(ApplyExplosionDecay.explosionDecay()).when(BonusLevelTableCondition.bonusLevelFlatChance(fortuneHolder, stickFortuneChances));
-        LootPool.Builder stickPool = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(shearsOrSilkTouch.invert()).add(stickEntryBuilder);
+        LootPool.Builder saplingAndLeavesPool = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(leavesEntryBuilder.otherwise(saplingEntryBuilder));
+        LootPoolEntryContainer.Builder<?> stickEntryBuilder = LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).apply(ApplyExplosionDecay.explosionDecay()).when(BonusLevelTableCondition.bonusLevelFlatChance(fortuneHolder, stickFortuneChances));
+        LootPool.Builder stickPool = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).when(shearsOrSilkTouch.invert()).add(stickEntryBuilder);
         LootTable.Builder tableBuilder = LootTable.lootTable().withPool(saplingAndLeavesPool).withPool(stickPool);
         this.registerLootTableBuilder(leavesBlock, tableBuilder);
     }
     
     protected void registerInfusedStoneTable(Block stoneBlock, Item dustItem) {
         LootPoolEntryContainer.Builder<?> dustEntryBuilder = LootItem.lootTableItem(dustItem).when(ExplosionCondition.survivesExplosion());
-        LootPool.Builder poolBuilder = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(stoneBlock).when(hasSilkTouch()).otherwise(dustEntryBuilder));
+        LootPool.Builder poolBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(stoneBlock).when(hasSilkTouch()).otherwise(dustEntryBuilder));
         LootTable.Builder tableBuilder = LootTable.lootTable().withPool(poolBuilder);
         this.registerLootTableBuilder(stoneBlock, tableBuilder);
     }
     
     protected void registerGemOreTable(Block oreBlock, Item gemItem) {
-        Holder<Enchantment> fortuneHolder = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        Holder<Enchantment> fortuneHolder = this.enchantments.getOrThrow(Enchantments.FORTUNE);
         LootPoolEntryContainer.Builder<?> gemEntryBuilder = LootItem.lootTableItem(gemItem).apply(ApplyBonusCount.addOreBonusCount(fortuneHolder)).apply(ApplyExplosionDecay.explosionDecay());
-        LootTable.Builder tableBuilder = LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(oreBlock).when(hasSilkTouch()).otherwise(gemEntryBuilder)));
+        LootTable.Builder tableBuilder = LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(oreBlock).when(hasSilkTouch()).otherwise(gemEntryBuilder)));
         this.registerLootTableBuilder(oreBlock, tableBuilder);
     }
     
-    protected void registerMultiGemOreTable(Block oreBlock, Item gemItem, float minGems, float maxGems) {
-        Holder<Enchantment> fortuneHolder = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
-        LootPoolEntryContainer.Builder<?> gemEntryBuilder = LootItem.lootTableItem(gemItem).apply(SetItemCountFunction.setCount(UniformGenerator.between(minGems, maxGems))).apply(ApplyBonusCount.addUniformBonusCount(fortuneHolder)).apply(ApplyExplosionDecay.explosionDecay());
-        LootTable.Builder tableBuilder = LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(oreBlock).when(hasSilkTouch()).otherwise(gemEntryBuilder)));
+    protected void registerMultiGemOreTable(Block oreBlock, Item gemItem, int minGems, int maxGems) {
+        Holder<Enchantment> fortuneHolder = this.enchantments.getOrThrow(Enchantments.FORTUNE);
+        LootPoolEntryContainer.Builder<?> gemEntryBuilder = LootItem.lootTableItem(gemItem).apply(SetItemCountFunction.setCount(ContextIntProviders.between(minGems, maxGems))).apply(ApplyBonusCount.addUniformBonusCount(fortuneHolder)).apply(ApplyExplosionDecay.explosionDecay());
+        LootTable.Builder tableBuilder = LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(oreBlock).when(hasSilkTouch()).otherwise(gemEntryBuilder)));
         this.registerLootTableBuilder(oreBlock, tableBuilder);
     }
     
     protected void registerManaBearingDeviceTable(Block block) {
-        LootPool.Builder poolBuilder = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block).apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())))
+        LootPool.Builder poolBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block).apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponentsPM.CAPABILITY_MANA_STORAGE.get())))
                 .when(ExplosionCondition.survivesExplosion());
         LootTable.Builder tableBuilder = LootTable.lootTable().withPool(poolBuilder);
         this.registerLootTableBuilder(block, tableBuilder);
     }
     
     protected void registerPulsingLogTable(Block block) {
-        LootPool.Builder logBuilder = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block)).when(ExplosionCondition.survivesExplosion());
-        LootPool.Builder pulseBuilder = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ItemsPM.HEARTWOOD.get()))
-                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(AbstractPhasingLogBlock.PULSING, true)));
+        LootPool.Builder logBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block)).when(ExplosionCondition.survivesExplosion());
+        LootPool.Builder pulseBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.HEARTWOOD.get()))
+                .when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(AbstractPhasingLogBlock.PULSING, true)));
         LootTable.Builder tableBuilder = LootTable.lootTable().withPool(logBuilder).withPool(pulseBuilder);
         this.registerLootTableBuilder(block, tableBuilder);
     }
     
-    protected void registerSplittingTable(Block block, Item splitItem, NumberProvider splitCount, OptionalInt maxWithFortune) {
-        Holder<Enchantment> fortuneHolder = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+    protected void registerSplittingTable(Block block, Item splitItem, Holder<ContextIntProvider> splitCount, OptionalInt maxWithFortune) {
+        Holder<Enchantment> fortuneHolder = this.enchantments.getOrThrow(Enchantments.FORTUNE);
         var builder = LootItem.lootTableItem(splitItem).apply(SetItemCountFunction.setCount(splitCount));
         if (maxWithFortune.isPresent()) {
-            builder = builder.apply(ApplyBonusCount.addUniformBonusCount(fortuneHolder)).apply(LimitCount.limitCount(IntRange.upperBound(maxWithFortune.getAsInt())));
+            builder = builder.apply(ApplyBonusCount.addUniformBonusCount(fortuneHolder)).apply(LimitCount.limitCount(IntLimit.upperBound(maxWithFortune.getAsInt())));
         }
         builder = builder.apply(ApplyExplosionDecay.explosionDecay());
-        LootTable.Builder tableBuilder = LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block).when(hasSilkTouch()).otherwise(builder)));
+        LootTable.Builder tableBuilder = LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block).when(hasSilkTouch()).otherwise(builder)));
         this.registerLootTableBuilder(block, tableBuilder);
     }
 

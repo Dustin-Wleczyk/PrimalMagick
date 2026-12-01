@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:hallowood_planks"
+        "recipes": "primalmagick:hallowood_planks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

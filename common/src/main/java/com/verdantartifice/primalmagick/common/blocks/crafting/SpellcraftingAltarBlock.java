@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.crafting;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.crafting.SpellcraftingAltarTileEntity;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
@@ -46,8 +45,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class SpellcraftingAltarBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<SpellcraftingAltarBlock> CODEC = simpleCodec(SpellcraftingAltarBlock::new);
-    
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     protected static final VoxelShape SHAPE = VoxelShapeUtils.fromModel(ResourceUtils.loc("block/spellcrafting_altar"));
 
@@ -131,9 +128,4 @@ public class SpellcraftingAltarBlock extends BaseEntityBlock implements SimpleWa
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

@@ -61,7 +61,7 @@ public class PixieHouseOccupantLayer extends RenderLayer<PixieHouseRenderState, 
             poseStack.translate(0D, -0.25D + yBob, 0D);
             poseStack.scale(0.25F, 0.25F, 0.25F);
             model.setupAnim(PIXIE_RENDER_STATE);
-            submitNodeCollector.submitModel(model, PIXIE_RENDER_STATE, poseStack, TEXTURES.get(rank), lightCoords, OverlayTexture.NO_OVERLAY, 0, null);
+            submitNodeCollector.submitModel(model, PIXIE_RENDER_STATE, poseStack, TEXTURES.get(rank), lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
 
             // Render falling pixie dust
@@ -76,10 +76,10 @@ public class PixieHouseOccupantLayer extends RenderLayer<PixieHouseRenderState, 
             PixieModel model = rank == PixieRank.MAJESTIC ? this.royalDrainedPixieModel : this.baseDrainedPixieModel;
             poseStack.pushPose();
             poseStack.translate(0D, 0.27D, -0.25D);
-            poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            poseStack.rotate(Axis.XP.rotationDegrees(-90.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(180.0F));
             poseStack.scale(0.25F, 0.25F, 0.25F);
-            submitNodeCollector.submitModel(model, PIXIE_RENDER_STATE, poseStack, TEXTURES.get(rank), lightCoords, OverlayTexture.NO_OVERLAY, 0, null);
+            submitNodeCollector.submitModel(model, PIXIE_RENDER_STATE, poseStack, TEXTURES.get(rank), lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }
     }

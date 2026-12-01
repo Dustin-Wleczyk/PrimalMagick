@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:blaze_powder_from_emberflower"
+        "recipes": "primalmagick:blaze_powder_from_emberflower"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

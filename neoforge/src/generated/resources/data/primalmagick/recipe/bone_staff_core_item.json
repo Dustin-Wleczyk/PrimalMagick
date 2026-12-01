@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "expertiseGroup": "primalmagick:bone_core",
   "key": {
     "#": "minecraft:bone",

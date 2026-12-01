@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.trees;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.entities.treefolk.TreefolkEntity;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -12,6 +11,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,8 +29,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class TreefolkSproutBlock extends BushBlock implements BonemealableBlock {
-    public static final MapCodec<BushBlock> CODEC = simpleCodec(TreefolkSproutBlock::new);
-    
     public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
     protected static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 12.0D, 14.0D);
     
@@ -72,23 +70,18 @@ public class TreefolkSproutBlock extends BushBlock implements BonemealableBlock 
     }
 
     @Override
-    public boolean isValidBonemealTarget(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState, BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(@NotNull Level pLevel, @NotNull RandomSource pRandom, @NotNull BlockPos pPos, @NotNull BlockState pState) {
+    public boolean isBonemealSuccess(@NotNull Level pLevel, @NotNull RandomSource pRandom, @NotNull BlockPos pPos, @NotNull BlockState pState, BonemealSource source) {
         return pRandom.nextDouble() < 0.45D;
     }
 
     @Override
-    public void performBonemeal(@NotNull ServerLevel pLevel, @NotNull RandomSource pRandom, @NotNull BlockPos pPos, @NotNull BlockState pState) {
+    public void performBonemeal(@NotNull ServerLevel pLevel, @NotNull RandomSource pRandom, @NotNull BlockPos pPos, @NotNull BlockState pState, BonemealSource source) {
         this.advanceTree(pLevel, pPos, pState, pRandom);
     }
 
-    @Override
-    @NotNull
-    public MapCodec<BushBlock> codec() {
-        return CODEC;
-    }
 }

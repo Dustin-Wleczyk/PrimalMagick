@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.loot.modifiers;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -32,7 +34,7 @@ public class BonusNuggetModifier extends LootModifier {
     protected final float chance;
     protected final Map<TagKey<Block>, TagKey<Item>> nuggetMap;
     
-    public BonusNuggetModifier(LootItemCondition[] conditions, int priority, Map<TagKey<Block>, TagKey<Item>> nuggetMap, float chance) {
+    public BonusNuggetModifier(Optional<Holder<LootItemCondition>> conditions, int priority, Map<TagKey<Block>, TagKey<Item>> nuggetMap, float chance) {
         super(conditions, priority);
         this.nuggetMap = nuggetMap;
         this.chance = chance;

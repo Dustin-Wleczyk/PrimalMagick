@@ -46,7 +46,7 @@ public class RunescribingAltarTER implements BlockEntityRenderer<RunescribingAlt
     public void submit(@NotNull RunescribingAltarTER.RenderState renderState, @NotNull PoseStack poseStack, @NotNull SubmitNodeCollector submitNodeCollector, @NotNull CameraRenderState cameraRenderState) {
         poseStack.pushPose();
         poseStack.translate(0.5D, 1.1D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.stackRotation));   // Spin the stack around its Y-axis
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.stackRotation));   // Spin the stack around its Y-axis
         poseStack.scale(0.75F, 0.75F, 0.75F);
         SubModelRenderHelper.submitItemModel(
                 Services.ITEMS_REGISTRY.getKey(this.getRuneStack().getItem()),

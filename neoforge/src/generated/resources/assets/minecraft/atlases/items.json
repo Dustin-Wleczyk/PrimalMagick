@@ -10,18 +10,18 @@
     },
     {
       "type": "minecraft:paletted_permutations",
-      "palette_key": "minecraft:trims/color_palettes/trim_palette",
+      "palette_key": "minecraft:palettes/trim_base",
       "permutations": {
-        "amethyst": "minecraft:trims/color_palettes/amethyst",
-        "copper": "minecraft:trims/color_palettes/copper",
-        "diamond": "minecraft:trims/color_palettes/diamond",
-        "emerald": "minecraft:trims/color_palettes/emerald",
-        "gold": "minecraft:trims/color_palettes/gold",
-        "iron": "minecraft:trims/color_palettes/iron",
-        "lapis": "minecraft:trims/color_palettes/lapis",
-        "netherite": "minecraft:trims/color_palettes/netherite",
-        "quartz": "minecraft:trims/color_palettes/quartz",
-        "redstone": "minecraft:trims/color_palettes/redstone"
+        "amethyst": "minecraft:palettes/trim/amethyst",
+        "copper": "minecraft:palettes/trim/copper",
+        "diamond": "minecraft:palettes/trim/diamond",
+        "emerald": "minecraft:palettes/trim/emerald",
+        "gold": "minecraft:palettes/trim/gold",
+        "iron": "minecraft:palettes/trim/iron",
+        "lapis": "minecraft:palettes/trim/lapis",
+        "netherite": "minecraft:palettes/trim/netherite",
+        "quartz": "minecraft:palettes/trim/quartz",
+        "redstone": "minecraft:palettes/trim/redstone"
       },
       "textures": [
         "primalmagick:trims/items/robe_chest_trim",

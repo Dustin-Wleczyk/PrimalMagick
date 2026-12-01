@@ -4,7 +4,8 @@ import com.verdantartifice.primalmagick.Constants;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.platform.Services;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.ResourceKey;
@@ -18,15 +19,14 @@ import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFu
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -40,7 +40,7 @@ public class EntityLootTables extends EntityLootSubProvider {
 
     protected final Set<Identifier> registeredEntities = new HashSet<>();
     
-    public EntityLootTables(HolderLookup.Provider registries) {
+    public EntityLootTables(LootTableSubProvider.Context registries) {
         super(FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
@@ -73,8 +73,8 @@ public class EntityLootTables extends EntityLootSubProvider {
     }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> writer) {
-        super.generate(writer);
+    public void run() {
+        super.run();
         this.checkExpectations();
     }
 
@@ -94,39 +94,39 @@ public class EntityLootTables extends EntityLootSubProvider {
         this.registerEmptyLootTable(EntityTypesPM.SIN_CRYSTAL.get());
         this.registerEmptyLootTable(EntityTypesPM.FLYING_CARPET.get());
         this.registerEmptyLootTable(EntityTypesPM.PIXIE_HOUSE.get());
-        this.registerLootTable(EntityTypesPM.TREEFOLK.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.HEARTWOOD.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F))).apply(SmeltItemFunction.smelted().when(this.shouldSmeltLoot())).apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F))))));
+        this.registerLootTable(EntityTypesPM.TREEFOLK.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.HEARTWOOD.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1))).apply(SmeltItemFunction.smelted().when(this.shouldSmeltLoot())).apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F))))));
         this.registerLootTable(EntityTypesPM.INNER_DEMON.get(), LootTable.lootTable()); // Loot dropped by Inner Demons is special, so use an empty table
         this.registerLootTable(EntityTypesPM.FRIENDLY_WITCH.get(), LootTable.lootTable());  // No loot dropped by Friendly Witches, so use an empty table
-        this.registerLootTable(EntityTypesPM.PRIMALITE_GOLEM.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.PRIMALITE_INGOT.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(3.0F, 5.0F))))));
-        this.registerLootTable(EntityTypesPM.HEXIUM_GOLEM.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.HEXIUM_INGOT.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(3.0F, 5.0F))))));
-        this.registerLootTable(EntityTypesPM.HALLOWSTEEL_GOLEM.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.HALLOWSTEEL_INGOT.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(3.0F, 5.0F))))));
-        this.registerLootTable(EntityTypesPM.BASIC_EARTH_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_EARTH_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_EARTH_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_EARTH_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_EARTH_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_EARTH_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.BASIC_SEA_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_SEA_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_SEA_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_SEA_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_SEA_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_SEA_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.BASIC_SKY_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_SKY_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_SKY_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_SKY_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_SKY_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_SKY_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.BASIC_SUN_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_SUN_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_SUN_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_SUN_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_SUN_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_SUN_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.BASIC_MOON_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_MOON_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_MOON_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_MOON_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_MOON_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_MOON_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.BASIC_BLOOD_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_BLOOD_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_BLOOD_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_BLOOD_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_BLOOD_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_BLOOD_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.BASIC_INFERNAL_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_INFERNAL_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_INFERNAL_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_INFERNAL_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_INFERNAL_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_INFERNAL_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.BASIC_VOID_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_VOID_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_VOID_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_VOID_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_VOID_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_VOID_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.BASIC_HALLOWED_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_HALLOWED_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.GRAND_HALLOWED_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_HALLOWED_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
-        this.registerLootTable(EntityTypesPM.MAJESTIC_HALLOWED_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_HALLOWED_PIXIE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.PRIMALITE_GOLEM.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.PRIMALITE_INGOT.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))))));
+        this.registerLootTable(EntityTypesPM.HEXIUM_GOLEM.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.HEXIUM_INGOT.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))))));
+        this.registerLootTable(EntityTypesPM.HALLOWSTEEL_GOLEM.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.HALLOWSTEEL_INGOT.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))))));
+        this.registerLootTable(EntityTypesPM.BASIC_EARTH_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_EARTH_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_EARTH_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_EARTH_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_EARTH_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_EARTH_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.BASIC_SEA_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_SEA_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_SEA_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_SEA_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_SEA_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_SEA_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.BASIC_SKY_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_SKY_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_SKY_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_SKY_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_SKY_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_SKY_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.BASIC_SUN_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_SUN_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_SUN_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_SUN_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_SUN_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_SUN_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.BASIC_MOON_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_MOON_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_MOON_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_MOON_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_MOON_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_MOON_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.BASIC_BLOOD_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_BLOOD_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_BLOOD_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_BLOOD_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_BLOOD_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_BLOOD_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.BASIC_INFERNAL_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_INFERNAL_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_INFERNAL_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_INFERNAL_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_INFERNAL_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_INFERNAL_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.BASIC_VOID_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_VOID_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_VOID_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_VOID_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_VOID_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_VOID_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.BASIC_HALLOWED_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_BASIC_HALLOWED_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.GRAND_HALLOWED_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_GRAND_HALLOWED_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
+        this.registerLootTable(EntityTypesPM.MAJESTIC_HALLOWED_PIXIE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(ItemsPM.DRAINED_MAJESTIC_HALLOWED_PIXIE.get()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))));
         this.registerLootTable(EntityTypesPM.BASIC_GUARDIAN_PIXIE.get(), LootTable.lootTable());  // No loot dropped by Guardian Pixies, so use an empty table
         this.registerLootTable(EntityTypesPM.GRAND_GUARDIAN_PIXIE.get(), LootTable.lootTable());  // No loot dropped by Guardian Pixies, so use an empty table
         this.registerLootTable(EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE.get(), LootTable.lootTable());  // No loot dropped by Guardian Pixies, so use an empty table

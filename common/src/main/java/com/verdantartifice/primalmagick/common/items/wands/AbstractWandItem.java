@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.items.wands;
 
+import net.minecraft.world.item.component.SwingAnimation;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.client.util.ClientUtils;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
@@ -171,7 +172,7 @@ public abstract class AbstractWandItem extends Item implements IWand {
                 } else if (ManaManager.consumeMana(playerIn, stack, activeSpell.getManaCost(), worldIn.registryAccess())) {
                     // If the wand contains enough mana, consume it and cast the spell
                     activeSpell.cast(worldIn, playerIn, stack);
-                    playerIn.swing(handIn);
+                    playerIn.swing(handIn, SwingAnimation.DEFAULT, false);
                     return InteractionResult.SUCCESS_SERVER.heldItemTransformedTo(stack);
                 } else {
                     return InteractionResult.FAIL;

@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class StartProjectPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("start_project");
+    public static final CustomPacketPayload.Type<StartProjectPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, StartProjectPacket> STREAM_CODEC = StreamCodec.ofMember(StartProjectPacket::encode, StartProjectPacket::decode);
 
     protected final int windowId;
@@ -27,8 +28,9 @@ public class StartProjectPacket implements IMessageToServer {
         this.windowId = windowId;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<StartProjectPacket> type() {
+        return TYPE;
     }
 
     public static void encode(StartProjectPacket message, RegistryFriendlyByteBuf buf) {

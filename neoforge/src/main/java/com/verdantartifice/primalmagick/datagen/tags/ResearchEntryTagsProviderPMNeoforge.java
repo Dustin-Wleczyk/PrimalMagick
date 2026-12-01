@@ -8,7 +8,7 @@ import com.verdantartifice.primalmagick.common.tags.ResearchEntryTagsPM;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.KeyTagProvider;
+import net.minecraft.data.tags.TagsProvider;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -18,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
  * 
  * @author Daedalus4096
  */
-public class ResearchEntryTagsProviderPMNeoforge extends KeyTagProvider<ResearchEntry> {
+public class ResearchEntryTagsProviderPMNeoforge extends TagsProvider<ResearchEntry> {
     public ResearchEntryTagsProviderPMNeoforge(PackOutput output, CompletableFuture<Provider> future) {
         super(output, RegistryKeysPM.RESEARCH_ENTRIES, future, Constants.MOD_ID);
     }

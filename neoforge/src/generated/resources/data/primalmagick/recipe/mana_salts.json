@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "ingredients": [
     "#c:dusts/redstone",
     "primalmagick:refined_salt",

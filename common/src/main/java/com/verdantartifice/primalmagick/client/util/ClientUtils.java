@@ -74,7 +74,7 @@ public class ClientUtils {
      */
     public static void openGrimoireScreen() {
         Minecraft mc = Minecraft.getInstance();
-        mc.setScreen(new GrimoireScreen());
+        mc.gui.setScreen(new GrimoireScreen());
     }
     
     /**
@@ -87,6 +87,6 @@ public class ClientUtils {
      */
     public static void openStaticBookScreen(BookView view, BookType bookType) {
         Minecraft mc = Minecraft.getInstance();
-        mc.setScreen(new StaticBookViewScreen(view, bookType));
+        mc.gui.setScreen(new StaticBookViewScreen(view, bookType));
     }
 }

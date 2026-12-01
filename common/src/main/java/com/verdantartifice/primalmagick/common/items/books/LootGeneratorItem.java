@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.items.books;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -48,7 +49,7 @@ public class LootGeneratorItem extends Item {
             serverPlayer.level().playSound((Player)null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, ((serverPlayer.getRandom().nextFloat() - serverPlayer.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
             serverPlayer.getItemInHand(pUsedHand).shrink(1);
             if (!generatedStack.isEmpty() && !serverPlayer.getInventory().add(generatedStack)) {
-                serverPlayer.drop(generatedStack, false);
+                serverPlayer.drop(generatedStack, false, Prediction.SERVER_ONLY);
             }
         }
         return super.use(pLevel, pPlayer, pUsedHand);

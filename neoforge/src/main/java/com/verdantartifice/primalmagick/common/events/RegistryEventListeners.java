@@ -16,7 +16,7 @@ import com.verdantartifice.primalmagick.platform.registries.SpellVehicleTypeRegi
 import com.verdantartifice.primalmagick.platform.registries.WeightFunctionTypeRegistryServiceNeoforge;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 
 /**
@@ -44,7 +44,7 @@ public class RegistryEventListeners {
     }
 
     @SubscribeEvent
-    public static void onNewDatapackRegistry(DataPackRegistryEvent.NewRegistry event) {
-        RegistryEvents.onNewDatapackRegistry(event::dataPackRegistry);
+    public static void onNewDatapackRegistry(NewDatapackRegistryEvent event) {
+        RegistryEvents.onNewDatapackRegistry(event::worldRegistry);
     }
 }

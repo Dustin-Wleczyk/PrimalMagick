@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:lore_tablet_dirty"
+        "recipes": "primalmagick:lore_tablet_dirty"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,6 +27,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class SyncKnowledgePacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("sync_knowledge");
+    public static final CustomPacketPayload.Type<SyncKnowledgePacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncKnowledgePacket> STREAM_CODEC = StreamCodec.composite(
             PlayerKnowledge.STREAM_CODEC, p -> p.packetKnowledge,
             SyncKnowledgePacket::new);
@@ -37,8 +38,9 @@ public class SyncKnowledgePacket implements IMessageToClient {
         this.packetKnowledge = knowledge;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SyncKnowledgePacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<SyncKnowledgePacket> ctx) {

@@ -195,7 +195,7 @@ public class BlockBreaker {
                         boolean canHarvest = (this.alwaysDrop || Services.BLOCK_STATES.canHarvestBlock(state, world, this.pos, serverPlayer));
                         boolean success = this.removeBlock(world, harvestTool, canHarvest);
                         if (success && canHarvest) {
-                            block.playerDestroy(world, serverPlayer, this.pos, state, tile, harvestTool);
+                            block.playerDestroy(serverWorld, serverPlayer, this.pos, state, tile, harvestTool);
                         }
                         if (success && exp > 0) {
                             block.popExperience(serverWorld, this.pos, exp);

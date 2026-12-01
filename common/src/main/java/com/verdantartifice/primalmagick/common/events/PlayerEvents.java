@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.events;
 
+import net.minecraft.util.Prediction;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.common.attunements.AttunementAttributeModifiers;
@@ -64,7 +65,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
@@ -81,6 +82,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -363,8 +365,9 @@ public class PlayerEvents {
                         ManaStorage manaCap = slotStack.get(DataComponentsPM.CAPABILITY_MANA_STORAGE.get());
                         if (manaCap != null && manaCap.getManaStored(Sources.EARTH) >= WardingModuleItem.REGEN_COST) {
                             // Consume mana from warded armor stacks to regenerate a single point of ward
-                            manaCap.extractMana(Sources.EARTH, WardingModuleItem.REGEN_COST, false);
-                            slotStack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), manaCap);
+                            ManaStorage remainingMana = manaCap.copy();
+                            remainingMana.extractMana(Sources.EARTH, WardingModuleItem.REGEN_COST, false);
+                            slotStack.set(DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), remainingMana);
                             wardCap.incrementCurrentWard();
                             wardCap.sync(player);
                             player.connection.send(new ClientboundSetEquipmentPacket(player.getId(), List.of(Pair.of(slot, slotStack.copy()))));
@@ -540,7 +543,7 @@ public class PlayerEvents {
         
         // Give the dream journal to the player and announce it
         if (!player.addItem(journal)) {
-            player.drop(journal, false);
+            player.drop(journal, false, Prediction.SERVER_ONLY);
         }
         player.sendSystemMessage(Component.translatable("event.primalmagick.got_dream").withStyle(ChatFormatting.GREEN));
     }
@@ -583,46 +586,37 @@ public class PlayerEvents {
         }
     }
     
-    public static void onUseHoe(Player player, UseOnContext context, Consumer<BlockState> stateUpdater) {
+    public static boolean onUseHoe(Player player, UseOnContext context) {
         ItemStack stack = context.getItemInHand();
-        int enchantLevel = EnchantmentHelperPM.getEnchantmentLevel(stack, EnchantmentsPM.VERDANT, context.getPlayer().registryAccess());
-        if (enchantLevel > 0) {
-            Level level = context.getLevel();
-            BlockPos pos = context.getClickedPos();
-            BlockState state = level.getBlockState(pos);
-            if (!player.isShiftKeyDown() && state.getBlock() instanceof BonemealableBlock mealBlock) {
-                if (mealBlock.isValidBonemealTarget(level, pos, state)) {
-                    if (level instanceof ServerLevel serverLevel) {
-                        if (mealBlock.isBonemealSuccess(level, level.getRandom(), pos, state)) {
-                            mealBlock.performBonemeal(serverLevel, level.getRandom(), pos, state);
-                        }
-                        
-                        // Damage the stack and cancel the rest of the hoe functionality.
-                        final int baseDamage = 8;
-                        int damage = (baseDamage >> (enchantLevel - 1));
-                        if (damage > 0) {
-                            stack.hurtAndBreak(damage, player, context.getHand().asEquipmentSlot());
-                        }
-                        
-                        // Explicitly set the final block state in the event so that the hoe's useOn method does not return PASS and
-                        // the appropriate client/server syncing is performed.
-                        stateUpdater.accept(level.getBlockState(pos));
-                    }
-                    if (!level.isClientSide()) {
-                        level.levelEvent(1505, pos, 0);
-                    }
-                }
-            }
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+        int enchantLevel = EnchantmentHelperPM.getEnchantmentLevel(stack, EnchantmentsPM.VERDANT, player.registryAccess());
+        if (enchantLevel <= 0 || player.isShiftKeyDown()
+                || !(state.getBlock() instanceof BonemealableBlock plant)
+                || !plant.isValidBonemealTarget(level, pos, state, BonemealSource.INTERACTION)) {
+            return false;
         }
+        if (level instanceof ServerLevel serverLevel) {
+            if (plant.isBonemealSuccess(level, level.getRandom(), pos, state, BonemealSource.INTERACTION)) {
+                plant.performBonemeal(serverLevel, level.getRandom(), pos, state, BonemealSource.INTERACTION);
+            }
+            int damage = 8 >> (enchantLevel - 1);
+            if (damage > 0) {
+                stack.hurtAndBreak(damage, player, context.getHand().asEquipmentSlot());
+            }
+            serverLevel.levelEvent(1505, pos, 0);
+        }
+        return true;
     }
-    
+
     public static void onEntityInteract(Player player, InteractionHand hand, Entity target) {
         ItemStack stack = player.getItemInHand(hand);
         Level level = target.level();
         
         // Befriend the targeted witch, if appropriate
         if ( !level.isClientSide() && 
-             target.is(EntityType.WITCH) &&
+             target.is(EntityTypes.WITCH) &&
              stack.getItem() instanceof NameTagItem && 
              stack.getHoverName().getString().equals(FriendlyWitchEntity.HONORED_NAME)) {
             // Enqueue an entity swapper to perform the switch between mob types

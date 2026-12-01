@@ -75,9 +75,9 @@ public class ManaRelayTER implements BlockEntityRenderer<ManaRelayTileEntity, Ma
         SpriteId frameSprite = this.getFrameSprite(renderState.tier);
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-renderState.coreRotation));   // Spin the frame around its Y-axis
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
+        poseStack.rotate(Axis.YP.rotationDegrees(-renderState.coreRotation));   // Spin the frame around its Y-axis
+        poseStack.rotate(Axis.ZP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
         poseStack.scale(baseScale, baseScale, baseScale);
         submitNodeCollector.submitModelPart(this.frameModel.root(), poseStack, frameSprite.renderType(RenderTypes::entitySolid),
                 renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.context.sprites().get(frameSprite));
@@ -87,14 +87,23 @@ public class ManaRelayTER implements BlockEntityRenderer<ManaRelayTileEntity, Ma
         final float coreScale = 0.375F;
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.coreRotation));    // Spin the core around its Y-axis
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.coreRotation));    // Spin the core around its Y-axis
+        poseStack.rotate(Axis.ZP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
         poseStack.scale(baseScale, baseScale, baseScale);
         poseStack.scale(coreScale, coreScale, coreScale);
-        submitNodeCollector.submitModelPart(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid),
-                renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.context.sprites().get(CORE), renderState.coreColor,
-                renderState.breakProgress);
+        submitNodeCollector.submitModelPart(
+                this.manaCubeModel.root(),
+                poseStack,
+                CORE.renderType(RenderTypes::entitySolid),
+                renderState.lightCoords,
+                OverlayTexture.NO_OVERLAY,
+                this.context.sprites().get(CORE),
+                renderState.coreColor
+        );
+        if (renderState.breakProgress != null) {
+            submitNodeCollector.order(1).submitCrumblingOverlay(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.coreColor, renderState.breakProgress);
+        }
         poseStack.popPose();
 
         poseStack.popPose();

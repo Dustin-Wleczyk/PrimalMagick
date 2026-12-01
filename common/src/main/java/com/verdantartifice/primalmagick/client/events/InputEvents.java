@@ -31,12 +31,12 @@ public class InputEvents {
     
     public static void onClientTickEvent() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.screen == null && mc.player != null) {
+        if (mc.gui.screen() == null && mc.player != null) {
             boolean spellSelectKeyIsDown = KeyBindings.CHANGE_SPELL_KEY.isDown();
             if (spellSelectKeyIsDown && !SPELL_SELECT_KEY_WAS_DOWN) {
                 while (KeyBindings.CHANGE_SPELL_KEY.consumeClick()) {
-                    if (mc.screen == null && (mc.player.getMainHandItem().getItem() instanceof IWand || mc.player.getOffhandItem().getItem() instanceof IWand)) {
-                        mc.setScreen(new SpellSelectionRadialScreen());
+                    if (mc.gui.screen() == null && (mc.player.getMainHandItem().getItem() instanceof IWand || mc.player.getOffhandItem().getItem() instanceof IWand)) {
+                        mc.gui.setScreen(new SpellSelectionRadialScreen());
                     }
                 }
             }

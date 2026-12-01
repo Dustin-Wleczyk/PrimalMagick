@@ -7,7 +7,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:fire_resistance"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:fire_resistance"
+              }
             }
           }
         ]
@@ -20,7 +22,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:harming"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:harming"
+              }
             }
           }
         ]
@@ -33,7 +37,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:healing"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:healing"
+              }
             }
           }
         ]
@@ -46,7 +52,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:infested"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:infested"
+              }
             }
           }
         ]
@@ -59,7 +67,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:invisibility"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:invisibility"
+              }
             }
           }
         ]
@@ -72,7 +82,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:leaping"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:leaping"
+              }
             }
           }
         ]
@@ -85,7 +97,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_fire_resistance"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_fire_resistance"
+              }
             }
           }
         ]
@@ -98,7 +112,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_invisibility"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_invisibility"
+              }
             }
           }
         ]
@@ -111,7 +127,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_leaping"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_leaping"
+              }
             }
           }
         ]
@@ -124,7 +142,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_night_vision"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_night_vision"
+              }
             }
           }
         ]
@@ -137,7 +157,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_poison"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_poison"
+              }
             }
           }
         ]
@@ -150,7 +172,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_regeneration"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_regeneration"
+              }
             }
           }
         ]
@@ -163,7 +187,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_slow_falling"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_slow_falling"
+              }
             }
           }
         ]
@@ -176,7 +202,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_slowness"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_slowness"
+              }
             }
           }
         ]
@@ -189,7 +217,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_strength"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_strength"
+              }
             }
           }
         ]
@@ -202,7 +232,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_swiftness"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_swiftness"
+              }
             }
           }
         ]
@@ -215,7 +247,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_turtle_master"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_turtle_master"
+              }
             }
           }
         ]
@@ -228,7 +262,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_water_breathing"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_water_breathing"
+              }
             }
           }
         ]
@@ -241,7 +277,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:long_weakness"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:long_weakness"
+              }
             }
           }
         ]
@@ -254,7 +292,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:luck"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:luck"
+              }
             }
           }
         ]
@@ -267,7 +307,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:night_vision"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:night_vision"
+              }
             }
           }
         ]
@@ -280,7 +322,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:oozing"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:oozing"
+              }
             }
           }
         ]
@@ -293,7 +337,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:poison"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:poison"
+              }
             }
           }
         ]
@@ -306,7 +352,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:regeneration"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:regeneration"
+              }
             }
           }
         ]
@@ -319,7 +367,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:slow_falling"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:slow_falling"
+              }
             }
           }
         ]
@@ -332,7 +382,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:slowness"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:slowness"
+              }
             }
           }
         ]
@@ -345,7 +397,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strength"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strength"
+              }
             }
           }
         ]
@@ -358,7 +412,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_harming"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_harming"
+              }
             }
           }
         ]
@@ -371,7 +427,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_healing"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_healing"
+              }
             }
           }
         ]
@@ -384,7 +442,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_leaping"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_leaping"
+              }
             }
           }
         ]
@@ -397,7 +457,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_poison"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_poison"
+              }
             }
           }
         ]
@@ -410,7 +472,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_regeneration"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_regeneration"
+              }
             }
           }
         ]
@@ -423,7 +487,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_slowness"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_slowness"
+              }
             }
           }
         ]
@@ -436,7 +502,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_strength"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_strength"
+              }
             }
           }
         ]
@@ -449,7 +517,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_swiftness"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_swiftness"
+              }
             }
           }
         ]
@@ -462,7 +532,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:strong_turtle_master"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:strong_turtle_master"
+              }
             }
           }
         ]
@@ -475,7 +547,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:swiftness"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:swiftness"
+              }
             }
           }
         ]
@@ -488,7 +562,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:turtle_master"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:turtle_master"
+              }
             }
           }
         ]
@@ -501,7 +577,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:water_breathing"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:water_breathing"
+              }
             }
           }
         ]
@@ -514,7 +592,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:weakness"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:weakness"
+              }
             }
           }
         ]
@@ -527,7 +607,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:weaving"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:weaving"
+              }
             }
           }
         ]
@@ -540,7 +622,9 @@
           {
             "items": "primalmagick:alchemical_bomb",
             "predicates": {
-              "minecraft:potion_contents": "minecraft:wind_charged"
+              "minecraft:potion_contents": {
+                "potions": "minecraft:wind_charged"
+              }
             }
           }
         ]

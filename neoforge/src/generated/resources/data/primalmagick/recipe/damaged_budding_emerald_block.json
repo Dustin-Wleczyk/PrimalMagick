@@ -2,7 +2,6 @@
   "type": "primalmagick:shapeless_arcane",
   "baseExpertiseOverride": 0,
   "bonusExpertiseOverride": 0,
-  "category": "arcane",
   "ingredients": [
     "minecraft:emerald_block",
     "primalmagick:energized_emerald"

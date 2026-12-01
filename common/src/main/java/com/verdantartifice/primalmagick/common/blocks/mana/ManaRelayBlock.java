@@ -1,7 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.mana;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
@@ -23,11 +21,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class ManaRelayBlock extends BaseEntityBlock implements ITieredDevice {
-    public static final MapCodec<ManaRelayBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            DeviceTier.CODEC.fieldOf("tier").forGetter(b -> b.tier),
-            propertiesCodec()
-    ).apply(instance, ManaRelayBlock::new));
-
     protected static final VoxelShape SHAPE = Block.box(4.0D, 4.0D, 4.0D, 12.0D, 12.0D, 12.0D);
 
     protected final DeviceTier tier;
@@ -62,8 +55,4 @@ public class ManaRelayBlock extends BaseEntityBlock implements ITieredDevice {
         return createTickerHelper(pBlockEntityType, BlockEntityTypesPM.MANA_RELAY.get(), ManaRelayTileEntity::tick);
     }
 
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

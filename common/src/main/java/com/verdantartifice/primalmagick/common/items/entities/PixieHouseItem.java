@@ -43,7 +43,7 @@ public abstract class PixieHouseItem extends Item {
             AABB aabb = EntityTypesPM.PIXIE_HOUSE.get().getDimensions().makeBoundingBox(vec3.x(), vec3.y(), vec3.z());
             if (level.noCollision(null, aabb) && level.getEntities(null, aabb).isEmpty()) {
                 if (level instanceof ServerLevel serverLevel) {
-                    Consumer<PixieHouseEntity> consumer = EntityType.createDefaultStackConfig(serverLevel, itemStack, pContext.getPlayer());
+                    var consumer = EntityType.<PixieHouseEntity>createDefaultStackConfig(serverLevel, itemStack, pContext.getPlayer());
                     PixieHouseEntity pixieHouse = EntityTypesPM.PIXIE_HOUSE.get().create(serverLevel, consumer, blockPos, EntitySpawnReason.SPAWN_ITEM_USE, true, true);
                     if (pixieHouse == null) {
                         return InteractionResult.FAIL;

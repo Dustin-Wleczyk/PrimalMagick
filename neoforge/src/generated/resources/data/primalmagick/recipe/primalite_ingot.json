@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "group": "primalite_ingot",
   "ingredients": [
     "#c:ingots/iron",

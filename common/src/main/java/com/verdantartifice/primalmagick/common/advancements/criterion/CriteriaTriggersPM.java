@@ -2,7 +2,7 @@ package com.verdantartifice.primalmagick.common.advancements.criterion;
 
 import com.verdantartifice.primalmagick.common.registries.IRegistryItem;
 import com.verdantartifice.primalmagick.platform.Services;
-import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 
 import java.util.function.Supplier;
 

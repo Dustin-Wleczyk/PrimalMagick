@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.mana;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.mana.WandChargerTileEntity;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -39,8 +38,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  */
 public class WandChargerBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<WandChargerBlock> CODEC = simpleCodec(WandChargerBlock::new);
-    
     public WandChargerBlock(Block.Properties properties) {
         super(properties);
 
@@ -109,9 +106,4 @@ public class WandChargerBlock extends BaseEntityBlock implements SimpleWaterlogg
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

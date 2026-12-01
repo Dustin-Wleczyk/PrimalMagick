@@ -8,7 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.tags.EntityTypeTags;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -32,48 +32,48 @@ public class EntityTypeTagsProviderPMNeoforge extends EntityTypeTagsProvider {
     @Override
     protected void addTags(@NotNull HolderLookup.Provider lookupProvider) {
         // Add entries to vanilla tags
-        this.tag(EntityTypeTags.IMPACT_PROJECTILES).add(EntityTypesPM.MANA_ARROW.get(), EntityTypesPM.PRIMALITE_TRIDENT.get(), EntityTypesPM.HEXIUM_TRIDENT.get(),
-                EntityTypesPM.HALLOWSTEEL_TRIDENT.get(), EntityTypesPM.FORBIDDEN_TRIDENT.get(), EntityTypesPM.APPLE.get());
+        this.tag(EntityTypeTags.IMPACT_PROJECTILES).add(EntityTypesPM.MANA_ARROW.getKey(), EntityTypesPM.PRIMALITE_TRIDENT.getKey(), EntityTypesPM.HEXIUM_TRIDENT.getKey(),
+                EntityTypesPM.HALLOWSTEEL_TRIDENT.getKey(), EntityTypesPM.FORBIDDEN_TRIDENT.getKey(), EntityTypesPM.APPLE.getKey());
         
         // Add entries to Forge tags
-        this.tag(CommonTags.EntityTypes.BOSSES).add(EntityTypesPM.INNER_DEMON.get());
+        this.tag(CommonTags.EntityTypes.BOSSES).add(EntityTypesPM.INNER_DEMON.getKey());
         
         // Create custom tags
-        this.tag(EntityTypeTagsPM.ENCHANTED_GOLEMS).add(EntityTypesPM.PRIMALITE_GOLEM.get(), EntityTypesPM.HEXIUM_GOLEM.get(), EntityTypesPM.HALLOWSTEEL_GOLEM.get());
-        this.tag(EntityTypeTagsPM.PIXIES).add(EntityTypesPM.BASIC_EARTH_PIXIE.get(), EntityTypesPM.GRAND_EARTH_PIXIE.get(), EntityTypesPM.MAJESTIC_EARTH_PIXIE.get(),
-                EntityTypesPM.BASIC_SEA_PIXIE.get(), EntityTypesPM.GRAND_SEA_PIXIE.get(), EntityTypesPM.MAJESTIC_SEA_PIXIE.get(),
-                EntityTypesPM.BASIC_SKY_PIXIE.get(), EntityTypesPM.GRAND_SKY_PIXIE.get(), EntityTypesPM.MAJESTIC_SKY_PIXIE.get(),
-                EntityTypesPM.BASIC_SUN_PIXIE.get(), EntityTypesPM.GRAND_SUN_PIXIE.get(), EntityTypesPM.MAJESTIC_SUN_PIXIE.get(),
-                EntityTypesPM.BASIC_MOON_PIXIE.get(), EntityTypesPM.GRAND_MOON_PIXIE.get(), EntityTypesPM.MAJESTIC_MOON_PIXIE.get(),
-                EntityTypesPM.BASIC_BLOOD_PIXIE.get(), EntityTypesPM.GRAND_BLOOD_PIXIE.get(), EntityTypesPM.MAJESTIC_BLOOD_PIXIE.get(),
-                EntityTypesPM.BASIC_INFERNAL_PIXIE.get(), EntityTypesPM.GRAND_INFERNAL_PIXIE.get(), EntityTypesPM.MAJESTIC_INFERNAL_PIXIE.get(),
-                EntityTypesPM.BASIC_VOID_PIXIE.get(), EntityTypesPM.GRAND_VOID_PIXIE.get(), EntityTypesPM.MAJESTIC_VOID_PIXIE.get(),
-                EntityTypesPM.BASIC_HALLOWED_PIXIE.get(), EntityTypesPM.GRAND_HALLOWED_PIXIE.get(), EntityTypesPM.MAJESTIC_HALLOWED_PIXIE.get(),
-                EntityTypesPM.BASIC_GUARDIAN_PIXIE.get(), EntityTypesPM.GRAND_GUARDIAN_PIXIE.get(), EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE.get());
+        this.tag(EntityTypeTagsPM.ENCHANTED_GOLEMS).add(EntityTypesPM.PRIMALITE_GOLEM.getKey(), EntityTypesPM.HEXIUM_GOLEM.getKey(), EntityTypesPM.HALLOWSTEEL_GOLEM.getKey());
+        this.tag(EntityTypeTagsPM.PIXIES).add(EntityTypesPM.BASIC_EARTH_PIXIE.getKey(), EntityTypesPM.GRAND_EARTH_PIXIE.getKey(), EntityTypesPM.MAJESTIC_EARTH_PIXIE.getKey(),
+                EntityTypesPM.BASIC_SEA_PIXIE.getKey(), EntityTypesPM.GRAND_SEA_PIXIE.getKey(), EntityTypesPM.MAJESTIC_SEA_PIXIE.getKey(),
+                EntityTypesPM.BASIC_SKY_PIXIE.getKey(), EntityTypesPM.GRAND_SKY_PIXIE.getKey(), EntityTypesPM.MAJESTIC_SKY_PIXIE.getKey(),
+                EntityTypesPM.BASIC_SUN_PIXIE.getKey(), EntityTypesPM.GRAND_SUN_PIXIE.getKey(), EntityTypesPM.MAJESTIC_SUN_PIXIE.getKey(),
+                EntityTypesPM.BASIC_MOON_PIXIE.getKey(), EntityTypesPM.GRAND_MOON_PIXIE.getKey(), EntityTypesPM.MAJESTIC_MOON_PIXIE.getKey(),
+                EntityTypesPM.BASIC_BLOOD_PIXIE.getKey(), EntityTypesPM.GRAND_BLOOD_PIXIE.getKey(), EntityTypesPM.MAJESTIC_BLOOD_PIXIE.getKey(),
+                EntityTypesPM.BASIC_INFERNAL_PIXIE.getKey(), EntityTypesPM.GRAND_INFERNAL_PIXIE.getKey(), EntityTypesPM.MAJESTIC_INFERNAL_PIXIE.getKey(),
+                EntityTypesPM.BASIC_VOID_PIXIE.getKey(), EntityTypesPM.GRAND_VOID_PIXIE.getKey(), EntityTypesPM.MAJESTIC_VOID_PIXIE.getKey(),
+                EntityTypesPM.BASIC_HALLOWED_PIXIE.getKey(), EntityTypesPM.GRAND_HALLOWED_PIXIE.getKey(), EntityTypesPM.MAJESTIC_HALLOWED_PIXIE.getKey(),
+                EntityTypesPM.BASIC_GUARDIAN_PIXIE.getKey(), EntityTypesPM.GRAND_GUARDIAN_PIXIE.getKey(), EntityTypesPM.MAJESTIC_GUARDIAN_PIXIE.getKey());
         
-        this.tag(EntityTypeTagsPM.BLOOD_ROSE_IMMUNE).add(EntityType.BEE);
-        this.tag(EntityTypeTagsPM.FLYING_CREATURES).addTag(EntityTypeTagsPM.PIXIES).add(EntityType.ALLAY, EntityType.BAT, EntityType.BEE, EntityType.BLAZE, EntityType.CHICKEN, EntityType.ENDER_DRAGON,
-                EntityType.GHAST, EntityType.PARROT, EntityType.PHANTOM, EntityType.VEX, EntityType.WITHER);
-        this.tag(EntityTypeTagsPM.GOLEMS).addTag(EntityTypeTagsPM.ENCHANTED_GOLEMS).add(EntityType.IRON_GOLEM, EntityType.SNOW_GOLEM);
+        this.tag(EntityTypeTagsPM.BLOOD_ROSE_IMMUNE).add(EntityTypes.BEE.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.FLYING_CREATURES).addTag(EntityTypeTagsPM.PIXIES).add(EntityTypes.ALLAY.builtInRegistryHolder().key(), EntityTypes.BAT.builtInRegistryHolder().key(), EntityTypes.BEE.builtInRegistryHolder().key(), EntityTypes.BLAZE.builtInRegistryHolder().key(), EntityTypes.CHICKEN.builtInRegistryHolder().key(), EntityTypes.ENDER_DRAGON.builtInRegistryHolder().key(),
+                EntityTypes.GHAST.builtInRegistryHolder().key(), EntityTypes.PARROT.builtInRegistryHolder().key(), EntityTypes.PHANTOM.builtInRegistryHolder().key(), EntityTypes.VEX.builtInRegistryHolder().key(), EntityTypes.WITHER.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.GOLEMS).addTag(EntityTypeTagsPM.ENCHANTED_GOLEMS).add(EntityTypes.IRON_GOLEM.builtInRegistryHolder().key(), EntityTypes.SNOW_GOLEM.builtInRegistryHolder().key());
         
-        this.tag(EntityTypeTagsPM.POLYMORPH_ALLOW).add(EntityType.IRON_GOLEM, EntityType.SNOW_GOLEM, EntityType.VILLAGER).addTag(EntityTypeTagsPM.ENCHANTED_GOLEMS);
-        this.tag(EntityTypeTagsPM.POLYMORPH_BAN).addTag(CommonTags.EntityTypes.BOSSES).add(EntityType.WARDEN, EntityType.WOLF);
+        this.tag(EntityTypeTagsPM.POLYMORPH_ALLOW).add(EntityTypes.IRON_GOLEM.builtInRegistryHolder().key(), EntityTypes.SNOW_GOLEM.builtInRegistryHolder().key(), EntityTypes.VILLAGER.builtInRegistryHolder().key()).addTag(EntityTypeTagsPM.ENCHANTED_GOLEMS);
+        this.tag(EntityTypeTagsPM.POLYMORPH_BAN).addTag(CommonTags.EntityTypes.BOSSES).add(EntityTypes.WARDEN.builtInRegistryHolder().key(), EntityTypes.WOLF.builtInRegistryHolder().key());
         
-        this.tag(EntityTypeTagsPM.DROPS_BLOODY_FLESH).add(EntityType.EVOKER, EntityType.ILLUSIONER, EntityType.PILLAGER, EntityType.VILLAGER, EntityType.VINDICATOR,
-                EntityType.WANDERING_TRADER, EntityType.WITCH);
-        this.tag(EntityTypeTagsPM.DROPS_BLOOD_NOTES_HIGH).add(EntityType.EVOKER);
-        this.tag(EntityTypeTagsPM.DROPS_BLOOD_NOTES_LOW).add(EntityType.ILLUSIONER, EntityType.WITCH);
-        this.tag(EntityTypeTagsPM.DROPS_RELIC_FRAGMENTS_HIGH).add(EntityType.EVOKER, EntityType.ILLUSIONER, EntityType.WITCH, EntityType.ELDER_GUARDIAN);
-        this.tag(EntityTypeTagsPM.DROPS_RELIC_FRAGMENTS_LOW).add(EntityType.CREEPER, EntityType.DROWNED, EntityType.ENDERMAN, EntityType.GHAST, EntityType.GUARDIAN, EntityType.HUSK,
-                EntityType.PHANTOM, EntityType.PIGLIN, EntityType.PIGLIN_BRUTE, EntityType.PILLAGER, EntityType.SKELETON, EntityType.STRAY, EntityType.VINDICATOR, EntityType.WITHER_SKELETON,
-                EntityType.ZOMBIE, EntityType.ZOMBIE_VILLAGER, EntityType.ZOMBIFIED_PIGLIN, EntityTypesPM.TREEFOLK.get());
+        this.tag(EntityTypeTagsPM.DROPS_BLOODY_FLESH).add(EntityTypes.EVOKER.builtInRegistryHolder().key(), EntityTypes.ILLUSIONER.builtInRegistryHolder().key(), EntityTypes.PILLAGER.builtInRegistryHolder().key(), EntityTypes.VILLAGER.builtInRegistryHolder().key(), EntityTypes.VINDICATOR.builtInRegistryHolder().key(),
+                EntityTypes.WANDERING_TRADER.builtInRegistryHolder().key(), EntityTypes.WITCH.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.DROPS_BLOOD_NOTES_HIGH).add(EntityTypes.EVOKER.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.DROPS_BLOOD_NOTES_LOW).add(EntityTypes.ILLUSIONER.builtInRegistryHolder().key(), EntityTypes.WITCH.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.DROPS_RELIC_FRAGMENTS_HIGH).add(EntityTypes.EVOKER.builtInRegistryHolder().key(), EntityTypes.ILLUSIONER.builtInRegistryHolder().key(), EntityTypes.WITCH.builtInRegistryHolder().key(), EntityTypes.ELDER_GUARDIAN.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.DROPS_RELIC_FRAGMENTS_LOW).add(EntityTypes.CREEPER.builtInRegistryHolder().key(), EntityTypes.DROWNED.builtInRegistryHolder().key(), EntityTypes.ENDERMAN.builtInRegistryHolder().key(), EntityTypes.GHAST.builtInRegistryHolder().key(), EntityTypes.GUARDIAN.builtInRegistryHolder().key(), EntityTypes.HUSK.builtInRegistryHolder().key(),
+                EntityTypes.PHANTOM.builtInRegistryHolder().key(), EntityTypes.PIGLIN.builtInRegistryHolder().key(), EntityTypes.PIGLIN_BRUTE.builtInRegistryHolder().key(), EntityTypes.PILLAGER.builtInRegistryHolder().key(), EntityTypes.SKELETON.builtInRegistryHolder().key(), EntityTypes.STRAY.builtInRegistryHolder().key(), EntityTypes.VINDICATOR.builtInRegistryHolder().key(), EntityTypes.WITHER_SKELETON.builtInRegistryHolder().key(),
+                EntityTypes.ZOMBIE.builtInRegistryHolder().key(), EntityTypes.ZOMBIE_VILLAGER.builtInRegistryHolder().key(), EntityTypes.ZOMBIFIED_PIGLIN.builtInRegistryHolder().key(), EntityTypesPM.TREEFOLK.getKey());
         
-        this.tag(EntityTypeTagsPM.GUILLOTINE_ZOMBIE_HEAD).add(EntityType.ZOMBIE, EntityType.DROWNED, EntityType.HUSK, EntityType.ZOMBIE_VILLAGER, EntityType.ZOMBIFIED_PIGLIN);
-        this.tag(EntityTypeTagsPM.GUILLOTINE_SKELETON_SKULL).add(EntityType.SKELETON, EntityType.STRAY);
-        this.tag(EntityTypeTagsPM.GUILLOTINE_CREEPER_HEAD).add(EntityType.CREEPER);
-        this.tag(EntityTypeTagsPM.GUILLOTINE_DRAGON_HEAD).add(EntityType.ENDER_DRAGON);
-        this.tag(EntityTypeTagsPM.GUILLOTINE_WITHER_SKELETON_SKULL).add(EntityType.WITHER_SKELETON);
-        this.tag(EntityTypeTagsPM.GUILLOTINE_PIGLIN_HEAD).add(EntityType.PIGLIN, EntityType.PIGLIN_BRUTE);
-        this.tag(EntityTypeTagsPM.GUILLOTINE_PLAYER_HEAD).add(EntityType.PLAYER);
+        this.tag(EntityTypeTagsPM.GUILLOTINE_ZOMBIE_HEAD).add(EntityTypes.ZOMBIE.builtInRegistryHolder().key(), EntityTypes.DROWNED.builtInRegistryHolder().key(), EntityTypes.HUSK.builtInRegistryHolder().key(), EntityTypes.ZOMBIE_VILLAGER.builtInRegistryHolder().key(), EntityTypes.ZOMBIFIED_PIGLIN.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.GUILLOTINE_SKELETON_SKULL).add(EntityTypes.SKELETON.builtInRegistryHolder().key(), EntityTypes.STRAY.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.GUILLOTINE_CREEPER_HEAD).add(EntityTypes.CREEPER.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.GUILLOTINE_DRAGON_HEAD).add(EntityTypes.ENDER_DRAGON.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.GUILLOTINE_WITHER_SKELETON_SKULL).add(EntityTypes.WITHER_SKELETON.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.GUILLOTINE_PIGLIN_HEAD).add(EntityTypes.PIGLIN.builtInRegistryHolder().key(), EntityTypes.PIGLIN_BRUTE.builtInRegistryHolder().key());
+        this.tag(EntityTypeTagsPM.GUILLOTINE_PLAYER_HEAD).add(EntityTypes.PLAYER.builtInRegistryHolder().key());
     }
 }

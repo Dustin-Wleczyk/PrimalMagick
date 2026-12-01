@@ -4,11 +4,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.attunements.AttunementThreshold;
 import com.verdantartifice.primalmagick.common.sources.Source;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -27,9 +27,9 @@ public class AttunementThresholdTrigger extends SimpleCriterionTrigger<Attunemen
         this.trigger(player, triggerInstance -> triggerInstance.matches(source, p, i, t));
     }
     
-    public static record TriggerInstance(Optional<ContextAwarePredicate> player, Optional<Source> source, Optional<AttunementThreshold> lasting, Optional<AttunementThreshold> ephemeral) implements SimpleCriterionTrigger.SimpleInstance {
+    public static record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<Source> source, Optional<AttunementThreshold> lasting, Optional<AttunementThreshold> ephemeral) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<AttunementThresholdTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(AttunementThresholdTrigger.TriggerInstance::player),
+                LootItemCondition.CODEC.optionalFieldOf("player").forGetter(AttunementThresholdTrigger.TriggerInstance::player),
                 Source.CODEC.optionalFieldOf("source").forGetter(AttunementThresholdTrigger.TriggerInstance::source),
                 AttunementThreshold.CODEC.optionalFieldOf("lasting").forGetter(AttunementThresholdTrigger.TriggerInstance::lasting),
                 AttunementThreshold.CODEC.optionalFieldOf("ephemeral").forGetter(AttunementThresholdTrigger.TriggerInstance::ephemeral)
@@ -65,7 +65,7 @@ public class AttunementThresholdTrigger extends SimpleCriterionTrigger<Attunemen
             }
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
            return this.player;
         }
     }

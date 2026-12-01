@@ -158,8 +158,8 @@ public class GuiUtils {
             if (amount > 0) {
                 poseStack.pushPose();
                 poseStack.translate(x - interpolatedPlayerX, y - interpolatedPlayerY - 0.5F, z - interpolatedPlayerZ);
-                poseStack.mulPose(Axis.YP.rotationDegrees(rotYaw));
-                poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+                poseStack.rotate(Axis.YP.rotationDegrees(rotYaw));
+                poseStack.rotate(Axis.ZP.rotationDegrees(180.0F));
                 poseStack.translate(shiftX - startDeltaX, 0.0D, 0.0D);
                 poseStack.scale(scale, scale, scale);
 

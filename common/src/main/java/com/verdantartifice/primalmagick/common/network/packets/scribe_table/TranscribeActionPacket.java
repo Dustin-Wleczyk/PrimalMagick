@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class TranscribeActionPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("transcribe_action");
+    public static final CustomPacketPayload.Type<TranscribeActionPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, TranscribeActionPacket> STREAM_CODEC = StreamCodec.ofMember(TranscribeActionPacket::encode, TranscribeActionPacket::decode);
 
     protected final int windowId;
@@ -26,8 +27,9 @@ public class TranscribeActionPacket implements IMessageToServer {
         this.windowId = windowId;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<TranscribeActionPacket> type() {
+        return TYPE;
     }
 
     public static void encode(TranscribeActionPacket message, RegistryFriendlyByteBuf buf) {

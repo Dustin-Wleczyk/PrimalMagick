@@ -1,7 +1,6 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
 import com.google.common.collect.Maps;
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.rituals.IRitualPropBlock;
@@ -48,8 +47,6 @@ import java.util.Map;
  * @author Daedalus4096
  */
 public class SoulAnvilBlock extends BaseEntityBlock implements IRitualPropBlock {
-    public static final MapCodec<SoulAnvilBlock> CODEC = simpleCodec(SoulAnvilBlock::new);
-    
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty DIRTY = BooleanProperty.create("dirty");
     
@@ -171,9 +168,4 @@ public class SoulAnvilBlock extends BaseEntityBlock implements IRitualPropBlock 
         return 15.0F;
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

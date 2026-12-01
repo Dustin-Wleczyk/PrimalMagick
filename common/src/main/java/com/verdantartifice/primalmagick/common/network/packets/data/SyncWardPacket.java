@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class SyncWardPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("sync_ward");
+    public static final CustomPacketPayload.Type<SyncWardPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncWardPacket> STREAM_CODEC = StreamCodec.composite(
             PlayerWard.STREAM_CODEC, p -> p.packetWard,
             SyncWardPacket::new);
@@ -30,8 +31,9 @@ public class SyncWardPacket implements IMessageToClient {
         this.packetWard = ward;
     }
     
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SyncWardPacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<SyncWardPacket> ctx) {

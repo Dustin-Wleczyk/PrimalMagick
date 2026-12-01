@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -137,6 +138,6 @@ public abstract class AbstractPhasingLeavesBlock extends Block implements IPhasi
     }
 
     public static Boolean allowsSpawnOnLeaves(BlockState state, BlockGetter reader, BlockPos pos, EntityType<?> entity) {
-       return entity == EntityType.OCELOT || entity == EntityType.PARROT;
+       return entity == EntityTypes.OCELOT || entity == EntityTypes.PARROT;
     }
 }

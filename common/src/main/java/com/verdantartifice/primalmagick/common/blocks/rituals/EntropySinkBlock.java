@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
 import com.verdantartifice.primalmagick.common.rituals.IRitualPropBlock;
@@ -46,8 +45,6 @@ import java.awt.Color;
  * @author Daedalus4096
  */
 public class EntropySinkBlock extends BaseEntityBlock implements IRitualPropBlock {
-    public static final MapCodec<EntropySinkBlock> CODEC = simpleCodec(EntropySinkBlock::new);
-    
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     protected static final VoxelShape SHAPE = VoxelShapeUtils.fromModel(ResourceUtils.loc("block/entropy_sink"));
@@ -179,9 +176,4 @@ public class EntropySinkBlock extends BaseEntityBlock implements IRitualPropBloc
         return true;
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

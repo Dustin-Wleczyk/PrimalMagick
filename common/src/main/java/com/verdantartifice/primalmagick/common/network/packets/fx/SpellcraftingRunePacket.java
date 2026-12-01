@@ -17,6 +17,7 @@ import net.minecraft.resources.Identifier;
  */
 public class SpellcraftingRunePacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("spellcrafting_rune");
+    public static final CustomPacketPayload.Type<SpellcraftingRunePacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SpellcraftingRunePacket> STREAM_CODEC = StreamCodec.ofMember(SpellcraftingRunePacket::encode, SpellcraftingRunePacket::decode);
 
     protected final SpellcraftingAltarTileEntity.Segment segment;
@@ -39,8 +40,9 @@ public class SpellcraftingRunePacket implements IMessageToClient {
         this.color = color;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SpellcraftingRunePacket> type() {
+        return TYPE;
     }
 
     public static void encode(SpellcraftingRunePacket message, RegistryFriendlyByteBuf buf) {

@@ -47,7 +47,7 @@ public class WandChargerTER implements BlockEntityRenderer<WandChargerTileEntity
         if (!renderState.stack.isEmpty()) {
             poseStack.pushPose();
             poseStack.translate(0.5D, 0.5D, 0.5D);
-            poseStack.mulPose(Axis.YP.rotationDegrees(renderState.stackRotation));   // Spin the wand around its Y-axis
+            poseStack.rotate(Axis.YP.rotationDegrees(renderState.stackRotation));   // Spin the wand around its Y-axis
             poseStack.scale(0.5F, 0.5F, 0.5F);
             SubModelRenderHelper.submitItemModel(
                     Services.ITEMS_REGISTRY.getKey(renderState.stack.getItem()),

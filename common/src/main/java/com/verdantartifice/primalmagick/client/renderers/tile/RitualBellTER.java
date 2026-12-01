@@ -55,7 +55,10 @@ public class RitualBellTER implements BlockEntityRenderer<RitualBellTileEntity, 
                        @NotNull SubmitNodeCollector submitNodeCollector, @NotNull CameraRenderState cameraRenderState) {
         BellModel.State modelState = new BellModel.State(renderState.ticks, renderState.shakeDirection);
         this.model.setupAnim(modelState);
-        submitNodeCollector.submitModel(this.model, modelState, poseStack, renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, BELL_TEXTURE, this.sprites, 0, renderState.breakProgress);
+        submitNodeCollector.submitModel(this.model, modelState, poseStack, renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, BELL_TEXTURE, this.sprites, 0);
+        if (renderState.breakProgress != null) {
+            submitNodeCollector.order(1).submitCrumblingOverlay(this.model, modelState, poseStack, BELL_TEXTURE.renderType(this.model.renderType()), renderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, renderState.breakProgress);
+        }
     }
 
     public static class RenderState extends BlockEntityRenderState {

@@ -6,12 +6,12 @@
         "damage": {
           "type": {
             "direct_entity": {
-              "type": "primalmagick:ignyx"
+              "minecraft:entity_type": "primalmagick:ignyx"
             },
             "tags": [
               {
                 "expected": true,
-                "id": "minecraft:is_explosion"
+                "id": "#minecraft:is_explosion"
               }
             ]
           }

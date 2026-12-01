@@ -6,31 +6,29 @@
         "damage": {
           "type": {
             "direct_entity": {
-              "type": "minecraft:fireball"
+              "minecraft:entity_type": "minecraft:fireball"
             },
             "tags": [
               {
                 "expected": true,
-                "id": "minecraft:is_projectile"
+                "id": "#minecraft:is_projectile"
               }
             ]
           },
           "source_entity": {
-            "type": "minecraft:ghast"
+            "minecraft:entity_type": "minecraft:ghast"
           }
         },
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "minecraft:player",
-              "vehicle": {
-                "type": "primalmagick:flying_carpet"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:player",
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "primalmagick:flying_carpet"
             }
           }
-        ]
+        }
       },
       "trigger": "primalmagick:entity_hurt_player_ext"
     }

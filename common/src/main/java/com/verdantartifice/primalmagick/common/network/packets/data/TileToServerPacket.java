@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
  */
 public class TileToServerPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("tile_to_server");
+    public static final CustomPacketPayload.Type<TileToServerPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, TileToServerPacket> STREAM_CODEC = StreamCodec.ofMember(TileToServerPacket::encode, TileToServerPacket::decode);
 
     protected final BlockPos pos;
@@ -31,8 +32,9 @@ public class TileToServerPacket implements IMessageToServer {
         this.data = data;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<TileToServerPacket> type() {
+        return TYPE;
     }
 
     public static void encode(TileToServerPacket message, RegistryFriendlyByteBuf buf) {

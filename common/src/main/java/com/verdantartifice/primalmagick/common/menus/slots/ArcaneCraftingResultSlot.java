@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.menus.slots;
 
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.common.crafting.IArcaneRecipe;
 import com.verdantartifice.primalmagick.common.crafting.RecipeTypesPM;
 import com.verdantartifice.primalmagick.common.crafting.WandInventory;
@@ -156,7 +157,7 @@ public class ArcaneCraftingResultSlot extends Slot {
                         remainingStack.grow(materialStack.getCount());
                         this.craftingInventory.setItem(originalIndex, remainingStack);
                     } else if (!this.player.getInventory().add(remainingStack)) {
-                        this.player.drop(remainingStack, false);
+                        this.player.drop(remainingStack, false, Prediction.SERVER_ONLY);
                     }
                 }
             }

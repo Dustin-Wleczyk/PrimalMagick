@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.particles.ParticleTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.devices.InfernalFurnaceTileEntity;
@@ -40,8 +39,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class InfernalFurnaceBlock extends BaseEntityBlock {
-    public static final MapCodec<InfernalFurnaceBlock> CODEC = simpleCodec(InfernalFurnaceBlock::new);
-    
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     
@@ -132,9 +129,4 @@ public class InfernalFurnaceBlock extends BaseEntityBlock {
         return createTickerHelper(pBlockEntityType, BlockEntityTypesPM.INFERNAL_FURNACE.get(), Services.BLOCK_ENTITY_TICKERS.infernalFurnace());
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

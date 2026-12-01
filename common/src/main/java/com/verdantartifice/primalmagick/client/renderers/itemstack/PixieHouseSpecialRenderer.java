@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.client.renderers.itemstack;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Transformation;
 import com.mojang.serialization.MapCodec;
@@ -42,14 +43,11 @@ public class PixieHouseSpecialRenderer implements NoDataSpecialModelRenderer {
         submitNodeCollector.submitModelPart(
                 this.model.root(),
                 poseStack,
-                this.model.renderType(TEXTURE),
+                hasFoil ? RenderTypes.entitySolidGlint(TEXTURE) : this.model.renderType(TEXTURE),
                 lightCoords,
                 overlayCoords,
                 null,
-                false,
-                hasFoil,
                 -1,
-                null,
                 outlineColor
         );
     }

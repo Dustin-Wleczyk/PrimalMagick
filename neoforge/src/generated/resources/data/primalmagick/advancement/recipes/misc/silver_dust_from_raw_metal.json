@@ -34,7 +34,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:silver_dust_from_raw_metal"
+        "recipes": "primalmagick:silver_dust_from_raw_metal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

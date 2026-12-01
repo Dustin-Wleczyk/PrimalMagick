@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:dissolution",
-  "category": "misc",
   "ingredient": "#primalmagick:surface_stone",
   "mana": {
     "sources": {

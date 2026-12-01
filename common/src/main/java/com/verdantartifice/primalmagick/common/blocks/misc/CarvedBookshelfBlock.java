@@ -1,6 +1,6 @@
 package com.verdantartifice.primalmagick.common.blocks.misc;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.common.tiles.misc.CarvedBookshelfTileEntity;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
@@ -48,8 +48,6 @@ import java.util.OptionalInt;
  * @author Daedalus4096
  */
 public class CarvedBookshelfBlock extends BaseEntityBlock {
-    public static final MapCodec<CarvedBookshelfBlock> CODEC = simpleCodec(CarvedBookshelfBlock::new);
-    
     public static final int MAX_BOOKS = 6;
     public static final int BOOKS_PER_ROW = 3;
     public static final List<BooleanProperty> SLOT_OCCUPIED_PROPERTIES = List.of(
@@ -164,7 +162,7 @@ public class CarvedBookshelfBlock extends BaseEntityBlock {
             SoundEvent soundEvent = oldStack.is(Items.ENCHANTED_BOOK) ? SoundEvents.CHISELED_BOOKSHELF_PICKUP_ENCHANTED : SoundEvents.CHISELED_BOOKSHELF_PICKUP;
             pLevel.playSound(null, pPos, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!pPlayer.getInventory().add(oldStack)) {
-                pPlayer.drop(oldStack, false);
+                pPlayer.drop(oldStack, false, Prediction.SERVER_ONLY);
             }
             pLevel.gameEvent(pPlayer, GameEvent.BLOCK_CHANGE, pPos);
         }
@@ -224,9 +222,4 @@ public class CarvedBookshelfBlock extends BaseEntityBlock {
         }
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

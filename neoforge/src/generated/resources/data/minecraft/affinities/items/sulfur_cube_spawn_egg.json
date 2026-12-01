@@ -1,0 +1,7 @@
+{
+  "type": "primalmagick:item",
+  "set": {
+    "sources": {}
+  },
+  "target": "minecraft:sulfur_cube_spawn_egg"
+}

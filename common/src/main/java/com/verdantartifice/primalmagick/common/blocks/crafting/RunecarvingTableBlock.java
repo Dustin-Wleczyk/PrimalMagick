@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.crafting;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.tiles.crafting.RunecarvingTableTileEntity;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
@@ -43,8 +42,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class RunecarvingTableBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<RunecarvingTableBlock> CODEC = simpleCodec(RunecarvingTableBlock::new);
-    
     protected static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
     public RunecarvingTableBlock(Block.Properties properties) {
@@ -134,9 +131,4 @@ public class RunecarvingTableBlock extends BaseEntityBlock implements SimpleWate
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ThrownTridentRenderState;
-import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
@@ -35,11 +35,12 @@ public abstract class AbstractTridentRenderer extends EntityRenderer<AbstractTri
     public void submit(@NotNull ThrownTridentRenderState state, @NotNull PoseStack poseStack, @NotNull SubmitNodeCollector submitNodeCollector, @NotNull CameraRenderState camera) {
         Identifier textureLoc = this.getTextureLocation();
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot - 90.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot + 90.0F));
-        submitNodeCollector.order(0).submitModel(this.model, Unit.INSTANCE, poseStack, textureLoc, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yRot - 90.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.xRot + 90.0F));
         if (state.isFoil) {
-            submitNodeCollector.order(1).submitModel(this.model, Unit.INSTANCE, poseStack, ItemFeatureRenderer.getFoilRenderType(this.model.renderType(textureLoc), false), state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+            submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, RenderTypes.entitySolidGlint(textureLoc), state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+        } else {
+            submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, textureLoc, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         }
         poseStack.popPose();
         super.submit(state, poseStack, submitNodeCollector, camera);

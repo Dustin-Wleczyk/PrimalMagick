@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class SetProjectMaterialSelectionPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("set_project_material_selection");
+    public static final CustomPacketPayload.Type<SetProjectMaterialSelectionPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SetProjectMaterialSelectionPacket> STREAM_CODEC = StreamCodec.ofMember(
             SetProjectMaterialSelectionPacket::encode, SetProjectMaterialSelectionPacket::decode);
 
@@ -29,8 +30,9 @@ public class SetProjectMaterialSelectionPacket implements IMessageToServer {
         this.selected = selected;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SetProjectMaterialSelectionPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SetProjectMaterialSelectionPacket message, RegistryFriendlyByteBuf buf) {

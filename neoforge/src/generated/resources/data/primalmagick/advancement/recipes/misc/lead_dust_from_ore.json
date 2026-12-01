@@ -34,7 +34,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:lead_dust_from_ore"
+        "recipes": "primalmagick:lead_dust_from_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

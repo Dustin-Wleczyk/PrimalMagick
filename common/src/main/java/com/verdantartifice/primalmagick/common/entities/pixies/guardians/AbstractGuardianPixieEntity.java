@@ -41,7 +41,6 @@ import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -62,7 +61,7 @@ import java.util.Optional;
  *
  * @author Daedalus4096
  */
-public abstract class AbstractGuardianPixieEntity extends PathfinderMob implements NeutralMob, FlyingAnimal, RangedAttackMob, IPixie {
+public abstract class AbstractGuardianPixieEntity extends PathfinderMob implements NeutralMob, RangedAttackMob, IPixie {
     protected static final EntityDataAccessor<Long> DATA_ANGER_END_TIME = SynchedEntityData.defineId(AbstractGuardianPixieEntity.class, EntityDataSerializers.LONG);
     protected static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> DATA_HOME = SynchedEntityData.defineId(AbstractGuardianPixieEntity.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
     protected static final EntityDataAccessor<String> DATA_SOURCE_TAG = SynchedEntityData.defineId(AbstractGuardianPixieEntity.class, EntityDataSerializers.STRING);
@@ -117,7 +116,6 @@ public abstract class AbstractGuardianPixieEntity extends PathfinderMob implemen
         this.entityData.set(DATA_HOME, Optional.of(EntityReference.of(home)));
     }
 
-    @Override
     public boolean isFlying() {
         return !this.onGround();
     }

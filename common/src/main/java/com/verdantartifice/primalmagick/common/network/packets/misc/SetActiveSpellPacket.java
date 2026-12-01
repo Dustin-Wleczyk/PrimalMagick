@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class SetActiveSpellPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("set_active_spell");
+    public static final CustomPacketPayload.Type<SetActiveSpellPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SetActiveSpellPacket> STREAM_CODEC = StreamCodec.ofMember(SetActiveSpellPacket::encode, SetActiveSpellPacket::decode);
 
     protected final int index;
@@ -26,8 +27,9 @@ public class SetActiveSpellPacket implements IMessageToServer {
         this.index = index;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SetActiveSpellPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SetActiveSpellPacket message, RegistryFriendlyByteBuf buf) {

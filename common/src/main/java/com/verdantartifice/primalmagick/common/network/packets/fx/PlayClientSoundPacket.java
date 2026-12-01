@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class PlayClientSoundPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("play_client_sound");
+    public static final CustomPacketPayload.Type<PlayClientSoundPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, PlayClientSoundPacket> STREAM_CODEC = StreamCodec.ofMember(PlayClientSoundPacket::encode, PlayClientSoundPacket::decode);
 
     protected final Identifier eventLoc;
@@ -36,8 +37,9 @@ public class PlayClientSoundPacket implements IMessageToClient {
         this.pitch = pitch;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<PlayClientSoundPacket> type() {
+        return TYPE;
     }
 
     public static void encode(PlayClientSoundPacket message, RegistryFriendlyByteBuf buf) {

@@ -2,7 +2,6 @@
   "type": "primalmagick:shaped_arcane",
   "baseExpertiseOverride": 0,
   "bonusExpertiseOverride": 0,
-  "category": "arcane",
   "key": {
     "M": "primalmagick:marble_smoked"
   },

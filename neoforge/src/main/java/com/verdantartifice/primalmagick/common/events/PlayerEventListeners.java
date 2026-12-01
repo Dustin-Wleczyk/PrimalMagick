@@ -3,7 +3,10 @@ package com.verdantartifice.primalmagick.common.events;
 import com.verdantartifice.primalmagick.Constants;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.ItemAbilities;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.component.BlockTransformers;
+import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -66,12 +69,16 @@ public class PlayerEventListeners {
     }
     
     @SubscribeEvent
-    public static void onUseHoe(BlockEvent.BlockToolModificationEvent event) {
-        if (!event.isSimulated() && event.getItemAbility().equals(ItemAbilities.HOE_TILL)) {
-            PlayerEvents.onUseHoe(event.getPlayer(), event.getContext(), event::setFinalState);
+    public static void onUseHoe(UseItemOnBlockEvent event) {
+        var transformer = event.getItemStack().get(DataComponents.BLOCK_TRANSFORMER);
+        var player = event.getPlayer();
+        if (event.getUsePhase() == UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK && player != null
+                && transformer != null && transformer.is(BlockTransformers.HOE)
+                && PlayerEvents.onUseHoe(player, event.getUseOnContext())) {
+            event.cancelWithResult(InteractionResult.SUCCESS_SERVER);
         }
     }
-    
+
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
         PlayerEvents.onEntityInteract(event.getEntity(), event.getHand(), event.getTarget());

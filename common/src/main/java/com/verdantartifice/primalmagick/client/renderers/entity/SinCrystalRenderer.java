@@ -35,8 +35,8 @@ public class SinCrystalRenderer extends EntityRenderer<SinCrystalEntity, EndCrys
     }
     
     @Override
-    public boolean shouldRender(@NotNull SinCrystalEntity livingEntityIn, @NotNull Frustum camera, double camX, double camY, double camZ) {
-        return super.shouldRender(livingEntityIn, camera, camX, camY, camZ) || livingEntityIn.getBeamTarget().isPresent();
+    public boolean shouldRender(@NotNull SinCrystalEntity livingEntityIn, @NotNull Frustum camera, double camX, double camY, double camZ, float partialTicks) {
+        return super.shouldRender(livingEntityIn, camera, camX, camY, camZ, partialTicks) || livingEntityIn.getBeamTarget().isPresent();
     }
 
     public static float getDeltaY(float timeInTicks) {
@@ -65,7 +65,7 @@ public class SinCrystalRenderer extends EntityRenderer<SinCrystalEntity, EndCrys
         poseStack.pushPose();
         poseStack.scale(2.0F, 2.0F, 2.0F);
         poseStack.translate(0.0F, -0.5F, 0.0F);
-        submitNodeCollector.submitModel(this.model, state, poseStack, TEXTURE, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        submitNodeCollector.submitModel(this.model, state, poseStack, TEXTURE, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();
         Vec3 beamOffset = state.beamOffset;
         if (beamOffset != null) {

@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.loot.modifiers;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.loot.LootModifiers;
@@ -26,7 +28,7 @@ public class BloodyFleshModifier extends LootModifier {
 
     protected final TagKey<EntityType<?>> targetTag;
 
-    public BloodyFleshModifier(LootItemCondition[] conditionsIn, int priority, TagKey<EntityType<?>> targetTag) {
+    public BloodyFleshModifier(Optional<Holder<LootItemCondition>> conditionsIn, int priority, TagKey<EntityType<?>> targetTag) {
         super(conditionsIn, priority);
         this.targetTag = targetTag;
     }

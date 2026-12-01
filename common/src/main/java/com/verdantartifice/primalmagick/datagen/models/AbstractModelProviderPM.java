@@ -412,34 +412,34 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
                 this.generateSourceTintedLayeredItem(itemModels, item, ResourceUtils.loc("mana_arrow_head").withPrefix("item/"), ResourceUtils.loc("mana_arrow_base").withPrefix("item/")));
 
         // Generate armor items
-        itemModels.generateTrimmableItem(ItemsPM.IMBUED_WOOL_HEAD.get(), EquipmentAssetsPM.IMBUED_WOOL, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ItemsPM.IMBUED_WOOL_CHEST.get(), EquipmentAssetsPM.IMBUED_WOOL, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ItemsPM.IMBUED_WOOL_LEGS.get(), EquipmentAssetsPM.IMBUED_WOOL, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ItemsPM.IMBUED_WOOL_FEET.get(), EquipmentAssetsPM.IMBUED_WOOL, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
-        itemModels.generateTrimmableItem(ItemsPM.SPELLCLOTH_HEAD.get(), EquipmentAssetsPM.SPELLCLOTH, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ItemsPM.SPELLCLOTH_CHEST.get(), EquipmentAssetsPM.SPELLCLOTH, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ItemsPM.SPELLCLOTH_LEGS.get(), EquipmentAssetsPM.SPELLCLOTH, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ItemsPM.SPELLCLOTH_FEET.get(), EquipmentAssetsPM.SPELLCLOTH, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
-        itemModels.generateTrimmableItem(ItemsPM.HEXWEAVE_HEAD.get(), EquipmentAssetsPM.HEXWEAVE, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ItemsPM.HEXWEAVE_CHEST.get(), EquipmentAssetsPM.HEXWEAVE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ItemsPM.HEXWEAVE_LEGS.get(), EquipmentAssetsPM.HEXWEAVE, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ItemsPM.HEXWEAVE_FEET.get(), EquipmentAssetsPM.HEXWEAVE, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
-        itemModels.generateTrimmableItem(ItemsPM.SAINTSWOOL_HEAD.get(), EquipmentAssetsPM.SAINTSWOOL, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ItemsPM.SAINTSWOOL_CHEST.get(), EquipmentAssetsPM.SAINTSWOOL, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ItemsPM.SAINTSWOOL_LEGS.get(), EquipmentAssetsPM.SAINTSWOOL, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ItemsPM.SAINTSWOOL_FEET.get(), EquipmentAssetsPM.SAINTSWOOL, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
-        itemModels.generateTrimmableItem(ItemsPM.PRIMALITE_HEAD.get(), EquipmentAssetsPM.PRIMALITE, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ItemsPM.PRIMALITE_CHEST.get(), EquipmentAssetsPM.PRIMALITE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ItemsPM.PRIMALITE_LEGS.get(), EquipmentAssetsPM.PRIMALITE, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ItemsPM.PRIMALITE_FEET.get(), EquipmentAssetsPM.PRIMALITE, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
-        itemModels.generateTrimmableItem(ItemsPM.HEXIUM_HEAD.get(), EquipmentAssetsPM.HEXIUM, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ItemsPM.HEXIUM_CHEST.get(), EquipmentAssetsPM.HEXIUM, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ItemsPM.HEXIUM_LEGS.get(), EquipmentAssetsPM.HEXIUM, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ItemsPM.HEXIUM_FEET.get(), EquipmentAssetsPM.HEXIUM, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
-        itemModels.generateTrimmableItem(ItemsPM.HALLOWSTEEL_HEAD.get(), EquipmentAssetsPM.HALLOWSTEEL, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ItemsPM.HALLOWSTEEL_CHEST.get(), EquipmentAssetsPM.HALLOWSTEEL, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ItemsPM.HALLOWSTEEL_LEGS.get(), EquipmentAssetsPM.HALLOWSTEEL, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ItemsPM.HALLOWSTEEL_FEET.get(), EquipmentAssetsPM.HALLOWSTEEL, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
+        itemModels.generateTrimmableItem(ItemsPM.IMBUED_WOOL_HEAD.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.IMBUED_WOOL_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.IMBUED_WOOL_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.IMBUED_WOOL_FEET.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.SPELLCLOTH_HEAD.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.SPELLCLOTH_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.SPELLCLOTH_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.SPELLCLOTH_FEET.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HEXWEAVE_HEAD.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HEXWEAVE_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HEXWEAVE_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HEXWEAVE_FEET.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.SAINTSWOOL_HEAD.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.SAINTSWOOL_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.SAINTSWOOL_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.SAINTSWOOL_FEET.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.PRIMALITE_HEAD.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.PRIMALITE_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.PRIMALITE_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.PRIMALITE_FEET.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HEXIUM_HEAD.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HEXIUM_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HEXIUM_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HEXIUM_FEET.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HALLOWSTEEL_HEAD.get(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HALLOWSTEEL_CHEST.get(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HALLOWSTEEL_LEGS.get(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, java.util.Map.of());
+        itemModels.generateTrimmableItem(ItemsPM.HALLOWSTEEL_FEET.get(), ItemModelGenerators.TRIM_PREFIX_BOOTS, false, java.util.Map.of());
 
         // Generate miscellaneous items
         itemModels.generateFlatItem(ItemsPM.GRIMOIRE.get(), ModelTemplates.FLAT_ITEM);
@@ -1172,7 +1172,7 @@ public abstract class AbstractModelProviderPM extends ModelProvider {
 
     private void createManaConnectorBlock(Block block, BlockModelGenerators blockModels) {
         Identifier modelLoc = Services.MODEL_TEMPLATES.extend(ModelTemplatesPM.EMPTY)
-                .parent(ModelLocationUtils.getModelLocation(Blocks.COPPER_BLOCK))    // FIXME Needs a builtin/entity parent in here somewhere?
+                .parent(ModelLocationUtils.getModelLocation(Blocks.COPPER_BLOCK.weathering().unaffected()))    // FIXME Needs a builtin/entity parent in here somewhere?
                 .transform(ItemDisplayContext.GUI, transform -> transform.leftRotation(30, 225, 0).translation(0, 0, 0).scale(0.625F))
                 .transform(ItemDisplayContext.GROUND, transform -> transform.leftRotation(0, 0, 0).translation(0, 3F, 0).scale(0.25F))
                 .transform(ItemDisplayContext.FIXED, transform -> transform.leftRotation(0, 0, 0).translation(0, 0, 0).scale(0.5F))

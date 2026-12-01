@@ -1,7 +1,6 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
 import com.mojang.datafixers.util.Pair;
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.particles.ParticleTypesPM;
 import com.verdantartifice.primalmagick.common.blocks.misc.CarvedBookshelfBlock;
 import com.verdantartifice.primalmagick.common.books.BookDefinition;
@@ -51,8 +50,6 @@ import java.util.stream.Collectors;
  * @author Daedalus4096
  */
 public class ScribeTableBlock extends BaseEntityBlock {
-    public static final MapCodec<ScribeTableBlock> CODEC = simpleCodec(ScribeTableBlock::new);
-    
     protected static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final List<BlockPos> BOOKSHELF_OFFSETS = BlockPos.betweenClosedStream(-2, 0, -2, 2, 1, 2)
             .filter(pos -> Math.abs(pos.getX()) == 2 || Math.abs(pos.getZ()) == 2)
@@ -123,12 +120,6 @@ public class ScribeTableBlock extends BaseEntityBlock {
     protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         level.updateNeighbourForOutputSignal(pos, this);
-    }
-
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     /**

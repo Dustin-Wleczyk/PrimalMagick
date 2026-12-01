@@ -22,6 +22,7 @@ import org.joml.Vector2i;
  */
 public class UnlockGridNodeActionPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("unlock_grid_node_action");
+    public static final CustomPacketPayload.Type<UnlockGridNodeActionPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, UnlockGridNodeActionPacket> STREAM_CODEC = StreamCodec.ofMember(UnlockGridNodeActionPacket::encode, UnlockGridNodeActionPacket::decode);
 
     protected static final Logger LOGGER = LogManager.getLogger();
@@ -38,8 +39,9 @@ public class UnlockGridNodeActionPacket implements IMessageToServer {
         this(key, new Vector2i(x, y));
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<UnlockGridNodeActionPacket> type() {
+        return TYPE;
     }
 
     public static void encode(UnlockGridNodeActionPacket message, RegistryFriendlyByteBuf buf) {

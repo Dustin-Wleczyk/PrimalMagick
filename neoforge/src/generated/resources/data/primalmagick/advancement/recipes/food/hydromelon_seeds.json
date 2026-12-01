@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:hydromelon_seeds"
+        "recipes": "primalmagick:hydromelon_seeds"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

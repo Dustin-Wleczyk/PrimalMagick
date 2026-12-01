@@ -119,13 +119,22 @@ public class ManaInjectorTER implements BlockEntityRenderer<ManaInjectorTileEnti
         final float coreScale = 0.1875F;
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.75D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.coreRotation));    // Spin the core around its Y-axis
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.coreRotation));    // Spin the core around its Y-axis
+        poseStack.rotate(Axis.ZP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
         poseStack.scale(coreScale, coreScale, coreScale);
-        submitNodeCollector.submitModelPart(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid),
-                renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.context.sprites().get(CORE), renderState.coreColor,
-                renderState.breakProgress);
+        submitNodeCollector.submitModelPart(
+                this.manaCubeModel.root(),
+                poseStack,
+                CORE.renderType(RenderTypes::entitySolid),
+                renderState.lightCoords,
+                OverlayTexture.NO_OVERLAY,
+                this.context.sprites().get(CORE),
+                renderState.coreColor
+        );
+        if (renderState.breakProgress != null) {
+            submitNodeCollector.order(1).submitCrumblingOverlay(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.coreColor, renderState.breakProgress);
+        }
         poseStack.popPose();
 
         // Draw a particle stream rising from the core

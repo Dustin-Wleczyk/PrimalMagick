@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.items.misc.SanguineCoreItem;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
@@ -48,8 +47,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class SanguineCrucibleBlock extends BaseEntityBlock {
-    public static final MapCodec<SanguineCrucibleBlock> CODEC = simpleCodec(SanguineCrucibleBlock::new);
-    
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     protected static final VoxelShape INSIDE = box(2.0D, 4.0D, 2.0D, 14.0D, 16.0D, 14.0D);
@@ -173,9 +170,4 @@ public class SanguineCrucibleBlock extends BaseEntityBlock {
         }
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

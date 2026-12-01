@@ -2,7 +2,6 @@
   "type": "primalmagick:shaped_arcane",
   "baseExpertiseOverride": 1,
   "bonusExpertiseOverride": 4,
-  "category": "arcane",
   "expertiseGroup": "primalmagick:heartwood_core",
   "key": {
     "H": "primalmagick:heartwood"

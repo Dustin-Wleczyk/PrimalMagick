@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:hallowsteel_block"
+        "recipes": "primalmagick:hallowsteel_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

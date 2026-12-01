@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "group": "hexium_ingot",
   "ingredients": [
     "#primalmagick:storage_blocks/hexium"

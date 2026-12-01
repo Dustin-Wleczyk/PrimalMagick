@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:marble_pillar"
+        "recipes": "primalmagick:marble_pillar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

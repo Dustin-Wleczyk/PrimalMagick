@@ -94,7 +94,7 @@ public class SpellSelectionRadialScreen extends Screen {
         this.menu.tick();
         
         if (this.menu.isClosed()) {
-            this.minecraft.setScreen(null);
+            this.minecraft.gui.setScreen(null);
             InputEvents.wipeOpen();
         }
         if (!this.menu.isReady()) {
@@ -118,7 +118,7 @@ public class SpellSelectionRadialScreen extends Screen {
         }
 
         if (this.mainHandStack.isEmpty() && this.offHandStack.isEmpty()) {
-            this.minecraft.setScreen(null);
+            this.minecraft.gui.setScreen(null);
         } else if (!Services.INPUT.isKeyDown(KeyBindings.CHANGE_SPELL_KEY)) {
             if (Services.CONFIG.radialReleaseToSwitch()) {
                 this.processClick(false);

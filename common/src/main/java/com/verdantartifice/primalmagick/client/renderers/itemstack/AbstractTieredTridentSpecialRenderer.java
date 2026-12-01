@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.client.renderers.itemstack;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.object.projectile.TridentModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -28,14 +29,11 @@ public abstract class AbstractTieredTridentSpecialRenderer implements NoDataSpec
         submitNodeCollector.submitModelPart(
                 this.model.root(),
                 poseStack,
-                this.model.renderType(this.getTextureLocation()),
+                hasFoil ? RenderTypes.entitySolidGlint(this.getTextureLocation()) : this.model.renderType(this.getTextureLocation()),
                 lightCoords,
                 overlayCoords,
                 null,
-                false,
-                hasFoil,
                 -1,
-                null,
                 outlineColor
         );
     }

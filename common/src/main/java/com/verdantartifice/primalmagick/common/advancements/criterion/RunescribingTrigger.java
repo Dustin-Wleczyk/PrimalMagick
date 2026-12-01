@@ -2,13 +2,12 @@ package com.verdantartifice.primalmagick.common.advancements.criterion;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -26,10 +25,10 @@ public class RunescribingTrigger extends SimpleCriterionTrigger<RunescribingTrig
         this.trigger(player, triggerInstance -> triggerInstance.matches(ench));
     }
     
-    public static record TriggerInstance(Optional<ContextAwarePredicate> player, Optional<Holder<Enchantment>> enchantmentIdOpt) implements SimpleCriterionTrigger.SimpleInstance {
+    public static record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<Holder<Enchantment>> enchantmentIdOpt) implements SimpleCriterionTrigger.SimpleInstance {
         public static Codec<RunescribingTrigger.TriggerInstance> codec() {
             return RecordCodecBuilder.create(instance -> instance.group(
-                    EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(RunescribingTrigger.TriggerInstance::player), 
+                    LootItemCondition.CODEC.optionalFieldOf("player").forGetter(RunescribingTrigger.TriggerInstance::player),
                     Enchantment.CODEC.optionalFieldOf("enchantment").forGetter(RunescribingTrigger.TriggerInstance::enchantmentIdOpt)
                 ).apply(instance, RunescribingTrigger.TriggerInstance::new));
         }
@@ -42,7 +41,7 @@ public class RunescribingTrigger extends SimpleCriterionTrigger<RunescribingTrig
             return this.enchantmentIdOpt.isPresent() && this.enchantmentIdOpt.get().equals(other);
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
            return this.player;
         }
     }

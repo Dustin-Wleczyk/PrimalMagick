@@ -1,7 +1,6 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
 import com.google.common.collect.Maps;
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.rituals.IRitualPropBlock;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
@@ -56,8 +55,6 @@ import java.util.Map;
  * @author Daedalus4096
  */
 public class RitualBellBlock extends BaseEntityBlock implements IRitualPropBlock {
-    public static final MapCodec<RitualBellBlock> CODEC = simpleCodec(RitualBellBlock::new);
-    
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<BellAttachType> ATTACHMENT = BlockStateProperties.BELL_ATTACHMENT;
     
@@ -281,9 +278,4 @@ public class RitualBellBlock extends BaseEntityBlock implements IRitualPropBlock
         return 10.0F;
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

@@ -8,10 +8,10 @@ import com.verdantartifice.primalmagick.common.tags.DamageTypeTagsPM;
 import com.verdantartifice.primalmagick.common.tags.EnchantmentTagsPM;
 import com.verdantartifice.primalmagick.common.tags.ItemTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
-import net.minecraft.advancements.criterion.DamageSourcePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.EntityTypePredicate;
-import net.minecraft.advancements.criterion.TagPredicate;
+import net.minecraft.advancements.predicates.DamageSourcePredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.predicates.entity.EntityTypePredicate;
+import net.minecraft.advancements.predicates.TagPredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -22,6 +22,7 @@ import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -223,8 +224,8 @@ public class EnchantmentsPM {
                         AllOfCondition.allOf(
                             DamageSourceCondition.hasDamageSource(
                                 DamageSourcePredicate.Builder.damageType()
-                                    .tag(TagPredicate.is(DamageTypeTags.IS_FIRE))
-                                    .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                    .tag(TagPredicate.is(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_FIRE))
+                                    .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY))
                             )
                         )
                 )
@@ -244,8 +245,8 @@ public class EnchantmentsPM {
                         new AddValue(LevelBasedValue.perLevel(3.0F)),
                         DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
-                                .tag(TagPredicate.is(DamageTypeTags.IS_FALL))
-                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                .tag(TagPredicate.is(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_FALL))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY))
                         )
                 )
                 .withEffect(
@@ -254,8 +255,8 @@ public class EnchantmentsPM {
                         new AddValue(LevelBasedValue.perLevel(2.0F)),
                         DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
-                                .tag(TagPredicate.is(DamageTypeTags.IS_EXPLOSION))
-                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                .tag(TagPredicate.is(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_EXPLOSION))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY))
                         )
                 )
                 .withEffect(
@@ -274,8 +275,8 @@ public class EnchantmentsPM {
                         new AddValue(LevelBasedValue.perLevel(2.0F)),
                         DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
-                                .tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE))
-                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                .tag(TagPredicate.is(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_PROJECTILE))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY))
                         )
                 )
                 .withEffect(
@@ -284,8 +285,8 @@ public class EnchantmentsPM {
                         new AddValue(LevelBasedValue.perLevel(2.0F)),
                         DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
-                                .tag(TagPredicate.is(DamageTypeTagsPM.IS_MAGIC))
-                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                .tag(TagPredicate.is(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTagsPM.IS_MAGIC))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY))
                         )
                 )
                 .withEffect(
@@ -294,12 +295,12 @@ public class EnchantmentsPM {
                         new AddValue(LevelBasedValue.perLevel(1.0F)),
                         DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
-                                .tag(TagPredicate.isNot(DamageTypeTags.IS_FIRE))
-                                .tag(TagPredicate.isNot(DamageTypeTags.IS_FALL))
-                                .tag(TagPredicate.isNot(DamageTypeTags.IS_EXPLOSION))
-                                .tag(TagPredicate.isNot(DamageTypeTags.IS_PROJECTILE))
-                                .tag(TagPredicate.isNot(DamageTypeTagsPM.IS_MAGIC))
-                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_FIRE))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_FALL))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_EXPLOSION))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_PROJECTILE))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTagsPM.IS_MAGIC))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY))
                         )
                 )
         );
@@ -369,7 +370,7 @@ public class EnchantmentsPM {
                         EnchantmentTarget.VICTIM,
                         new AddValue(LevelBasedValue.perLevel(0.01F)),
                         LootItemEntityPropertyCondition.hasProperties(
-                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(entityTypeHolderGetter, EntityType.PLAYER))
+                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(entityTypeHolderGetter, EntityTypes.PLAYER))
                         )
                 )
         );
@@ -608,8 +609,8 @@ public class EnchantmentsPM {
                         new AddValue(LevelBasedValue.perLevel(2.0F)),
                         DamageSourceCondition.hasDamageSource(
                             DamageSourcePredicate.Builder.damageType()
-                                .tag(TagPredicate.is(DamageTypeTagsPM.IS_MAGIC))
-                                .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
+                                .tag(TagPredicate.is(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTagsPM.IS_MAGIC))
+                                .tag(TagPredicate.isNot(pContext.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY))
                         )
                 )
         );

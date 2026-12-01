@@ -24,6 +24,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -55,32 +56,32 @@ public class ConjureAnimalSpellPayload extends AbstractSpellPayload<ConjureAnima
     // TODO Datapack-ify animal conjuration data?
     // TODO Add quantity property to allow summoning more than one animal?
     protected static final WeightedRandomBag<EntityType<?>> LAND_ANIMALS = Util.make(new WeightedRandomBag<>(), bag -> {
-        bag.add(EntityType.ARMADILLO, 2);
-        bag.add(EntityType.BAT, 2);
-        bag.add(EntityType.CAT, 5);
-        bag.add(EntityType.CHICKEN, 10);
-        bag.add(EntityType.COW, 10);
-        bag.add(EntityType.DONKEY, 2);
-        bag.add(EntityType.FOX, 5);
-        bag.add(EntityType.GOAT, 5);
-        bag.add(EntityType.HORSE, 2);
-        bag.add(EntityType.MOOSHROOM, 1);
-        bag.add(EntityType.OCELOT, 5);
-        bag.add(EntityType.PARROT, 2);
-        bag.add(EntityType.PIG, 10);
-        bag.add(EntityType.RABBIT, 5);
-        bag.add(EntityType.SHEEP, 10);
-        bag.add(EntityType.TURTLE, 5);
+        bag.add(EntityTypes.ARMADILLO, 2);
+        bag.add(EntityTypes.BAT, 2);
+        bag.add(EntityTypes.CAT, 5);
+        bag.add(EntityTypes.CHICKEN, 10);
+        bag.add(EntityTypes.COW, 10);
+        bag.add(EntityTypes.DONKEY, 2);
+        bag.add(EntityTypes.FOX, 5);
+        bag.add(EntityTypes.GOAT, 5);
+        bag.add(EntityTypes.HORSE, 2);
+        bag.add(EntityTypes.MOOSHROOM, 1);
+        bag.add(EntityTypes.OCELOT, 5);
+        bag.add(EntityTypes.PARROT, 2);
+        bag.add(EntityTypes.PIG, 10);
+        bag.add(EntityTypes.RABBIT, 5);
+        bag.add(EntityTypes.SHEEP, 10);
+        bag.add(EntityTypes.TURTLE, 5);
     });
     protected static final WeightedRandomBag<EntityType<?>> WATER_ANIMALS = Util.make(new WeightedRandomBag<>(), bag -> {
-        bag.add(EntityType.AXOLOTL, 2);
-        bag.add(EntityType.COD, 10);
-        bag.add(EntityType.GLOW_SQUID, 2);
-        bag.add(EntityType.PUFFERFISH, 10);
-        bag.add(EntityType.SALMON, 10);
-        bag.add(EntityType.SQUID, 5);
-        bag.add(EntityType.TROPICAL_FISH, 10);
-        bag.add(EntityType.TURTLE, 5);
+        bag.add(EntityTypes.AXOLOTL, 2);
+        bag.add(EntityTypes.COD, 10);
+        bag.add(EntityTypes.GLOW_SQUID, 2);
+        bag.add(EntityTypes.PUFFERFISH, 10);
+        bag.add(EntityTypes.SALMON, 10);
+        bag.add(EntityTypes.SQUID, 5);
+        bag.add(EntityTypes.TROPICAL_FISH, 10);
+        bag.add(EntityTypes.TURTLE, 5);
     });
     
     public static AbstractRequirement<?> getRequirement() {

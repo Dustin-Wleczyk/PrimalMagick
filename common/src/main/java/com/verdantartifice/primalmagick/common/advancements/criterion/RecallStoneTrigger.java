@@ -2,14 +2,14 @@ package com.verdantartifice.primalmagick.common.advancements.criterion;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -28,9 +28,9 @@ public class RecallStoneTrigger extends SimpleCriterionTrigger<RecallStoneTrigge
         this.trigger(player, triggerInstance -> triggerInstance.matches(dim));
     }
     
-    public static record TriggerInstance(Optional<ContextAwarePredicate> player, Optional<ResourceKey<Level>> dimension) implements SimpleCriterionTrigger.SimpleInstance {
+    public static record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<ResourceKey<Level>> dimension) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<RecallStoneTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(RecallStoneTrigger.TriggerInstance::player), 
+                LootItemCondition.CODEC.optionalFieldOf("player").forGetter(RecallStoneTrigger.TriggerInstance::player),
                 ResourceKey.codec(Registries.DIMENSION).optionalFieldOf("dimension").forGetter(RecallStoneTrigger.TriggerInstance::dimension)
             ).apply(instance, RecallStoneTrigger.TriggerInstance::new));
         
@@ -46,7 +46,7 @@ public class RecallStoneTrigger extends SimpleCriterionTrigger<RecallStoneTrigge
             return this.dimension.isEmpty() || this.dimension.get().equals(dim);
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
            return this.player;
         }
     }

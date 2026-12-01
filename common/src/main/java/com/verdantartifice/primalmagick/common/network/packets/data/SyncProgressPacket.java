@@ -26,6 +26,7 @@ import org.apache.logging.log4j.Logger;
  */
 public class SyncProgressPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("sync_progress");
+    public static final CustomPacketPayload.Type<SyncProgressPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncProgressPacket> STREAM_CODEC = StreamCodec.ofMember(SyncProgressPacket::encode, SyncProgressPacket::decode);
 
     private static final Logger LOGGER = LogManager.getLogger();
@@ -44,8 +45,9 @@ public class SyncProgressPacket implements IMessageToServer {
         this.noPopups = noPopups;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SyncProgressPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SyncProgressPacket message, RegistryFriendlyByteBuf buf) {

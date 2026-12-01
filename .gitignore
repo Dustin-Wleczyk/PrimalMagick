@@ -17,6 +17,8 @@ out
 # gradle
 build
 .gradle
+.gradle-user-home/
+.migration-evidence/
 
 # other
 eclipse

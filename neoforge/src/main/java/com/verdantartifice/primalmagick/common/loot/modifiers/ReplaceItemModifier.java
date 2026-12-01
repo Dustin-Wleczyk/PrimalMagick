@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.loot.modifiers;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.loot.LootModifiers;
@@ -27,7 +29,7 @@ public class ReplaceItemModifier extends LootModifier {
     
     protected final Item item;
 
-    public ReplaceItemModifier(LootItemCondition[] conditionsIn, int priority, Item item) {
+    public ReplaceItemModifier(Optional<Holder<LootItemCondition>> conditionsIn, int priority, Item item) {
         super(conditionsIn, priority);
         this.item = item;
     }

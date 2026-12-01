@@ -21,7 +21,7 @@ public class WardingHudOverlay {
     
     public static boolean shouldRender() {
         Minecraft mc = Minecraft.getInstance();
-        return !mc.options.hideGui && mc.gameMode != null && mc.gameMode.canHurtPlayer();
+        return !mc.gui.hud.isHidden() && mc.gameMode != null && mc.gameMode.canHurtPlayer();
     }
     
     public static void render(GuiGraphicsExtractor pGuiGraphics, DeltaTracker pDeltaTracker) {
@@ -50,7 +50,7 @@ public class WardingHudOverlay {
 
             int regen = -1;
             if (wardCapOpt.map(IPlayerWard::isRegenerating).orElse(false)) {
-                regen = mc.gui.getGuiTicks() % Mth.ceil(wardMax + 5.0F);
+                regen = mc.gui.hud.getGuiTicks() % Mth.ceil(wardMax + 5.0F);
             }
 
             renderPentacles(pGuiGraphics, player, left, top, rowHeight, regen, wardMax, ward, wardLast, absorb, highlight);

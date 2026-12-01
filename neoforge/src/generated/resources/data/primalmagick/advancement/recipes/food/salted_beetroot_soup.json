@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_beetroot_soup"
+        "recipes": "primalmagick:salted_beetroot_soup"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,6 +23,7 @@ import org.apache.logging.log4j.Logger;
  */
 public class ScanItemPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("scan_item");
+    public static final CustomPacketPayload.Type<ScanItemPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, ScanItemPacket> STREAM_CODEC = StreamCodec.ofMember(ScanItemPacket::encode, ScanItemPacket::decode);
 
     protected static final Logger LOGGER = LogManager.getLogger();
@@ -33,8 +34,9 @@ public class ScanItemPacket implements IMessageToServer {
         this.stack = stack;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<ScanItemPacket> type() {
+        return TYPE;
     }
 
     public static void encode(ScanItemPacket message, RegistryFriendlyByteBuf buf) {

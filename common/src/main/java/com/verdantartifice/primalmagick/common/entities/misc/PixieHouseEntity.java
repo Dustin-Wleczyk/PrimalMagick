@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.entities.misc;
 
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.entities.pixies.PixieRank;
 import com.verdantartifice.primalmagick.common.entities.pixies.guardians.AbstractGuardianPixieEntity;
@@ -212,7 +213,7 @@ public class PixieHouseEntity extends Mob implements NeutralMob {
         } else if (heldStack.isEmpty() && !this.housedPixie.isEmpty()) {
             ItemStack stack = this.housedPixie.copy();
             if (!pPlayer.getInventory().add(stack)) {
-                pPlayer.drop(stack, false);
+                pPlayer.drop(stack, false, Prediction.SERVER_ONLY);
             }
             this.setHousedPixie(ItemStack.EMPTY);
             this.removeDeployedPixie();

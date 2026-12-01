@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:moonwood_planks"
+        "recipes": "primalmagick:moonwood_planks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

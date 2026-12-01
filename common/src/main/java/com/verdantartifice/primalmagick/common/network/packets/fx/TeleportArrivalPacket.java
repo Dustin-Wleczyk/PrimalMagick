@@ -16,6 +16,7 @@ import net.minecraft.resources.Identifier;
  */
 public class TeleportArrivalPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("teleport_arrival");
+    public static final CustomPacketPayload.Type<TeleportArrivalPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, TeleportArrivalPacket> STREAM_CODEC = StreamCodec.ofMember(TeleportArrivalPacket::encode, TeleportArrivalPacket::decode);
 
     protected final double x;
@@ -28,8 +29,9 @@ public class TeleportArrivalPacket implements IMessageToClient {
         this.z = z;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<TeleportArrivalPacket> type() {
+        return TYPE;
     }
 
     public static void encode(TeleportArrivalPacket message, RegistryFriendlyByteBuf buf) {

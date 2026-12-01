@@ -3,8 +3,9 @@ package com.verdantartifice.primalmagick.platform;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.verdantartifice.primalmagick.platform.services.IInputService;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
+
+import java.nio.FloatBuffer;
 
 /**
  * Neoforge implementation of the input service.
@@ -17,11 +18,9 @@ public class InputServiceNeoforge implements IInputService {
         if (keybind.isUnbound()) {
             return false;
         } else {
-            Minecraft mc = Minecraft.getInstance();
             boolean isDown = switch (keybind.getKey().getType()) {
-                case KEYSYM -> InputConstants.isKeyDown(mc.getWindow(), keybind.getKey().getValue());
-                case MOUSE -> GLFW.glfwGetMouseButton(mc.getWindow().handle(), keybind.getKey().getValue()) == GLFW.GLFW_PRESS;
-                default -> false;
+                case KEYBOARD -> InputConstants.isKeyDown(keybind.getKey().getValue());
+                case MOUSE -> (SDLMouse.SDL_GetMouseState((FloatBuffer) null, null) & (1 << (keybind.getKey().getValue() - 1))) != 0;
             };
             return isDown && keybind.getKeyConflictContext().isActive() && keybind.getKeyModifier().isActive(keybind.getKeyConflictContext());
         }

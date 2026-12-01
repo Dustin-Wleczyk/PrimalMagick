@@ -39,7 +39,7 @@ public abstract class AbstractEnchantedGolemRenderer<T extends AbstractEnchanted
             float f = 13.0F;
             float f1 = renderState.walkAnimationPos + 6.0F;
             float f2 = (Math.abs(f1 % f - 6.5F) - 3.25F) / 3.25F;
-            poseStack.mulPose(Axis.ZP.rotationDegrees(6.5F * f2));
+            poseStack.rotate(Axis.ZP.rotationDegrees(6.5F * f2));
         }
     }
 }

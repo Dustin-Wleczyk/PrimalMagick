@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:charcoal_from_smelting_heartwood"
+        "recipes": "primalmagick:charcoal_from_smelting_heartwood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

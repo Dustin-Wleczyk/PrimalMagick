@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
@@ -47,25 +47,25 @@ public class EntityUtils {
             stack = itemEntity.getItem();
         } else if (entity instanceof AbstractBoat boat) {
             stack = new ItemStack(boat.getDropItem());
-        } else if (entity.getType().equals(EntityType.ITEM_FRAME)) {
+        } else if (entity.getType().equals(EntityTypes.ITEM_FRAME)) {
             stack = new ItemStack(Items.ITEM_FRAME);
-        } else if (entity.getType().equals(EntityType.ARMOR_STAND)) {
+        } else if (entity.getType().equals(EntityTypes.ARMOR_STAND)) {
             stack = new ItemStack(Items.ARMOR_STAND);
-        } else if (entity.getType().equals(EntityType.MINECART)) {
+        } else if (entity.getType().equals(EntityTypes.MINECART)) {
             stack = new ItemStack(Items.MINECART);
-        } else if (entity.getType().equals(EntityType.CHEST_MINECART)) {
+        } else if (entity.getType().equals(EntityTypes.CHEST_MINECART)) {
             stack = new ItemStack(Items.CHEST_MINECART);
-        } else if (entity.getType().equals(EntityType.FURNACE_MINECART)) {
+        } else if (entity.getType().equals(EntityTypes.FURNACE_MINECART)) {
             stack = new ItemStack(Items.FURNACE_MINECART);
-        } else if (entity.getType().equals(EntityType.HOPPER_MINECART)) {
+        } else if (entity.getType().equals(EntityTypes.HOPPER_MINECART)) {
             stack = new ItemStack(Items.HOPPER_MINECART);
-        } else if (entity.getType().equals(EntityType.TNT_MINECART)) {
+        } else if (entity.getType().equals(EntityTypes.TNT_MINECART)) {
             stack = new ItemStack(Items.TNT_MINECART);
-        } else if (entity.getType().equals(EntityType.COMMAND_BLOCK_MINECART)) {
+        } else if (entity.getType().equals(EntityTypes.COMMAND_BLOCK_MINECART)) {
             stack = new ItemStack(Items.COMMAND_BLOCK_MINECART);
-        } else if (entity.getType().equals(EntityType.END_CRYSTAL)) {
+        } else if (entity.getType().equals(EntityTypes.END_CRYSTAL)) {
             stack = new ItemStack(Items.END_CRYSTAL);
-        } else if (entity.getType().equals(EntityType.PAINTING)) {
+        } else if (entity.getType().equals(EntityTypes.PAINTING)) {
             stack = new ItemStack(Items.PAINTING);
         }
         return stack;

@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
-import net.minecraft.world.item.equipment.trim.MaterialAssetGroup;
+import net.minecraft.world.item.equipment.trim.TrimMaterials.Palette;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 
 import java.util.HashMap;
@@ -43,9 +43,9 @@ public class TrimMaterialsPM {
         return key;
     }
 
-    private static void register(BootstrapContext<TrimMaterial> pContext, ResourceKey<TrimMaterial> pKey, Style pStyle, MaterialAssetGroup pAssets) {
+    private static void register(BootstrapContext<TrimMaterial> pContext, ResourceKey<TrimMaterial> pKey, Style pStyle, Palette pAssets) {
         Component component = Component.translatable(Util.makeDescriptionId("trim_material", pKey.identifier())).withStyle(pStyle);
-        pContext.register(pKey, new TrimMaterial(pAssets, component));
+        pContext.register(pKey, new TrimMaterial(pAssets.id(), component));
     }
     
     private static Style getStyle(Source source) {
@@ -61,14 +61,14 @@ public class TrimMaterialsPM {
     }
     
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {
-        register(context, RUNE_EARTH, getStyle(Sources.EARTH), MaterialAssetGroup.EMERALD);         // Use emerald model index
-        register(context, RUNE_SEA, getStyle(Sources.SEA), MaterialAssetGroup.LAPIS);               // Use lapis model index
-        register(context, RUNE_SKY, getStyle(Sources.SKY), MaterialAssetGroup.DIAMOND);             // Use diamond model index
-        register(context, RUNE_SUN, getStyle(Sources.SUN), MaterialAssetGroup.GOLD);                // Use gold model index
-        register(context, RUNE_MOON, getStyle(Sources.MOON), MaterialAssetGroup.IRON);              // Use iron model index
-        register(context, RUNE_BLOOD, getStyle(Sources.BLOOD), MaterialAssetGroup.REDSTONE);        // Use redstone model index
-        register(context, RUNE_INFERNAL, getStyle(Sources.INFERNAL), MaterialAssetGroup.COPPER);    // Use copper model index
-        register(context, RUNE_VOID, getStyle(Sources.VOID), MaterialAssetGroup.AMETHYST);          // Use amethyst model index
-        register(context, RUNE_HALLOWED, getStyle(Sources.HALLOWED), MaterialAssetGroup.QUARTZ);    // Use quartz model index
+        register(context, RUNE_EARTH, getStyle(Sources.EARTH), Palette.EMERALD);         // Use emerald model index
+        register(context, RUNE_SEA, getStyle(Sources.SEA), Palette.LAPIS);               // Use lapis model index
+        register(context, RUNE_SKY, getStyle(Sources.SKY), Palette.DIAMOND);             // Use diamond model index
+        register(context, RUNE_SUN, getStyle(Sources.SUN), Palette.GOLD);                // Use gold model index
+        register(context, RUNE_MOON, getStyle(Sources.MOON), Palette.IRON);              // Use iron model index
+        register(context, RUNE_BLOOD, getStyle(Sources.BLOOD), Palette.REDSTONE);        // Use redstone model index
+        register(context, RUNE_INFERNAL, getStyle(Sources.INFERNAL), Palette.COPPER);    // Use copper model index
+        register(context, RUNE_VOID, getStyle(Sources.VOID), Palette.AMETHYST);          // Use amethyst model index
+        register(context, RUNE_HALLOWED, getStyle(Sources.HALLOWED), Palette.QUARTZ);    // Use quartz model index
     }
 }

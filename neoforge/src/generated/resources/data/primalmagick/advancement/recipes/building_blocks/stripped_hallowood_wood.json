@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:stripped_hallowood_wood"
+        "recipes": "primalmagick:stripped_hallowood_wood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

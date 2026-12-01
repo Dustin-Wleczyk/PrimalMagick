@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "group": "hexium_ingot",
   "ingredients": [
     "#primalmagick:ingots/primalite",

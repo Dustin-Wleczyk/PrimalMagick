@@ -1,21 +1,14 @@
 package com.verdantartifice.primalmagick.datagen;
 
 import com.verdantartifice.primalmagick.Constants;
-import com.verdantartifice.primalmagick.datagen.advancements.StoryAdvancementsProviderNeoforge;
 import com.verdantartifice.primalmagick.datagen.affinities.AffinityProvider;
 import com.verdantartifice.primalmagick.datagen.atlas.SpriteSourceProviderPMNeoforge;
 import com.verdantartifice.primalmagick.datagen.books.StyleGuideProvider;
 import com.verdantartifice.primalmagick.datagen.lang.LanguageProviderEnUs;
 import com.verdantartifice.primalmagick.datagen.linguistics.GridDefinitionProvider;
 import com.verdantartifice.primalmagick.datagen.loot_modifiers.LootModifierProviderNeoforge;
-import com.verdantartifice.primalmagick.datagen.loot_tables.BlockLootTables;
-import com.verdantartifice.primalmagick.datagen.loot_tables.EntityLootTables;
-import com.verdantartifice.primalmagick.datagen.loot_tables.LibraryLootTables;
-import com.verdantartifice.primalmagick.datagen.loot_tables.TheorycraftingRewardLootTables;
-import com.verdantartifice.primalmagick.datagen.loot_tables.TreefolkBarteringLootTables;
 import com.verdantartifice.primalmagick.datagen.models.EquipmentAssetProviderPM;
 import com.verdantartifice.primalmagick.datagen.models.ModelProviderPMNeoforge;
-import com.verdantartifice.primalmagick.datagen.recipes.RecipesNeoforge;
 import com.verdantartifice.primalmagick.datagen.sounds.SoundDefinitionsProviderPMNeoforge;
 import com.verdantartifice.primalmagick.datagen.tags.BiomeTagsProviderPMNeoforge;
 import com.verdantartifice.primalmagick.datagen.tags.BlockTagsProviderPMNeoforge;
@@ -29,14 +22,15 @@ import com.verdantartifice.primalmagick.datagen.tags.SpellPropertyTagsProviderPM
 import com.verdantartifice.primalmagick.datagen.tags.VillagerTradesTagsProviderPM;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
-import net.minecraft.data.DataProvider;
-import net.minecraft.data.loot.LootTableProvider;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
+import com.verdantartifice.primalmagick.datagen.tags.BookLanguageTagsProviderPMNeoforge;
+import com.verdantartifice.primalmagick.datagen.tags.DamageTypeTagsProviderPMNeoforge;
+import com.verdantartifice.primalmagick.datagen.tags.ResearchEntryTagsProviderPMNeoforge;
+import com.verdantartifice.primalmagick.datagen.tags.StructureTagsProviderPMNeoforge;
 
-import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -47,11 +41,15 @@ import java.util.concurrent.CompletableFuture;
 @EventBusSubscriber(modid = Constants.MOD_ID)
 public class DataGeneratorsNeoforge {
     @SubscribeEvent
+    public static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
+        RegistryDataGeneratorNeoforge.gather(event);
+    }
+
+    @SubscribeEvent
     public static void onGatherClientData(GatherDataEvent.Client event) {
         // Add all the mod's client data providers to the generator for processing
         DataGenerator generator = event.getGenerator();
-        CompletableFuture<HolderLookup.Provider> intermediate = DualRegistryDataGeneratorNeoforge.addProviders(true, generator, generator.getPackOutput(), event.getLookupProvider());
-        CompletableFuture<HolderLookup.Provider> registryLookupFuture = RegistryDataGeneratorNeoforge.addProviders(true, generator, generator.getPackOutput(), intermediate);
+        CompletableFuture<HolderLookup.Provider> registryLookupFuture = event.getWorldLookupProvider();
         event.addProvider(new SpriteSourceProviderPMNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new SoundDefinitionsProviderPMNeoforge(generator.getPackOutput()));
         event.addProvider(new StyleGuideProvider(generator.getPackOutput()));
@@ -60,7 +58,6 @@ public class DataGeneratorsNeoforge {
         event.addProvider(new LanguageProviderEnUs(generator.getPackOutput(), registryLookupFuture));
 
         // Add all the mod's server data providers to the generator for processing
-        event.addProvider(new RecipesNeoforge.Runner(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new BlockTagsProviderPMNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new ItemTagsProviderPMNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new EntityTypeTagsProviderPMNeoforge(generator.getPackOutput(), registryLookupFuture));
@@ -74,13 +71,9 @@ public class DataGeneratorsNeoforge {
         event.addProvider(new AffinityProvider(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new LootModifierProviderNeoforge(generator.getPackOutput(), registryLookupFuture));
         event.addProvider(new GridDefinitionProvider(generator.getPackOutput(), registryLookupFuture));
-        event.addProvider(new StoryAdvancementsProviderNeoforge(generator.getPackOutput(), registryLookupFuture));
-        generator.addProvider(true, (DataProvider.Factory<LootTableProvider>)(output -> new LootTableProvider(output, Collections.emptySet(), List.of(
-                BlockLootTables.getSubProviderEntry(),
-                EntityLootTables.getSubProviderEntry(),
-                TreefolkBarteringLootTables.getSubProviderEntry(),
-                TheorycraftingRewardLootTables.getSubProviderEntry(),
-                LibraryLootTables.getSubProviderEntry()),
-                registryLookupFuture)));
+        event.addProvider(new DamageTypeTagsProviderPMNeoforge(generator.getPackOutput(), registryLookupFuture));
+        event.addProvider(new StructureTagsProviderPMNeoforge(generator.getPackOutput(), registryLookupFuture));
+        event.addProvider(new BookLanguageTagsProviderPMNeoforge(generator.getPackOutput(), registryLookupFuture));
+        event.addProvider(new ResearchEntryTagsProviderPMNeoforge(generator.getPackOutput(), registryLookupFuture));
     }
 }

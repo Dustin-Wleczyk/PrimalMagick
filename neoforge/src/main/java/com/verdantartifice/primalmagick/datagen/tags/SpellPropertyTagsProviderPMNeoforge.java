@@ -9,14 +9,14 @@ import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
+import net.minecraft.data.tags.TagsProvider;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
-public class SpellPropertyTagsProviderPMNeoforge extends IntrinsicHolderTagsProvider<SpellProperty> {
+public class SpellPropertyTagsProviderPMNeoforge extends TagsProvider<SpellProperty> {
     public SpellPropertyTagsProviderPMNeoforge(PackOutput output, CompletableFuture<Provider> future) {
-        super(output, RegistryKeysPM.SPELL_PROPERTIES, future, p -> Services.SPELL_PROPERTIES_REGISTRY.getResourceKey(p).orElseThrow(), Constants.MOD_ID);
+        super(output, RegistryKeysPM.SPELL_PROPERTIES, future, Constants.MOD_ID);
     }
 
     @Override
@@ -27,6 +27,6 @@ public class SpellPropertyTagsProviderPMNeoforge extends IntrinsicHolderTagsProv
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider pProvider) {
-        this.tag(SpellPropertyTagsPM.AMPLIFIABLE).add(SpellPropertiesPM.POWER.get(), SpellPropertiesPM.DURATION.get(), SpellPropertiesPM.BURST_POWER.get(), SpellPropertiesPM.NON_ZERO_DURATION.get());
+        this.tag(SpellPropertyTagsPM.AMPLIFIABLE).add(SpellPropertiesPM.POWER.getKey(), SpellPropertiesPM.DURATION.getKey(), SpellPropertiesPM.BURST_POWER.getKey(), SpellPropertiesPM.NON_ZERO_DURATION.getKey());
     }
 }

@@ -98,8 +98,8 @@ public class ConcoctionItem extends Item {
         if (worldIn instanceof ServerLevel serverLevel) {
             PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
             contents.forEachEffect(instance -> {
-                if (instance.getEffect().value().isInstantenous()) {
-                    instance.getEffect().value().applyInstantenousEffect(serverLevel, player, player, entityLiving, instance.getAmplifier(), 1.0D);
+                if (instance.getEffect().value().isInstantaneous()) {
+                    instance.getEffect().value().applyInstantaneousEffect(serverLevel, player, player, entityLiving, instance.getAmplifier(), 1.0D);
                 } else {
                     entityLiving.addEffect(new MobEffectInstance(instance));
                 }

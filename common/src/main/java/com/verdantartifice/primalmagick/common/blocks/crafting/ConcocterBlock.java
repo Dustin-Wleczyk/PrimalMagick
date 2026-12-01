@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.crafting;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.base.IOwnedTileEntity;
 import com.verdantartifice.primalmagick.common.tiles.crafting.ConcocterTileEntity;
@@ -40,8 +39,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  */
 public class ConcocterBlock extends BaseEntityBlock {
-    public static final MapCodec<ConcocterBlock> CODEC = simpleCodec(ConcocterBlock::new);
-    
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty HAS_BOTTLE = BlockStateProperties.HAS_BOTTLE_0;
 
@@ -126,9 +123,4 @@ public class ConcocterBlock extends BaseEntityBlock {
         worldIn.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0D, 0.0D, 0.0D);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

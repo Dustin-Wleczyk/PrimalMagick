@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.commands;
 
+import net.minecraft.util.Prediction;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -789,7 +790,7 @@ public class PrimalMagickCommand {
         for (ServerPlayer serverPlayer : targets) {
             ItemStack bookCopy = bookStack.copy();
             if (!serverPlayer.getInventory().add(bookCopy)) {
-                ItemEntity bookEntity = serverPlayer.drop(bookCopy, false);
+                ItemEntity bookEntity = serverPlayer.drop(bookCopy, false, Prediction.SERVER_ONLY);
                 if (bookEntity != null) {
                     bookEntity.setNoPickUpDelay();
                     bookEntity.setTarget(serverPlayer.getUUID());

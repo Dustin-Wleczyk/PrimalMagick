@@ -7,7 +7,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/blood"
+              "id": "#primalmagick:is_sorcery/blood"
             }
           ]
         }
@@ -20,7 +20,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/earth"
+              "id": "#primalmagick:is_sorcery/earth"
             }
           ]
         }
@@ -33,7 +33,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/hallowed"
+              "id": "#primalmagick:is_sorcery/hallowed"
             }
           ]
         }
@@ -46,7 +46,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/infernal"
+              "id": "#primalmagick:is_sorcery/infernal"
             }
           ]
         }
@@ -59,7 +59,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/moon"
+              "id": "#primalmagick:is_sorcery/moon"
             }
           ]
         }
@@ -72,7 +72,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/sea"
+              "id": "#primalmagick:is_sorcery/sea"
             }
           ]
         }
@@ -85,7 +85,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/sky"
+              "id": "#primalmagick:is_sorcery/sky"
             }
           ]
         }
@@ -98,7 +98,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/sun"
+              "id": "#primalmagick:is_sorcery/sun"
             }
           ]
         }
@@ -111,7 +111,7 @@
           "tags": [
             {
               "expected": true,
-              "id": "primalmagick:is_sorcery/void"
+              "id": "#primalmagick:is_sorcery/void"
             }
           ]
         }

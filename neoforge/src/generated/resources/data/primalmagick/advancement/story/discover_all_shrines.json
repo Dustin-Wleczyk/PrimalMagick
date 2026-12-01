@@ -3,81 +3,71 @@
   "criteria": {
     "earth_shrine": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "primalmagick:earth_shrine"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "primalmagick:earth_shrine"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     },
     "moon_shrine": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "primalmagick:moon_shrine"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "primalmagick:moon_shrine"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     },
     "sea_shrine": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "primalmagick:sea_shrine"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "primalmagick:sea_shrine"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     },
     "sky_shrine": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "primalmagick:sky_shrine"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "primalmagick:sky_shrine"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     },
     "sun_shrine": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "primalmagick:sun_shrine"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "primalmagick:sun_shrine"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     }

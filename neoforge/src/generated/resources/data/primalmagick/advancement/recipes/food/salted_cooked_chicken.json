@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_cooked_chicken"
+        "recipes": "primalmagick:salted_cooked_chicken"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

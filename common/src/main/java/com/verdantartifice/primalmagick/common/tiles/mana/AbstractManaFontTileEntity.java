@@ -132,7 +132,7 @@ public abstract class AbstractManaFontTileEntity extends AbstractTilePM implemen
                         // Show fancy sparkles
                         if (level instanceof ServerLevel serverLevel) {
                             PacketHandler.sendToAllAround(
-                                    new ManaSparklePacket(this.worldPosition.getCenter(), targetPos, 20, source),
+                                    new ManaSparklePacket(Vec3.atCenterOf(this.worldPosition), targetPos, 20, source),
                                     serverLevel,
                                     this.worldPosition, 
                                     32.0D);

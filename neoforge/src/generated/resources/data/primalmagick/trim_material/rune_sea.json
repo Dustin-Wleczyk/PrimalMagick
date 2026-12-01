@@ -1,7 +1,7 @@
 {
-  "asset_name": "lapis",
   "description": {
     "color": "#117899",
     "translate": "trim_material.primalmagick.rune_sea"
-  }
+  },
+  "palette_id": "minecraft:trim/lapis"
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:sand_from_earthshatter_hammer"
+        "recipes": "primalmagick:sand_from_earthshatter_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.items.misc;
 
+import net.minecraft.world.phys.Vec3;
 import com.verdantartifice.primalmagick.common.blocks.rituals.OfferingPedestalBlock;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.mana.network.IManaConsumer;
@@ -142,7 +143,7 @@ public class DowsingRodItem extends Item {
 
     protected void showParticlesForRouteHop(ServerPlayer serverPlayer, Route.Hop hop, int color) {
         PacketHandler.sendToPlayer(
-                new ManaSparklePacket(hop.supplier().getBlockPos().getCenter(), hop.consumer().getBlockPos().getCenter(), 20, color, 0D),
+                new ManaSparklePacket(Vec3.atCenterOf(hop.supplier().getBlockPos()), Vec3.atCenterOf(hop.consumer().getBlockPos()), 20, color, 0D),
                 serverPlayer);
     }
 

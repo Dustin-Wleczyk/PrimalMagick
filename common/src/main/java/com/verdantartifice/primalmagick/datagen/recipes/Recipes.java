@@ -32,7 +32,8 @@ import com.verdantartifice.primalmagick.common.tags.ItemTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -43,6 +44,7 @@ import net.minecraft.data.recipes.SmithingTrimRecipeBuilder;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -73,11 +75,11 @@ public abstract class Recipes extends RecipeProvider {
     protected final HolderGetter<ResearchEntry> researchEntries;
     protected final HolderGetter<TrimPattern> trimPatterns;
 
-    public Recipes(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
-        this.blocks = registries.lookupOrThrow(Registries.BLOCK);
-        this.researchEntries = registries.lookupOrThrow(RegistryKeysPM.RESEARCH_ENTRIES);
-        this.trimPatterns = registries.lookupOrThrow(Registries.TRIM_PATTERN);
+    public Recipes(BootstrapContext<Recipe<?>> registries, BootstrapContext<Advancement> advancementOutput) {
+        super(registries, advancementOutput);
+        this.blocks = registries.lookup(Registries.BLOCK);
+        this.researchEntries = registries.lookup(RegistryKeysPM.RESEARCH_ENTRIES);
+        this.trimPatterns = registries.lookup(Registries.TRIM_PATTERN);
     }
 
     private static ResourceKey<Recipe<?>> key(String id) {
@@ -360,7 +362,7 @@ public abstract class Recipes extends RecipeProvider {
         this.arcaneShaped(ItemsPM.INCENSE_STICK.get())
             .patternLine(" F")
             .patternLine("S ")
-            .key('F', ItemTags.SMALL_FLOWERS)
+            .key('F', BlockItemTags.SMALL_FLOWERS.item())
             .key('S', CommonTags.Items.RODS_WOODEN)
             .requiredResearch(ResearchEntries.INCENSE_BRAZIER)
             .manaCost(SourceList.EMPTY.add(Sources.SKY, 1))
@@ -4424,7 +4426,7 @@ public abstract class Recipes extends RecipeProvider {
             .build(this.output);
         this.arcaneShapeless(ItemsPM.SANGUINE_CORE_BEE.get())
             .addIngredient(ItemsPM.SANGUINE_CORE_BLANK.get())
-            .addIngredient(ItemTags.SMALL_FLOWERS)
+            .addIngredient(BlockItemTags.SMALL_FLOWERS.item())
             .addIngredient(Items.HONEYCOMB)
             .setGroup("attuned_sanguine_cores")
             .requiredResearch(ResearchEntries.SANGUINE_CORE_FLYING_CREATURES)
@@ -6523,7 +6525,7 @@ public abstract class Recipes extends RecipeProvider {
     }
     
     protected void registerPrimalToolRecipes() {
-        this.ritual(ItemsPM.PRIMAL_SHOVEL.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.PRIMAL_SHOVEL.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.PRIMALITE_SHOVEL.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_EARTH.get(), 2)
             .addIngredient(ItemsPM.RUNE_EARTH.get())
@@ -6535,7 +6537,7 @@ public abstract class Recipes extends RecipeProvider {
             .manaCost(SourceList.EMPTY.add(Sources.EARTH, 40))
             .instability(3)
             .build(this.output);
-        this.ritual(ItemsPM.PRIMAL_FISHING_ROD.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.PRIMAL_FISHING_ROD.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.PRIMALITE_FISHING_ROD.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_SEA.get(), 2)
             .addIngredient(ItemsPM.RUNE_SEA.get())
@@ -6547,7 +6549,7 @@ public abstract class Recipes extends RecipeProvider {
             .manaCost(SourceList.EMPTY.add(Sources.SEA, 40))
             .instability(3)
             .build(this.output);
-        this.ritual(ItemsPM.PRIMAL_AXE.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.PRIMAL_AXE.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.PRIMALITE_AXE.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_SKY.get(), 2)
             .addIngredient(ItemsPM.RUNE_SKY.get())
@@ -6559,7 +6561,7 @@ public abstract class Recipes extends RecipeProvider {
             .manaCost(SourceList.EMPTY.add(Sources.SKY, 40))
             .instability(3)
             .build(this.output);
-        this.ritual(ItemsPM.PRIMAL_HOE.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.PRIMAL_HOE.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.PRIMALITE_HOE.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_SUN.get(), 2)
             .addIngredient(ItemsPM.RUNE_SUN.get())
@@ -6571,7 +6573,7 @@ public abstract class Recipes extends RecipeProvider {
             .manaCost(SourceList.EMPTY.add(Sources.SUN, 40))
             .instability(3)
             .build(this.output);
-        this.ritual(ItemsPM.PRIMAL_PICKAXE.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.PRIMAL_PICKAXE.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.PRIMALITE_PICKAXE.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_MOON.get(), 2)
             .addIngredient(ItemsPM.RUNE_MOON.get())
@@ -6583,7 +6585,7 @@ public abstract class Recipes extends RecipeProvider {
             .manaCost(SourceList.EMPTY.add(Sources.MOON, 40))
             .instability(3)
             .build(this.output);
-        this.ritual(ItemsPM.FORBIDDEN_TRIDENT.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.FORBIDDEN_TRIDENT.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.HEXIUM_TRIDENT.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_BLOOD.get(), 2)
             .addIngredient(ItemsPM.RUNE_BLOOD.get())
@@ -6594,7 +6596,7 @@ public abstract class Recipes extends RecipeProvider {
             .manaCost(SourceList.EMPTY.add(Sources.BLOOD, 40))
             .instability(3)
             .build(this.output);
-        this.ritual(ItemsPM.FORBIDDEN_BOW.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.FORBIDDEN_BOW.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.HEXIUM_BOW.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_INFERNAL.get(), 2)
             .addIngredient(ItemsPM.RUNE_INFERNAL.get())
@@ -6605,7 +6607,7 @@ public abstract class Recipes extends RecipeProvider {
             .manaCost(SourceList.EMPTY.add(Sources.INFERNAL, 40))
             .instability(3)
             .build(this.output);
-        this.ritual(ItemsPM.FORBIDDEN_SWORD.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.FORBIDDEN_SWORD.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.HEXIUM_SWORD.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_VOID.get(), 2)
             .addIngredient(ItemsPM.RUNE_VOID.get())
@@ -6617,7 +6619,7 @@ public abstract class Recipes extends RecipeProvider {
             .manaCost(SourceList.EMPTY.add(Sources.VOID, 40))
             .instability(3)
             .build(this.output);
-        this.ritual(ItemsPM.SACRED_SHIELD.get().getDefaultEnchantedTemplate(this.registries))
+        this.ritual(ItemsPM.SACRED_SHIELD.get().getDefaultEnchantedTemplate(this.output.lookup(Registries.ENCHANTMENT)))
             .addIngredient(ItemsPM.HALLOWSTEEL_SHIELD.get())
             .addIngredient(ItemsPM.ESSENCE_SHARD_HALLOWED.get(), 2)
             .addIngredient(ItemsPM.RUNE_HALLOWED.get())

@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class SyncLinguisticsPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("sync_linguistics");
+    public static final CustomPacketPayload.Type<SyncLinguisticsPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncLinguisticsPacket> STREAM_CODEC = StreamCodec.composite(
             PlayerLinguistics.STREAM_CODEC, p -> p.packetLinguistics,
             SyncLinguisticsPacket::new);
@@ -30,8 +31,9 @@ public class SyncLinguisticsPacket implements IMessageToClient {
         this.packetLinguistics = linguistics;
     }
     
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SyncLinguisticsPacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<SyncLinguisticsPacket> ctx) {

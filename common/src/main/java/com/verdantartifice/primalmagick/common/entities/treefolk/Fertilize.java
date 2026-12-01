@@ -10,6 +10,7 @@ import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.behavior.BlockPosTracker;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -35,10 +36,10 @@ public class Fertilize<E extends TreefolkEntity> extends Behavior<E> {
         brain.setMemory(MemoryModuleType.LOOK_TARGET, new BlockPosTracker(targetPos));
         
         BlockState state = pLevel.getBlockState(targetPos);
-        if (state.getBlock() instanceof BonemealableBlock bonemealable && bonemealable.isValidBonemealTarget(pLevel, targetPos, state)) {
-            if (bonemealable.isBonemealSuccess(pLevel, pLevel.getRandom(), targetPos, state)) {
+        if (state.getBlock() instanceof BonemealableBlock bonemealable && bonemealable.isValidBonemealTarget(pLevel, targetPos, state, BonemealSource.MOB)) {
+            if (bonemealable.isBonemealSuccess(pLevel, pLevel.getRandom(), targetPos, state, BonemealSource.MOB)) {
                 try {
-                    bonemealable.performBonemeal(pLevel, pLevel.getRandom(), targetPos, state);
+                    bonemealable.performBonemeal(pLevel, pLevel.getRandom(), targetPos, state, BonemealSource.MOB);
                 } catch (Exception e) {
                     LOGGER.warn("Unexpected failure during treefolk plant fertilization", e);
                 }

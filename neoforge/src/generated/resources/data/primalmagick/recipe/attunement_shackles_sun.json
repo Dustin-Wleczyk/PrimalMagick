@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "expertiseGroup": "primalmagick:attunement_shackles",
   "key": {
     "C": "minecraft:iron_chain",

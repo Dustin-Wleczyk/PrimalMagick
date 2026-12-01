@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.worldgen.biome_modifiers;
 
+import net.minecraft.util.valueproviders.UniformInt;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
 import com.verdantartifice.primalmagick.common.tags.BiomeTagsPM;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
@@ -63,6 +64,6 @@ public class BiomeModifiersPMNeoforge {
         
         // Register mob spawn biome modifiers
         HolderSet.Named<Biome> treefolkBiomes = context.lookup(Registries.BIOME).getOrThrow(BiomeTagsPM.HAS_TREEFOLK);
-        context.register(ADD_SPAWN_TREEFOLK, AddSpawnsBiomeModifier.singleSpawn(treefolkBiomes, new Weighted<>(new MobSpawnSettings.SpawnerData(EntityTypesPM.TREEFOLK.get(), 1, 3), 100)));
+        context.register(ADD_SPAWN_TREEFOLK, AddSpawnsBiomeModifier.singleSpawn(treefolkBiomes, new Weighted<>(new MobSpawnSettings.SpawnerData(EntityTypesPM.TREEFOLK.get(), UniformInt.of(1, 3)), 100)));
     }
 }

@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "ingredients": [
     "#minecraft:coals",
     "primalmagick:essence_dust_earth",

@@ -1,7 +1,6 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
 import com.google.common.collect.Maps;
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.client.fx.particles.NoteEmitterParticleData;
 import com.verdantartifice.primalmagick.common.rituals.IRitualPropBlock;
@@ -47,8 +46,6 @@ import java.util.Map;
  * @author Daedalus4096
  */
 public class CelestialHarpBlock extends BaseEntityBlock implements IRitualPropBlock {
-    public static final MapCodec<CelestialHarpBlock> CODEC = simpleCodec(CelestialHarpBlock::new);
-    
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     protected static final VoxelShape SHAPE = Shapes.or(Block.box(0.0D, 0.0D, 0.0D, 16.0D, 2.0D, 16.0D), Block.box(7.0D, 0.0D, 0.0D, 9.0D, 16.0D, 16.0D));
     protected static final Map<Direction, VoxelShape> SHAPES = Util.make(Maps.newEnumMap(Direction.class), (map) -> {
@@ -164,9 +161,4 @@ public class CelestialHarpBlock extends BaseEntityBlock implements IRitualPropBl
         return createTickerHelper(type, BlockEntityTypesPM.CELESTIAL_HARP.get(), CelestialHarpTileEntity::tick);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

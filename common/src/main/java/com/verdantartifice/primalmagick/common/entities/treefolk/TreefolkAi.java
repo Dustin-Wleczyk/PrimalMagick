@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.entities.treefolk;
 
+import net.minecraft.world.item.component.SwingAnimation;
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
 import com.verdantartifice.primalmagick.common.entities.EntityTypesPM;
@@ -12,7 +13,7 @@ import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.ActivityData;
 import net.minecraft.world.entity.ai.Brain;
@@ -112,7 +113,7 @@ public class TreefolkAi {
 
     @NotNull
     private static ActivityData<TreefolkEntity> initIdleActivity() {
-        return ActivityData.create(Activity.IDLE, 10, ImmutableList.of(SetEntityLookTarget.create(TreefolkAi::isPlayerHoldingLovedItem, MAX_LOOK_DIST_FOR_PLAYER_HOLDING_LOVED_ITEM), StartAttacking.create((level, entity) -> entity.isAdult(), TreefolkAi::findNearestValidAttackTarget), new StartFertilizing<>(TreefolkEntity::isAdult), StartDancingSometimes.create(DANCE_DURATION, RECENTLY_DANCED_DURATION, DANCE_COOLDOWN), TryFindLand.create(MAX_LOOK_DIST, 1F), createIdleLookBehaviors(), createIdleMovementBehaviors(), SetLookAndInteract.create(EntityType.PLAYER, 4)));
+        return ActivityData.create(Activity.IDLE, 10, ImmutableList.of(SetEntityLookTarget.create(TreefolkAi::isPlayerHoldingLovedItem, MAX_LOOK_DIST_FOR_PLAYER_HOLDING_LOVED_ITEM), StartAttacking.create((level, entity) -> entity.isAdult(), TreefolkAi::findNearestValidAttackTarget), new StartFertilizing<>(TreefolkEntity::isAdult), StartDancingSometimes.create(DANCE_DURATION, RECENTLY_DANCED_DURATION, DANCE_COOLDOWN), TryFindLand.create(MAX_LOOK_DIST, 1F), createIdleLookBehaviors(), createIdleMovementBehaviors(), SetLookAndInteract.create(EntityTypes.PLAYER, 4)));
     }
 
     @NotNull
@@ -141,7 +142,7 @@ public class TreefolkAi {
     }
     
     private static RunOne<TreefolkEntity> createIdleLookBehaviors() {
-        return new RunOne<>(ImmutableList.of(Pair.of(SetEntityLookTarget.create(EntityType.PLAYER, MAX_LOOK_DIST), 1), Pair.of(SetEntityLookTarget.create(EntityTypesPM.TREEFOLK.get(), MAX_LOOK_DIST), 1), Pair.of(SetEntityLookTarget.create(MAX_LOOK_DIST), 1), Pair.of(new DoNothing(30, 60), 1)));
+        return new RunOne<>(ImmutableList.of(Pair.of(SetEntityLookTarget.create(EntityTypes.PLAYER, MAX_LOOK_DIST), 1), Pair.of(SetEntityLookTarget.create(EntityTypesPM.TREEFOLK.get(), MAX_LOOK_DIST), 1), Pair.of(SetEntityLookTarget.create(MAX_LOOK_DIST), 1), Pair.of(new DoNothing(30, 60), 1)));
     }
 
     private static RunOne<TreefolkEntity> createIdleMovementBehaviors() {
@@ -149,7 +150,7 @@ public class TreefolkAi {
     }
 
     public static boolean isPlayerHoldingLovedItem(LivingEntity entity) {
-        return entity.getType() == EntityType.PLAYER && entity.isHolding(TreefolkAi::isLovedItem);
+        return entity.getType() == EntityTypes.PLAYER && entity.isHolding(TreefolkAi::isLovedItem);
     }
     
     public static boolean isLovedItem(ItemStack stack) {
@@ -234,7 +235,7 @@ public class TreefolkAi {
 
     private static void throwItemsTowardsPos(TreefolkEntity entity, List<ItemStack> stacks, Vec3 position) {
         if (!stacks.isEmpty()) {
-            entity.swing(InteractionHand.OFF_HAND);
+            entity.swing(InteractionHand.OFF_HAND, SwingAnimation.DEFAULT, false);
             for (ItemStack stack : stacks) {
                 BehaviorUtils.throwItem(entity, stack, position.add(0D, 1D, 0D));
             }
@@ -356,7 +357,7 @@ public class TreefolkAi {
         if (!entity.getBrain().isActive(Activity.AVOID)) {
             if (Sensor.isEntityAttackableIgnoringLineOfSight(level, entity, target)) {
                 if (!BehaviorUtils.isOtherTargetMuchFurtherAwayThanCurrentAttackTarget(entity, target, 4D)) {
-                    if (target.getType() == EntityType.PLAYER && level.getGameRules().get(GameRules.UNIVERSAL_ANGER)) {
+                    if (target.getType() == EntityTypes.PLAYER && level.getGameRules().get(GameRules.UNIVERSAL_ANGER)) {
                         setAngerTargetToNearestTargetablePlayerIfFound(level, entity, target);
                         broadcastUniversalAnger(level, entity);
                     } else {
@@ -383,7 +384,7 @@ public class TreefolkAi {
             int angerDuration = ANGER_DURATION.sample(level.getRandom());
             entity.getBrain().eraseMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
             entity.getBrain().setMemoryWithExpiry(MemoryModuleType.ANGRY_AT, target.getUUID(), angerDuration);
-            if (target.getType() == EntityType.PLAYER && level.getGameRules().get(GameRules.UNIVERSAL_ANGER)) {
+            if (target.getType() == EntityTypes.PLAYER && level.getGameRules().get(GameRules.UNIVERSAL_ANGER)) {
                 entity.getBrain().setMemoryWithExpiry(MemoryModuleType.UNIVERSAL_ANGER, true, angerDuration);
             }
         }

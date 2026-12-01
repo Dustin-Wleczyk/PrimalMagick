@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.client.renderers.itemstack;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.mojang.serialization.Codec;
@@ -83,22 +84,22 @@ public class ManaInjectorSpecialRenderer implements SpecialModelRenderer<DeviceT
 
         poseStack.pushPose();
         poseStack.translate(0D, 1.875D, 0D);
-        submitNodeCollector.submitModelPart(this.ringTopModel.root(), poseStack, this.ringTopModel.renderType(this.getTopFrameTexture(tier)), lightCoords, overlayCoords, null, false, hasFoil, -1, null, outlineColor);
+        submitNodeCollector.submitModelPart(this.ringTopModel.root(), poseStack, hasFoil ? RenderTypes.entitySolidGlint(this.getTopFrameTexture(tier)) : this.ringTopModel.renderType(this.getTopFrameTexture(tier)), lightCoords, overlayCoords, null, -1, outlineColor);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.translate(0D, 1.375D, 0D);
-        submitNodeCollector.submitModelPart(this.ringTopMiddleModel.root(), poseStack, this.ringTopMiddleModel.renderType(BOTTOM_FRAME_TEXTURE), lightCoords, overlayCoords, null, false, hasFoil, -1, null, outlineColor);
+        submitNodeCollector.submitModelPart(this.ringTopMiddleModel.root(), poseStack, hasFoil ? RenderTypes.entitySolidGlint(BOTTOM_FRAME_TEXTURE) : this.ringTopMiddleModel.renderType(BOTTOM_FRAME_TEXTURE), lightCoords, overlayCoords, null, -1, outlineColor);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.translate(0D, 0.875D, 0D);
-        submitNodeCollector.submitModelPart(this.ringBottomMiddleModel.root(), poseStack, this.ringBottomMiddleModel.renderType(BOTTOM_FRAME_TEXTURE), lightCoords, overlayCoords, null, false, hasFoil, -1, null, outlineColor);
+        submitNodeCollector.submitModelPart(this.ringBottomMiddleModel.root(), poseStack, hasFoil ? RenderTypes.entitySolidGlint(BOTTOM_FRAME_TEXTURE) : this.ringBottomMiddleModel.renderType(BOTTOM_FRAME_TEXTURE), lightCoords, overlayCoords, null, -1, outlineColor);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.translate(0D, 0.375D, 0D);
-        submitNodeCollector.submitModelPart(this.ringBottomModel.root(), poseStack, this.ringBottomModel.renderType(BOTTOM_FRAME_TEXTURE), lightCoords, overlayCoords, null, false, hasFoil, -1, null, outlineColor);
+        submitNodeCollector.submitModelPart(this.ringBottomModel.root(), poseStack, hasFoil ? RenderTypes.entitySolidGlint(BOTTOM_FRAME_TEXTURE) : this.ringBottomModel.renderType(BOTTOM_FRAME_TEXTURE), lightCoords, overlayCoords, null, -1, outlineColor);
         poseStack.popPose();
 
         poseStack.popPose();
@@ -108,10 +109,10 @@ public class ManaInjectorSpecialRenderer implements SpecialModelRenderer<DeviceT
         final float coreScale = 0.1875F;
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.75D, 0.5D);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
+        poseStack.rotate(Axis.ZP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
         poseStack.scale(coreScale, coreScale, coreScale);
-        submitNodeCollector.submitModelPart(this.cubeModel.root(), poseStack, this.cubeModel.renderType(CORE_TEXTURE), lightCoords, overlayCoords, null, false, hasFoil, ARGB.opaque(Sources.SKY.getColor()), null, outlineColor);
+        submitNodeCollector.submitModelPart(this.cubeModel.root(), poseStack, hasFoil ? RenderTypes.entitySolidGlint(CORE_TEXTURE) : this.cubeModel.renderType(CORE_TEXTURE), lightCoords, overlayCoords, null, ARGB.opaque(Sources.SKY.getColor()), outlineColor);
         poseStack.popPose();
     }
 

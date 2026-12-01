@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:primalite_block"
+        "recipes": "primalmagick:primalite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

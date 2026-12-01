@@ -38,10 +38,18 @@ public class SpellcraftingAltarSpecialRenderer implements NoDataSpecialModelRend
         poseStack.pushPose();
         poseStack.translate(0.5D, 0D, 0.5D);
         poseStack.translate(0D, 2.4D, 0D);    // Model position correction
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F));  // Model rotation correction
+        poseStack.rotate(Axis.YP.rotationDegrees(90F));  // Model rotation correction
         poseStack.scale(1.0F, -1.0F, -1.0F);
-        submitNodeCollector.submitModelPart(this.model.root(), poseStack, RING_TEXTURE.renderType(RenderTypes::entitySolid), lightCoords, overlayCoords,
-                this.sprites.get(RING_TEXTURE), false, hasFoil, -1, null, outlineColor);
+        submitNodeCollector.submitModelPart(
+                this.model.root(),
+                poseStack,
+                RING_TEXTURE.renderType(hasFoil ? RenderTypes::entitySolidGlint : RenderTypes::entitySolid),
+                lightCoords,
+                overlayCoords,
+                this.sprites.get(RING_TEXTURE),
+                -1,
+                outlineColor
+        );
         poseStack.popPose();
     }
 

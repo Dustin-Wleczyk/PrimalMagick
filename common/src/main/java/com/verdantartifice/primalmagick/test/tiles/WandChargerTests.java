@@ -145,9 +145,10 @@ public class WandChargerTests extends AbstractBaseTest {
         assertTrue(helper, tile.getItem(WandChargerTileEntity.INPUT_INV_INDEX, 0).isEmpty(), "Input stack not empty");
         assertFalse(helper, tile.getItem(WandChargerTileEntity.CHARGE_INV_INDEX, 0).isEmpty(), "Charge stack empty");
 
-        // Confirm that the test stack's mana load for the relevant source has increased by the correct amount
-        assertTrue(helper, stack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()), "Stack has no ending mana storage");
-        assertValueEqual(helper, stack.getOrDefault(
+        // Confirm that the device's stored wand gained the correct amount of mana.
+        ItemStack chargedStack = tile.getItem(WandChargerTileEntity.CHARGE_INV_INDEX, 0);
+        assertTrue(helper, chargedStack.has(DataComponentsPM.CAPABILITY_MANA_STORAGE.get()), "Stack has no ending mana storage");
+        assertValueEqual(helper, chargedStack.getOrDefault(
                         DataComponentsPM.CAPABILITY_MANA_STORAGE.get(), ManaStorage.EMPTY).getManaStored(essenceItem.getSource()),
                 before + essenceItem.getEssenceType().getManaEquivalent(),
                 "Final mana load not as expected");

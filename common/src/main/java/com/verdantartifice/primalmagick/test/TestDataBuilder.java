@@ -6,6 +6,7 @@ import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Rotation;
 
 public class TestDataBuilder {
@@ -80,6 +81,6 @@ public class TestDataBuilder {
     }
 
     public TestData<Holder<TestEnvironmentDefinition<?>>> build() {
-        return new TestData<>(this.envHolder, this.template, this.maxTicks, this.setupTicks, this.required, this.rotation, this.manualOnly, this.maxAttempts, this.requiredSuccesses, this.skyAccess, this.padding);
+        return new TestData<>(this.envHolder, Level.OVERWORLD, this.template, this.maxTicks, this.setupTicks, this.required, this.rotation, this.manualOnly, this.maxAttempts, this.requiredSuccesses, this.skyAccess, this.padding);
     }
 }

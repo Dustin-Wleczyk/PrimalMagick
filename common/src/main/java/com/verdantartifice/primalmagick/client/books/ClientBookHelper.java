@@ -10,6 +10,7 @@ import com.verdantartifice.primalmagick.common.books.Lexicon;
 import com.verdantartifice.primalmagick.common.books.LexiconManager;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.locale.Language;
 import net.minecraft.core.Holder;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -104,11 +105,11 @@ public class ClientBookHelper {
         }, enchHolder -> {
             ResourceKey<Enchantment> enchKey = enchHolder.unwrapKey().get();
             String key = String.join(".", "enchantment", enchKey.identifier().getNamespace(), enchKey.identifier().getPath(), "desc");
-            if (I18n.exists(key)) {
+            if (Language.getInstance().has(key)) {
                 return key;
             } else {
                 key = String.join(".", "enchantment", enchKey.identifier().getNamespace(), enchKey.identifier().getPath(), "rune_enchantment", "text");
-                if (I18n.exists(key)) {
+                if (Language.getInstance().has(key)) {
                     return key;
                 } else {
                     return String.join(".", "enchantment", enchKey.identifier().getNamespace(), enchKey.identifier().getPath());
@@ -134,7 +135,7 @@ public class ClientBookHelper {
         // Add the un-encoded foreword
         view.bookDef().ifLeft(bookHolder -> {
             String key = getForewordTranslationKey(view);
-            if (I18n.exists(key)) {
+            if (Language.getInstance().has(key)) {
                 retVal.addAll(font.split(ComponentUtils.wrapInSquareBrackets(Component.translatable(key)).withStyle(FOREWORD_TEXT_STYLE), TEXT_WIDTH));
                 retVal.add(FormattedCharSequence.EMPTY);
             }
@@ -167,7 +168,7 @@ public class ClientBookHelper {
         // Add the un-encoded afterword
         view.bookDef().ifLeft(bookHolder -> {
             String key = getAfterwordTranslationKey(view);
-            if (I18n.exists(key)) {
+            if (Language.getInstance().has(key)) {
                 retVal.add(FormattedCharSequence.EMPTY);
                 retVal.addAll(font.split(ComponentUtils.wrapInSquareBrackets(Component.translatable(key)).withStyle(AFTERWORD_TEXT_STYLE), TEXT_WIDTH));
             }

@@ -6,7 +6,7 @@ import com.verdantartifice.primalmagick.common.tags.DamageTypeTagsPM;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.KeyTagProvider;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
  * 
  * @author Daedalus4096
  */
-public class DamageTypeTagsProviderPMNeoforge extends KeyTagProvider<DamageType> {
+public class DamageTypeTagsProviderPMNeoforge extends TagsProvider<DamageType> {
     public DamageTypeTagsProviderPMNeoforge(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
         super(output, Registries.DAMAGE_TYPE, future, Constants.MOD_ID);
     }

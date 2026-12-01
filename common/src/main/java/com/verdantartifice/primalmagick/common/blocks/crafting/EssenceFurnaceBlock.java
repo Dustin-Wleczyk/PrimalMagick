@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.crafting;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.particles.ParticleTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.platform.Services;
@@ -29,8 +28,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class EssenceFurnaceBlock extends AbstractCalcinatorBlock {
-    public static final MapCodec<EssenceFurnaceBlock> CODEC = simpleCodec(EssenceFurnaceBlock::new);
-    
     protected static final VoxelShape SHAPE = Block.box(1D, 0D, 1D, 15D, 12D, 15D);
     
     public EssenceFurnaceBlock(Block.Properties properties) {
@@ -81,9 +78,4 @@ public class EssenceFurnaceBlock extends AbstractCalcinatorBlock {
         }
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

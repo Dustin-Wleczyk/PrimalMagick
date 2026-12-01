@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:refined_salt_from_earthshatter_hammer"
+        "recipes": "primalmagick:refined_salt_from_earthshatter_hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

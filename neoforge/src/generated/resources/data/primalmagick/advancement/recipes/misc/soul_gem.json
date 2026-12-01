@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:soul_gem"
+        "recipes": "primalmagick:soul_gem"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

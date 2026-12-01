@@ -1,7 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.mana;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
@@ -27,11 +25,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class ManaInjectorBlock extends BaseEntityBlock implements ITieredDevice {
-    public static final MapCodec<ManaInjectorBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            DeviceTier.CODEC.fieldOf("tier").forGetter(b -> b.tier),
-            propertiesCodec()
-        ).apply(instance, ManaInjectorBlock::new));
-
     protected static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
 
     protected final DeviceTier tier;
@@ -77,8 +70,4 @@ public class ManaInjectorBlock extends BaseEntityBlock implements ITieredDevice 
         }
     }
 
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

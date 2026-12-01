@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -42,7 +42,7 @@ public class BloodRoseBlock extends TallFlowerBlock {
                              @NotNull Entity pEntity, @NotNull InsideBlockEffectApplier applier, boolean intersects) {
         // Don't destroy items and don't harm anything in the immunity tag
         if ( pLevel instanceof ServerLevel serverLevel &&
-             pEntity.getType() != EntityType.ITEM &&
+             pEntity.getType() != EntityTypes.ITEM &&
              !pEntity.is(EntityTypeTagsPM.BLOOD_ROSE_IMMUNE) ) {
             pEntity.hurtServer(serverLevel, DamageSourcesPM.bloodRose(serverLevel.registryAccess()), 1F);
         }

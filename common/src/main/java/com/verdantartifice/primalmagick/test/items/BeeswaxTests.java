@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.test.items;
 
+import net.minecraft.world.phys.Vec3;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.core.BlockPos;
@@ -36,7 +37,7 @@ public class BeeswaxTests extends AbstractBaseTest {
         helper.setBlock(BlockPos.ZERO, waxOff);
 
         // Use the beeswax on the block
-        var context = new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(BlockPos.ZERO.getCenter(), Direction.DOWN, helper.absolutePos(BlockPos.ZERO), true));
+        var context = new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(BlockPos.ZERO), Direction.DOWN, helper.absolutePos(BlockPos.ZERO), true));
         assertTrue(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem().useOn(context).consumesAction(), "Beeswax use did not succeed");
 
         // Confirm that the waxed version of the block is now at the origin of the test structure

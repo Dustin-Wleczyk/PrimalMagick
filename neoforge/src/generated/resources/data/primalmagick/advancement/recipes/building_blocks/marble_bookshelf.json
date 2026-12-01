@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:marble_bookshelf"
+        "recipes": "primalmagick:marble_bookshelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

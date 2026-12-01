@@ -1,7 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.mana;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.sources.Source;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
@@ -23,11 +21,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class AncientManaFontBlock extends AbstractManaFontBlock {
-    public static final MapCodec<AncientManaFontBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Source.CODEC.fieldOf("source").forGetter(b -> b.source),
-            propertiesCodec()
-    ).apply(instance, AncientManaFontBlock::new));
-    
     public AncientManaFontBlock(Source source, Block.Properties properties) {
         super(source, DeviceTier.BASIC, properties);
     }
@@ -42,9 +35,4 @@ public class AncientManaFontBlock extends AbstractManaFontBlock {
         return createTickerHelper(type, BlockEntityTypesPM.ANCIENT_MANA_FONT.get(), AncientManaFontTileEntity::tick);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

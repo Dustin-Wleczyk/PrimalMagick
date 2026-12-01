@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:refined_salt_from_pinches"
+        "recipes": "primalmagick:refined_salt_from_pinches"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

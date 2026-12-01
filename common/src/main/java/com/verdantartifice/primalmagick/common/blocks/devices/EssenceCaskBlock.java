@@ -1,7 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
@@ -39,11 +37,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class EssenceCaskBlock extends BaseEntityBlock implements ITieredDevice {
-    public static final MapCodec<EssenceCaskBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            DeviceTier.CODEC.fieldOf("tier").forGetter(b -> b.tier),
-            propertiesCodec()
-    ).apply(instance, EssenceCaskBlock::new));
-    
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
@@ -125,9 +118,4 @@ public class EssenceCaskBlock extends BaseEntityBlock implements ITieredDevice {
         }
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

@@ -20,6 +20,7 @@ import javax.annotation.Nonnull;
  */
 public class OfferingChannelPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("offering_channel");
+    public static final CustomPacketPayload.Type<OfferingChannelPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, OfferingChannelPacket> STREAM_CODEC = StreamCodec.ofMember(OfferingChannelPacket::encode, OfferingChannelPacket::decode);
 
     protected final double x1;
@@ -44,8 +45,9 @@ public class OfferingChannelPacket implements IMessageToClient {
         this(x1, y1, z1, target.getX() + 0.5D, target.getY() + 0.5D, target.getZ() + 0.5D, stack);
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<OfferingChannelPacket> type() {
+        return TYPE;
     }
 
     public static void encode(OfferingChannelPacket message, RegistryFriendlyByteBuf buf) {

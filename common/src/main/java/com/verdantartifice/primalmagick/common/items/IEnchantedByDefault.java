@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.items;
 
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
@@ -37,11 +38,11 @@ public interface IEnchantedByDefault extends ItemLike {
         return stack;
     }
 
-    default ItemStackTemplate getDefaultEnchantedTemplate(HolderLookup.Provider registries) {
+    default ItemStackTemplate getDefaultEnchantedTemplate(HolderGetter<Enchantment> enchantments) {
         Item item = this.asItem();
         ItemEnchantments.Mutable enchants = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
         this.getDefaultEnchantments().forEach((enchKey, level) -> {
-            registries.lookupOrThrow(Registries.ENCHANTMENT).get(enchKey).ifPresent(ench -> {
+            enchantments.get(enchKey).ifPresent(ench -> {
                 enchants.upgrade(ench, level);
             });
         });

@@ -2,6 +2,7 @@ package com.verdantartifice.primalmagick.client.gui.grimoire;
 
 import com.verdantartifice.primalmagick.client.gui.screens.GrimoireScreen;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
+import com.verdantartifice.primalmagick.client.gui.widgets.grimoire.GenericIndexIcon;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -66,7 +67,7 @@ public abstract class AbstractPage implements GuiEventListener {
                 guiGraphics.pose().pushMatrix();
                 guiGraphics.pose().translate(x - 3 + (side * 140) + (indent / 2) - (width / 2) - 17, y + 21);
                 guiGraphics.pose().scale(0.06F, 0.06F);
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, 0, 0, 0, 0, 255, 255, 256, 256);
+                GenericIndexIcon.blit(guiGraphics, icon, 0, 0, 256);
                 guiGraphics.pose().popMatrix();
             }
         } else {
@@ -80,7 +81,7 @@ public abstract class AbstractPage implements GuiEventListener {
                 guiGraphics.pose().pushMatrix();
                 guiGraphics.pose().translate(x - 3 + (side * 140) + (indent / 2) - (width / 2 * scale) - 17, y + 21);
                 guiGraphics.pose().scale(0.06F, 0.06F);
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, 0, 0, 0, 0, 255, 255, 256, 256);
+                GenericIndexIcon.blit(guiGraphics, icon, 0, 0, 256);
                 guiGraphics.pose().popMatrix();
             }
             guiGraphics.pose().popMatrix();

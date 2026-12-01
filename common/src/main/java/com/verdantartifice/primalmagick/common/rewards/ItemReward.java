@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.rewards;
 
+import net.minecraft.util.Prediction;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -58,7 +59,7 @@ public class ItemReward extends AbstractReward<ItemReward> {
     public void grant(ServerPlayer player) {
         ItemStack toGrant = this.stack.create();
         if (!player.addItem(toGrant)) {
-            ItemEntity entity = player.drop(toGrant, false);
+            ItemEntity entity = player.drop(toGrant, false, Prediction.SERVER_ONLY);
             if (entity != null) {
                 entity.setNoPickUpDelay();
                 entity.setTarget(player.getUUID());

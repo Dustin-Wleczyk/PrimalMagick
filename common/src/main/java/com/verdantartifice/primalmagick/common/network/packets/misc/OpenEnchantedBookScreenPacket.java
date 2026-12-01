@@ -26,6 +26,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
  */
 public class OpenEnchantedBookScreenPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("open_enchanted_book_screen");
+    public static final CustomPacketPayload.Type<OpenEnchantedBookScreenPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, OpenEnchantedBookScreenPacket> STREAM_CODEC = StreamCodec.ofMember(OpenEnchantedBookScreenPacket::encode, OpenEnchantedBookScreenPacket::decode);
 
     protected final BookView view;
@@ -39,8 +40,9 @@ public class OpenEnchantedBookScreenPacket implements IMessageToClient {
         this.view = view;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<OpenEnchantedBookScreenPacket> type() {
+        return TYPE;
     }
 
     public static void encode(OpenEnchantedBookScreenPacket message, RegistryFriendlyByteBuf buf) {

@@ -16,6 +16,7 @@ import net.minecraft.resources.Identifier;
  */
 public class SpellImpactPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("spell_impact");
+    public static final CustomPacketPayload.Type<SpellImpactPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SpellImpactPacket> STREAM_CODEC = StreamCodec.ofMember(SpellImpactPacket::encode, SpellImpactPacket::decode);
 
     protected final double x;
@@ -32,8 +33,9 @@ public class SpellImpactPacket implements IMessageToClient {
         this.color = color;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SpellImpactPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SpellImpactPacket message, RegistryFriendlyByteBuf buf) {

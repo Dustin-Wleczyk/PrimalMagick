@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class SetSpellComponentTypeIndexPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("set_spell_component_type_index");
+    public static final CustomPacketPayload.Type<SetSpellComponentTypeIndexPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SetSpellComponentTypeIndexPacket> STREAM_CODEC = StreamCodec.ofMember(
             SetSpellComponentTypeIndexPacket::encode, SetSpellComponentTypeIndexPacket::decode);
 
@@ -31,8 +32,9 @@ public class SetSpellComponentTypeIndexPacket implements IMessageToServer {
         this.index = index;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SetSpellComponentTypeIndexPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SetSpellComponentTypeIndexPacket message, RegistryFriendlyByteBuf buf) {

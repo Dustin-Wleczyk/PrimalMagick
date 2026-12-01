@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public class PotionExplosionPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("potion_explosion");
+    public static final CustomPacketPayload.Type<PotionExplosionPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, PotionExplosionPacket> STREAM_CODEC = StreamCodec.ofMember(PotionExplosionPacket::encode, PotionExplosionPacket::decode);
 
     protected final double x;
@@ -37,8 +38,9 @@ public class PotionExplosionPacket implements IMessageToClient {
         this(vec.x, vec.y, vec.z, color, isInstant);
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<PotionExplosionPacket> type() {
+        return TYPE;
     }
 
     public static void encode(PotionExplosionPacket message, RegistryFriendlyByteBuf buf) {

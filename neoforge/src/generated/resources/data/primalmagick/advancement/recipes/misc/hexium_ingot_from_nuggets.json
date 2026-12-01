@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:hexium_ingot_from_nuggets"
+        "recipes": "primalmagick:hexium_ingot_from_nuggets"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

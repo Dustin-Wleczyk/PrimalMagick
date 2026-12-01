@@ -69,10 +69,10 @@ public class SpellcraftingAltarTER implements BlockEntityRenderer<SpellcraftingA
         poseStack.translate(0.5D, 0D, 0.5D);
         poseStack.translate(0D, 2.5D, 0D);    // Model position correction
         poseStack.translate(0D, renderState.bobDelta, 0D);    // Bob the ring up and down
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180F));
-        poseStack.mulPose(Axis.YP.rotationDegrees(-renderState.facingAngle));
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F));  // Model rotation correction
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.ringRotation)); // Spin the ring according to tile control
+        poseStack.rotate(Axis.ZP.rotationDegrees(180F));
+        poseStack.rotate(Axis.YP.rotationDegrees(-renderState.facingAngle));
+        poseStack.rotate(Axis.YP.rotationDegrees(90F));  // Model rotation correction
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.ringRotation)); // Spin the ring according to tile control
         submitNodeCollector.submitModelPart(this.ringModel.root(), poseStack, RING_TEXTURE.renderType(RenderTypes::entitySolid),
                 renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.context.sprites().get(RING_TEXTURE));
         poseStack.popPose();
@@ -86,14 +86,23 @@ public class SpellcraftingAltarTER implements BlockEntityRenderer<SpellcraftingA
 
         poseStack.pushPose();
         poseStack.translate(0.5D, 1.125D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.coreRotation)); // Spin the core around its Y-axis
-        poseStack.mulPose(Axis.ZP.rotationDegrees(45.0F)); // Tilt the core onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(45.0F)); // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.coreRotation)); // Spin the core around its Y-axis
+        poseStack.rotate(Axis.ZP.rotationDegrees(45.0F)); // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(45.0F)); // Tilt the core onto its diagonal
         poseStack.scale(baseScale, baseScale, baseScale);
         poseStack.scale(coreScale, coreScale, coreScale);
-        submitNodeCollector.submitModelPart(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid),
-                renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.context.sprites().get(CORE), renderState.coreColor,
-                renderState.breakProgress);
+        submitNodeCollector.submitModelPart(
+                this.manaCubeModel.root(),
+                poseStack,
+                CORE.renderType(RenderTypes::entitySolid),
+                renderState.lightCoords,
+                OverlayTexture.NO_OVERLAY,
+                this.context.sprites().get(CORE),
+                renderState.coreColor
+        );
+        if (renderState.breakProgress != null) {
+            submitNodeCollector.order(1).submitCrumblingOverlay(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.coreColor, renderState.breakProgress);
+        }
         poseStack.popPose();
 
         // Draw a particle stream rising from the core

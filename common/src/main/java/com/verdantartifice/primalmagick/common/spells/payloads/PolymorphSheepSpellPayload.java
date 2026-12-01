@@ -11,6 +11,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 /**
  * Definition of a polymorph spell.  Temporarily replaces the target living, non-player, non-boss
@@ -50,7 +51,7 @@ public class PolymorphSheepSpellPayload extends AbstractPolymorphSpellPayload<Po
 
     @Override
     protected EntityType<?> getNewEntityType() {
-        return EntityType.SHEEP;
+        return EntityTypes.SHEEP;
     }
 
     @Override

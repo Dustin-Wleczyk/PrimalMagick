@@ -67,7 +67,7 @@ public class EntryButton extends AbstractTopicButton {
                 }
                 
                 // Set the new grimoire topic and open a new screen for it
-                mc.setScreen(new GrimoireScreen());
+                mc.gui.setScreen(new GrimoireScreen());
             }
         }
     }

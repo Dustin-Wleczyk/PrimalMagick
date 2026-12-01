@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:stripped_sunwood_wood"
+        "recipes": "primalmagick:stripped_sunwood_wood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

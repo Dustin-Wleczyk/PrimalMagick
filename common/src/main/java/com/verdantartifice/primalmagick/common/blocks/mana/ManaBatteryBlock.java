@@ -1,7 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.mana;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
@@ -36,11 +34,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  */
 public class ManaBatteryBlock extends BaseEntityBlock implements ITieredDevice {
-    public static final MapCodec<ManaBatteryBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            DeviceTier.CODEC.fieldOf("tier").forGetter(b -> b.tier),
-            propertiesCodec()
-    ).apply(instance, ManaBatteryBlock::new));
-    
     protected final DeviceTier tier;
     
     public ManaBatteryBlock(DeviceTier tier, Block.Properties properties) {
@@ -98,9 +91,4 @@ public class ManaBatteryBlock extends BaseEntityBlock implements ITieredDevice {
         level.updateNeighbourForOutputSignal(pos, state.getBlock());
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

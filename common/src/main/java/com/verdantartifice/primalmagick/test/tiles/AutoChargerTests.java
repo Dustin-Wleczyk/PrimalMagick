@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.test.tiles;
 
+import net.minecraft.world.phys.Vec3;
 import com.verdantartifice.primalmagick.common.blocks.BlocksPM;
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.capabilities.ManaStorage;
@@ -81,7 +82,7 @@ public class AutoChargerTests extends AbstractBaseTest {
 
         // Use the player's main hand item on the charger
         var chargerState = helper.getBlockState(chargerPos);
-        var hitResult = new BlockHitResult(helper.absolutePos(chargerPos).getCenter(), Direction.UP, helper.absolutePos(chargerPos), true);
+        var hitResult = new BlockHitResult(Vec3.atCenterOf(helper.absolutePos(chargerPos)), Direction.UP, helper.absolutePos(chargerPos), true);
         var useResult = chargerState.useItemOn(stack, helper.getLevel(), player, InteractionHand.MAIN_HAND, hitResult);
 
         // Confirm success
@@ -106,7 +107,7 @@ public class AutoChargerTests extends AbstractBaseTest {
 
         // Use the player's main hand item on the charger
         var chargerState = helper.getBlockState(chargerPos);
-        var hitResult = new BlockHitResult(chargerPos.getCenter(), Direction.UP, chargerPos, true);
+        var hitResult = new BlockHitResult(Vec3.atCenterOf(chargerPos), Direction.UP, chargerPos, true);
         var useResult = chargerState.useItemOn(stack, helper.getLevel(), player, InteractionHand.MAIN_HAND, hitResult);
 
         // Confirm success
@@ -134,7 +135,7 @@ public class AutoChargerTests extends AbstractBaseTest {
 
         // Use the player's empty main hand on the charger
         var chargerState = helper.getBlockState(chargerPos);
-        var hitResult = new BlockHitResult(helper.absolutePos(chargerPos).getCenter(), Direction.UP, helper.absolutePos(chargerPos), true);
+        var hitResult = new BlockHitResult(Vec3.atCenterOf(helper.absolutePos(chargerPos)), Direction.UP, helper.absolutePos(chargerPos), true);
         var useResult = chargerState.useItemOn(ItemStack.EMPTY, helper.getLevel(), player, InteractionHand.MAIN_HAND, hitResult);
 
         // Confirm success

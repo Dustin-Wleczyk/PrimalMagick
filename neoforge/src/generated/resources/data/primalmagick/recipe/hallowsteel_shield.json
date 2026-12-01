@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "expertiseGroup": "primalmagick:hallowsteel_armor",
   "key": {
     "I": "#primalmagick:ingots/hallowsteel",

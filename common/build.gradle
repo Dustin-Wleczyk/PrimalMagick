@@ -22,7 +22,7 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
 
     // Common Networking
-    implementation "mysticdrew:common-networking-common:${common_network_version}-${common_network_mc_version}"
+    implementation "mysticdrew:common-networking-common:${common_network_version}"
 }
 
 configurations {

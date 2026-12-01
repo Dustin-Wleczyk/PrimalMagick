@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class AnalysisActionPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("analysis_action");
+    public static final CustomPacketPayload.Type<AnalysisActionPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, AnalysisActionPacket> STREAM_CODEC = StreamCodec.ofMember(AnalysisActionPacket::encode, AnalysisActionPacket::decode);
 
     protected final int windowId;
@@ -26,8 +27,9 @@ public class AnalysisActionPacket implements IMessageToServer {
         this.windowId = windowId;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<AnalysisActionPacket> type() {
+        return TYPE;
     }
 
     public static void encode(AnalysisActionPacket message, RegistryFriendlyByteBuf buf) {

@@ -79,7 +79,8 @@ public class EarthDamageSpellPayload extends AbstractDamageSpellPayload<EarthDam
                     Vec3 knockbackSource = burstPoint == null || burstPoint.equals(target.getLocation()) ? caster.getEyePosition(1.0F) : burstPoint;
                     knockbackVec = target.getLocation().subtract(knockbackSource).scale(-1.0D).normalize();
                 }
-                livingTarget.knockback(0.25F * this.getTotalDamage(entityTarget.getEntity(), spell, spellSource, null, world.registryAccess()), knockbackVec.x, knockbackVec.z);
+                float damage = this.getTotalDamage(entityTarget.getEntity(), spell, spellSource, null, world.registryAccess());
+                livingTarget.knockback(0.25F * damage, knockbackVec.x, knockbackVec.z, this.getDamageSource(caster, spell, null), damage);
             }
         }
     }

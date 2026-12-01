@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_cooked_salmon"
+        "recipes": "primalmagick:salted_cooked_salmon"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

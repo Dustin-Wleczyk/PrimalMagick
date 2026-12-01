@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class ChangeScribeTableModePacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("change_scribe_table_mode");
+    public static final CustomPacketPayload.Type<ChangeScribeTableModePacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, ChangeScribeTableModePacket> STREAM_CODEC = StreamCodec.ofMember(ChangeScribeTableModePacket::encode, ChangeScribeTableModePacket::decode);
 
     protected final int windowId;
@@ -30,8 +31,9 @@ public class ChangeScribeTableModePacket implements IMessageToServer {
         this.newMode = newMode;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<ChangeScribeTableModePacket> type() {
+        return TYPE;
     }
 
     public static void encode(ChangeScribeTableModePacket message, RegistryFriendlyByteBuf buf) {

@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class ContainerSetVarintDataPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("container_set_varint_data");
+    public static final CustomPacketPayload.Type<ContainerSetVarintDataPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, ContainerSetVarintDataPacket> STREAM_CODEC = StreamCodec.ofMember(ContainerSetVarintDataPacket::encode, ContainerSetVarintDataPacket::decode);
 
     private final int containerId;
@@ -31,8 +32,9 @@ public class ContainerSetVarintDataPacket implements IMessageToClient {
         this.dataValue = dataValue;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<ContainerSetVarintDataPacket> type() {
+        return TYPE;
     }
 
     public static void encode(ContainerSetVarintDataPacket message, RegistryFriendlyByteBuf buf) {

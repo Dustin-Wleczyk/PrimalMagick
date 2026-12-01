@@ -24,6 +24,7 @@ import java.util.List;
  */
 public class ManaSparklePacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("mana_sparkle");
+    public static final CustomPacketPayload.Type<ManaSparklePacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, ManaSparklePacket> STREAM_CODEC = StreamCodec.ofMember(ManaSparklePacket::encode, ManaSparklePacket::decode);
 
     protected final double x1;
@@ -61,8 +62,9 @@ public class ManaSparklePacket implements IMessageToClient {
         return Math.toRadians(sources.indexOf(source) * (360D / sources.size()));
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<ManaSparklePacket> type() {
+        return TYPE;
     }
 
     public static void encode(ManaSparklePacket message, RegistryFriendlyByteBuf buf) {

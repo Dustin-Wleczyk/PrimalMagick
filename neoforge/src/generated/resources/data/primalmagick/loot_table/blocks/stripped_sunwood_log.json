@@ -2,38 +2,32 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "primalmagick:stripped_sunwood_log"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "block": "primalmagick:stripped_sunwood_log",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "pulsing": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "primalmagick:stripped_sunwood_log",
+        "state": {
+          "pulsing": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "primalmagick:heartwood"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "primalmagick:blocks/stripped_sunwood_log"

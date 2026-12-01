@@ -50,8 +50,12 @@ public abstract class AbstractCapability<T extends AbstractCapability<T>> implem
         if (other == null || other.getSyncTimestamp() <= this.getSyncTimestamp()) {
             return;
         }
-        this.copyFromInner(other);
-        this.setSyncTimestamp(other.getSyncTimestamp());
+        this.restore(other);
+    }
+
+    private void restore(@NotNull T saved) {
+        this.copyFromInner(saved);
+        this.setSyncTimestamp(saved.getSyncTimestamp());
     }
 
     protected abstract void copyFromInner(@NotNull T other);
@@ -80,7 +84,8 @@ public abstract class AbstractCapability<T extends AbstractCapability<T>> implem
 
     @Override
     public void deserialize(@NotNull ValueInput input) {
-        input.read(Constants.MOD_ID + this.serializationKey(), this.codec()).ifPresent(this::copyFrom);
+        // Saved attachments can contain state before the first network sync.
+        input.read(Constants.MOD_ID + this.serializationKey(), this.codec()).ifPresent(this::restore);
     }
 
     /**

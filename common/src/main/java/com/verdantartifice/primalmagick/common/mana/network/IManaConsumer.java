@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.mana.network;
 
+import net.minecraft.world.phys.Vec3;
 import com.mojang.logging.LogUtils;
 import com.verdantartifice.primalmagick.common.advancements.criterion.CriteriaTriggersPM;
 import com.verdantartifice.primalmagick.common.network.PacketHandler;
@@ -112,7 +113,7 @@ public interface IManaConsumer extends IManaNetworkNode {
         Profiler.get().popPush("showParticles");
         if (level instanceof ServerLevel serverLevel) {
             particleHops.forEach(hop -> PacketHandler.sendToAllAround(
-                    new ManaSparklePacket(hop.supplier().getBlockPos().getCenter(), hop.consumer().getBlockPos().getCenter(), 20, source),
+                    new ManaSparklePacket(Vec3.atCenterOf(hop.supplier().getBlockPos()), Vec3.atCenterOf(hop.consumer().getBlockPos()), 20, source),
                     serverLevel,
                     hop.supplier().getBlockPos(),
                     32D));

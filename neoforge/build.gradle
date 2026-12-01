@@ -33,6 +33,8 @@ neoForge {
         }
         gameTestServer {
             type = "gameTestServer"
+            gameDirectory = this.mkdir(this.file("runs/gametests"))
+            programArguments.addAll '--report', file("runs/gametests/results.xml").absolutePath
         }
     }
     mods {
@@ -50,7 +52,7 @@ dependencies {
     runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
     // Common Networking
-    implementation "mysticdrew:common-networking-neoforge:${common_network_version}-${common_network_mc_version}"
+    implementation "mysticdrew:common-networking-neoforge:${common_network_version}"
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }

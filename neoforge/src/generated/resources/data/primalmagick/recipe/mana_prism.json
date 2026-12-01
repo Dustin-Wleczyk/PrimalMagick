@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "key": {
     "D": "#primalmagick:essences/terrestrial_dusts",
     "N": "#c:nuggets/iron",

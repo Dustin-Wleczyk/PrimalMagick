@@ -11,7 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -32,7 +32,7 @@ public class RitualEnchantmentTests extends AbstractBaseTest {
 
         // Create a test entity to get loot from; cows have only blood affinity, so there's no randomness in the
         // source of essence generated
-        var target = helper.spawnWithNoFreeWill(EntityType.COW, BlockPos.ZERO);
+        var target = helper.spawnWithNoFreeWill(EntityTypes.COW, BlockPos.ZERO);
 
         // Assemble a loot context
         var lootParams = new LootParams.Builder(helper.getLevel())

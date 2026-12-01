@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:ignyx_from_storage_block"
+        "recipes": "primalmagick:ignyx_from_storage_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

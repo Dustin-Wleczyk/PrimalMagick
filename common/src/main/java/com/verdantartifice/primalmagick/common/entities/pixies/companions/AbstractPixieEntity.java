@@ -37,7 +37,6 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.ResetUniversalAngerTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
@@ -55,7 +54,7 @@ import java.util.EnumSet;
  * 
  * @author Daedalus4096
  */
-public abstract class AbstractPixieEntity extends AbstractCompanionEntity implements NeutralMob, FlyingAnimal, IPixie {
+public abstract class AbstractPixieEntity extends AbstractCompanionEntity implements NeutralMob, IPixie {
     protected static final EntityDataAccessor<Long> ANGER_END_TIME = SynchedEntityData.defineId(AbstractPixieEntity.class, EntityDataSerializers.LONG);
     protected static final UniformInt ANGER_TIME_RANGE = TimeUtil.rangeOfSeconds(20, 39);
     protected static final byte PIXIE_DUST_EVENT = 15;
@@ -122,7 +121,6 @@ public abstract class AbstractPixieEntity extends AbstractCompanionEntity implem
         pBuilder.define(ANGER_END_TIME, 0L);
     }
 
-    @Override
     public boolean isFlying() {
         return !this.onGround();
     }

@@ -66,7 +66,6 @@ public class SpriteSourceProviderPMNeoforge extends SpriteSourceProvider {
         SourceList guiAtlas = this.atlas(AtlasIds.GUI);
         SourceList blockAtlas = this.atlas(AtlasIds.BLOCKS);
         SourceList itemAtlas = this.atlas(AtlasIds.ITEMS);
-        SourceList armorTrimsAtlas = this.atlas(AtlasIds.ARMOR_TRIMS);
         
         // Add block entity renderer textures to the block atlas
         this.addSingle(blockAtlas, RitualBellTER.BELL_TEXTURE.texture());
@@ -96,35 +95,19 @@ public class SpriteSourceProviderPMNeoforge extends SpriteSourceProvider {
                         ResourceUtils.loc("trims/items/robe_feet_trim"),
                         ResourceUtils.loc("trims/items/robe_head_trim"),
                         ResourceUtils.loc("trims/items/robe_legs_trim")),
-                Identifier.withDefaultNamespace("trims/color_palettes/trim_palette"),
+                Identifier.withDefaultNamespace("palettes/trim_base"),
                 ImmutableMap.<String, Identifier>builder()
-                        .put("quartz", Identifier.withDefaultNamespace("trims/color_palettes/quartz"))
-                        .put("iron", Identifier.withDefaultNamespace("trims/color_palettes/iron"))
-                        .put("gold", Identifier.withDefaultNamespace("trims/color_palettes/gold"))
-                        .put("diamond", Identifier.withDefaultNamespace("trims/color_palettes/diamond"))
-                        .put("netherite", Identifier.withDefaultNamespace("trims/color_palettes/netherite"))
-                        .put("redstone", Identifier.withDefaultNamespace("trims/color_palettes/redstone"))
-                        .put("copper", Identifier.withDefaultNamespace("trims/color_palettes/copper"))
-                        .put("emerald", Identifier.withDefaultNamespace("trims/color_palettes/emerald"))
-                        .put("lapis", Identifier.withDefaultNamespace("trims/color_palettes/lapis"))
-                        .put("amethyst", Identifier.withDefaultNamespace("trims/color_palettes/amethyst"))
+                        .put("quartz", Identifier.withDefaultNamespace("palettes/trim/quartz"))
+                        .put("iron", Identifier.withDefaultNamespace("palettes/trim/iron"))
+                        .put("gold", Identifier.withDefaultNamespace("palettes/trim/gold"))
+                        .put("diamond", Identifier.withDefaultNamespace("palettes/trim/diamond"))
+                        .put("netherite", Identifier.withDefaultNamespace("palettes/trim/netherite"))
+                        .put("redstone", Identifier.withDefaultNamespace("palettes/trim/redstone"))
+                        .put("copper", Identifier.withDefaultNamespace("palettes/trim/copper"))
+                        .put("emerald", Identifier.withDefaultNamespace("palettes/trim/emerald"))
+                        .put("lapis", Identifier.withDefaultNamespace("palettes/trim/lapis"))
+                        .put("amethyst", Identifier.withDefaultNamespace("palettes/trim/amethyst"))
                         .build()));
         
-        // Add mod armor trim pattern model overlays to the armor trims atlas
-        armorTrimsAtlas.addSource(new PalettedPermutations(
-                List.of(ResourceUtils.loc("trims/models/armor/runic"),
-                        ResourceUtils.loc("trims/models/armor/runic_leggings")),
-                Identifier.withDefaultNamespace("trims/color_palettes/trim_palette"),
-                ImmutableMap.<String, Identifier>builder()
-                        .put("rune_earth", Identifier.withDefaultNamespace("trims/color_palettes/emerald"))
-                        .put("rune_sea", Identifier.withDefaultNamespace("trims/color_palettes/lapis"))
-                        .put("rune_sky", Identifier.withDefaultNamespace("trims/color_palettes/diamond"))
-                        .put("rune_sun", Identifier.withDefaultNamespace("trims/color_palettes/gold"))
-                        .put("rune_moon", Identifier.withDefaultNamespace("trims/color_palettes/iron"))
-                        .put("rune_blood", Identifier.withDefaultNamespace("trims/color_palettes/redstone"))
-                        .put("rune_infernal", Identifier.withDefaultNamespace("trims/color_palettes/copper"))
-                        .put("rune_void", Identifier.withDefaultNamespace("trims/color_palettes/amethyst"))
-                        .put("rune_hallowed", Identifier.withDefaultNamespace("trims/color_palettes/quartz"))
-                        .build()));
     }
 }

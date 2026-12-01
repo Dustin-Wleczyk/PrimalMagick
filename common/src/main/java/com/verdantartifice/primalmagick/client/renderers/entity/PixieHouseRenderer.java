@@ -33,7 +33,7 @@ public class PixieHouseRenderer extends LivingEntityRenderer<PixieHouseEntity, P
     protected void setupRotations(PixieHouseRenderState pRenderState, PoseStack pPoseStack, float pBodyRot, float pScale) {
         super.setupRotations(pRenderState, pPoseStack, pBodyRot, pScale);
         if (pRenderState.wiggle < PixieHouseEntity.WOBBLE_TIME) {
-            pPoseStack.mulPose(Axis.YP.rotationDegrees(Mth.sin(pRenderState.wiggle / 1.5F * (float)Math.PI) * 3.0F));
+            pPoseStack.rotate(Axis.YP.rotationDegrees(Mth.sin(pRenderState.wiggle / 1.5F * (float)Math.PI) * 3.0F));
         }
     }
 

@@ -47,7 +47,7 @@ public class OfferingPedestalTER implements BlockEntityRenderer<OfferingPedestal
         if (!renderState.stack.isEmpty()) {
             poseStack.pushPose();
             poseStack.translate(0.5D, 1.5D, 0.5D);
-            poseStack.mulPose(Axis.YP.rotationDegrees(renderState.stackRotation));  // Spin the stack around its Y-axis
+            poseStack.rotate(Axis.YP.rotationDegrees(renderState.stackRotation));  // Spin the stack around its Y-axis
             poseStack.scale(0.75F, 0.75F, 0.75F);
             SubModelRenderHelper.submitItemModel(
                     Services.ITEMS_REGISTRY.getKey(renderState.stack.getItem()),

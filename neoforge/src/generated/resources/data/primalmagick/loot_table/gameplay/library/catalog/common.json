@@ -2,430 +2,359 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/prelude"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/prelude"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/introduction"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/introduction"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/earth_part_1"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/earth_part_1"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/earth_innovations"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/earth_innovations"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/earth_relations"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/earth_relations"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sea_part_1"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sea_part_1"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sea_part_2"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sea_part_2"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sea_relations"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sea_relations"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sky_part_1"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sky_part_1"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sky_part_2"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sky_part_2"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sky_relations"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sky_relations"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sun_part_2"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sun_part_2"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sun_innovations"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sun_innovations"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/sun_relations"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/sun_relations"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/moon_part_1"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/moon_part_1"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/moon_part_2"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/moon_part_2"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:five_cultures/moon_innovations"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:five_cultures/moon_innovations"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:travel_diary/seven_pillars"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:travel_diary/seven_pillars"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:help"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:help"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:journeys/arch"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:journeys/arch"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:tournament_flyer"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:tournament_flyer"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:avast"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:avast"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:recipes/seaweed"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:recipes/seaweed"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:travel_diary/yerran"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:travel_diary/yerran"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:journeys/current"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:journeys/current"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:travel_diary/flying"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:travel_diary/flying"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:our_diplomatic_mission"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:our_diplomatic_mission"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:journeys/motion"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:journeys/motion"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:call_to_arms"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:call_to_arms"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:travel_diary/elde"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:travel_diary/elde"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:recipes/sun_tea"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:recipes/sun_tea"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:journeys/windows"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:journeys/windows"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:travel_diary/cusp"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:travel_diary/cusp"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:recipes/mushrooms"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:recipes/mushrooms"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "primalmagick:book_definition": "primalmagick:journeys/shapes"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "primalmagick:book_definition": "primalmagick:journeys/shapes"
             }
-          ],
+          },
           "name": "primalmagick:static_book"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "primalmagick:gameplay/library/catalog/common"

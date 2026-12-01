@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:refined_salt_from_salt_block"
+        "recipes": "primalmagick:refined_salt_from_salt_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

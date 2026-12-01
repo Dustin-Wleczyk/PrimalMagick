@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_baked_potato"
+        "recipes": "primalmagick:salted_baked_potato"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

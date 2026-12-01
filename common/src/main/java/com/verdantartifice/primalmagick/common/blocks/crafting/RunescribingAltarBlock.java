@@ -1,7 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.crafting;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.misc.DeviceTier;
 import com.verdantartifice.primalmagick.common.misc.ITieredDevice;
 import com.verdantartifice.primalmagick.common.tiles.crafting.RunescribingAltarTileEntity;
@@ -42,11 +40,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  */
 public class RunescribingAltarBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, ITieredDevice {
-    public static final MapCodec<RunescribingAltarBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            DeviceTier.CODEC.fieldOf("tier").forGetter(b -> b.tier),
-            propertiesCodec()
-    ).apply(instance, RunescribingAltarBlock::new));
-    
     protected static final VoxelShape SHAPE = VoxelShapeUtils.fromModel(ResourceUtils.loc("block/runescribing_altar_basic"));
     
     protected final DeviceTier tier;
@@ -120,9 +113,4 @@ public class RunescribingAltarBlock extends BaseEntityBlock implements SimpleWat
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

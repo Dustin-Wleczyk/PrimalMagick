@@ -1,15 +1,5 @@
 {
-  "accentBlockState": {
-    "Name": "primalmagick:stained_skyglass_light_blue",
-    "Properties": {
-      "down": "false",
-      "east": "false",
-      "north": "false",
-      "south": "false",
-      "up": "false",
-      "west": "false"
-    }
-  },
+  "accentBlockState": "primalmagick:stained_skyglass_light_blue",
   "hiddenLootTable": "primalmagick:gameplay/library/hidden",
   "languageId": "primalmagick:sky",
   "shelfLootTable": "primalmagick:gameplay/library/sky",

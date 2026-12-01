@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "ingredients": [
     "minecraft:rotten_flesh",
     "primalmagick:essence_dust_sun"

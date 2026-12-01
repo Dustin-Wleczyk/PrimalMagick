@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class StudyVocabularyActionPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("study_vocabulary_action");
+    public static final CustomPacketPayload.Type<StudyVocabularyActionPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, StudyVocabularyActionPacket> STREAM_CODEC = StreamCodec.ofMember(StudyVocabularyActionPacket::encode, StudyVocabularyActionPacket::decode);
 
     protected final int windowId;
@@ -27,8 +28,9 @@ public class StudyVocabularyActionPacket implements IMessageToServer {
         this.slotId = slotId;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<StudyVocabularyActionPacket> type() {
+        return TYPE;
     }
 
     public static void encode(StudyVocabularyActionPacket message, RegistryFriendlyByteBuf buf) {

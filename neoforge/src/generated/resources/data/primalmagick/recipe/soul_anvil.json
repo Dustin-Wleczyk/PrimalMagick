@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "key": {
     "B": "#primalmagick:storage_blocks/hexium",
     "I": "#primalmagick:ingots/hexium"

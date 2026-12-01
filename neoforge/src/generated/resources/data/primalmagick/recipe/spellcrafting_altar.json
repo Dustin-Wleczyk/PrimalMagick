@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "key": {
     "M": "primalmagick:marble",
     "S": "primalmagick:spell_scroll_blank"

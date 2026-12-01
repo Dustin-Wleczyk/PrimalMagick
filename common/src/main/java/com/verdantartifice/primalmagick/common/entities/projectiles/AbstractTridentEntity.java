@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -134,7 +135,7 @@ public abstract class AbstractTridentEntity extends AbstractArrow {
 
         this.dealtDamage = true;
         if (victim.hurtOrSimulate(damageSource, damage)) {
-            if (victim.getType() == EntityType.ENDERMAN) {
+            if (victim.getType() == EntityTypes.ENDERMAN) {
                 return;
             }
 

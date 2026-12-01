@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.loot.modifiers;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -24,7 +26,7 @@ public class BountyFarmingModifier extends LootModifier {
 
     protected final float chance;
 
-    public BountyFarmingModifier(LootItemCondition[] conditionsIn, int priority, float chance) {
+    public BountyFarmingModifier(Optional<Holder<LootItemCondition>> conditionsIn, int priority, float chance) {
         super(conditionsIn, priority);
         this.chance = chance;
     }

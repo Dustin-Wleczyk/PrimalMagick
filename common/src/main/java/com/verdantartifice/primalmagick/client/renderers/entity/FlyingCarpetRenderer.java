@@ -87,11 +87,11 @@ public class FlyingCarpetRenderer extends EntityRenderer<FlyingCarpetEntity, Fly
     public void submit(@NotNull FlyingCarpetRenderState renderState, @NotNull PoseStack matrixStackIn, @NotNull SubmitNodeCollector collector, @NotNull CameraRenderState cameraRenderState) {
         matrixStackIn.pushPose();
         matrixStackIn.translate(0.0D, 0.375D, 0.0D);
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(180.0F - renderState.yRot));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F - renderState.yRot));
         matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(90.0F));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(90.0F));
 
-        collector.submitModel(this.model, renderState, matrixStackIn, this.model.renderType(this.getTextureLocation(renderState)), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor, null);
+        collector.submitModel(this.model, renderState, matrixStackIn, this.model.renderType(this.getTextureLocation(renderState)), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor);
 
         matrixStackIn.popPose();
         super.submit(renderState, matrixStackIn, collector, cameraRenderState);

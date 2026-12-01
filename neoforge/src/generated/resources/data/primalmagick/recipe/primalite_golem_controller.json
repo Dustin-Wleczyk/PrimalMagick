@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "key": {
     "I": "#primalmagick:ingots/primalite",
     "P": "primalmagick:magitech_parts_enchanted",

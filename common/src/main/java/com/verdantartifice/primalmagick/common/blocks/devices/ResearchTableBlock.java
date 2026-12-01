@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.tiles.devices.ResearchTableTileEntity;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
@@ -35,8 +34,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class ResearchTableBlock extends BaseEntityBlock {
-    public static final MapCodec<ResearchTableBlock> CODEC = simpleCodec(ResearchTableBlock::new);
-    
     protected static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
     public ResearchTableBlock(Block.Properties properties) {
@@ -104,9 +101,4 @@ public class ResearchTableBlock extends BaseEntityBlock {
         level.updateNeighbourForOutputSignal(pos, this);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

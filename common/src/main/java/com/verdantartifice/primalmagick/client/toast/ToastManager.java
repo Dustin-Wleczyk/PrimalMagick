@@ -11,10 +11,10 @@ import net.minecraft.client.Minecraft;
  */
 public class ToastManager {
     public static void showResearchToast(ResearchEntry entry, boolean isComplete) {
-        Minecraft.getInstance().getToastManager().addToast(new ResearchToast(entry, isComplete));
+        Minecraft.getInstance().gui.toastManager().addToast(new ResearchToast(entry, isComplete));
     }
 
     public static void showDisciplineUnlockToast(ResearchDiscipline discipline) {
-        Minecraft.getInstance().getToastManager().addToast(new DisciplineUnlockToast(discipline));
+        Minecraft.getInstance().gui.toastManager().addToast(new DisciplineUnlockToast(discipline));
     }
 }

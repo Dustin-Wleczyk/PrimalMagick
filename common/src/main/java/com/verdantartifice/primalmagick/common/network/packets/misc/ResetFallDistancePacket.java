@@ -15,12 +15,14 @@ import net.minecraft.resources.Identifier;
  */
 public class ResetFallDistancePacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("reset_fall_distance");
+    public static final CustomPacketPayload.Type<ResetFallDistancePacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, ResetFallDistancePacket> STREAM_CODEC = StreamCodec.ofMember(ResetFallDistancePacket::encode, ResetFallDistancePacket::decode);
 
     public ResetFallDistancePacket() {}
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<ResetFallDistancePacket> type() {
+        return TYPE;
     }
 
     public static void encode(ResetFallDistancePacket message, RegistryFriendlyByteBuf buf) {}

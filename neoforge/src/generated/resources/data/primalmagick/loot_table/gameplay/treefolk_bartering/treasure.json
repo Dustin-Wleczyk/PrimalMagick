@@ -2,7 +2,6 @@
   "type": "minecraft:barter",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -30,28 +29,24 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "primalmagick:verdant"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "primalmagick:verdant"
+          },
           "name": "minecraft:book",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "primalmagick:bounty"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "primalmagick:bounty"
+          },
           "name": "minecraft:book",
           "weight": 5
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "primalmagick:gameplay/treefolk_bartering/treasure"

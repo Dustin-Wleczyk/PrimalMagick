@@ -16,7 +16,7 @@ import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFu
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.List;
+import java.util.Optional;
 
 /**
  * Mixin to allow the Treasure enchantment to function as if it were Looting when calculating loot resulting from
@@ -40,7 +40,7 @@ public abstract class EnchantedCountIncreaseFunctionMixin extends LootItemCondit
 
     @Shadow
     @Final
-    private NumberProvider count;
+    private Holder<ContextFloatProvider> count;
 
     @Shadow
     @Final
@@ -51,23 +51,23 @@ public abstract class EnchantedCountIncreaseFunctionMixin extends LootItemCondit
         return false;
     }
 
-    protected EnchantedCountIncreaseFunctionMixin(List<LootItemCondition> pPredicates) {
+    protected EnchantedCountIncreaseFunctionMixin(Optional<Holder<LootItemCondition>> pPredicates) {
         super(pPredicates);
     }
 
     @Inject(method = "run", at = @At("HEAD"), cancellable = true)
     protected void onRun(ItemStack pStack, LootContext pContext, CallbackInfoReturnable<ItemStack> cir) {
-        DamageSource damageSource = pContext.getOptionalParameter(LootContextParams.DAMAGE_SOURCE);
+        DamageSource damageSource = pContext.getOptional(LootContextParams.DAMAGE_SOURCE);
         if (this.enchantment.is(Enchantments.LOOTING) &&
                 damageSource != null &&
                 (damageSource.is(DamageTypeTagsPM.IS_SORCERY) || damageSource.is(DamageTypeTags.IS_PLAYER_ATTACK)) &&
-                pContext.getOptionalParameter(LootContextParams.ATTACKING_ENTITY) instanceof LivingEntity livingEntity) {
+                pContext.getOptional(LootContextParams.ATTACKING_ENTITY) instanceof LivingEntity livingEntity) {
             // Use the better of Treasure or Looting when doing wand or staff damage
             Holder<Enchantment> treasureHolder = pContext.getResolver().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(EnchantmentsPM.TREASURE);
             int enchantmentLevel = Math.max(EnchantmentHelper.getEnchantmentLevel(this.enchantment, livingEntity),
                     EnchantmentHelper.getEnchantmentLevel(treasureHolder, livingEntity));
             if (enchantmentLevel > 0) {
-                float f = (float)enchantmentLevel * this.count.getFloat(pContext);
+                float f = (float)enchantmentLevel * this.count.value().getFloat(pContext);
                 pStack.grow(Math.round(f));
                 if (this.hasLimit()) {
                     pStack.limitSize(this.limit);

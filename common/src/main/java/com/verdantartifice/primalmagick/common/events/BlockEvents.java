@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.events;
 
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.common.books.BookType;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentHelperPM;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
@@ -162,7 +163,7 @@ public class BlockEvents {
                 lecternEntity.setBook(ItemStack.EMPTY);
                 LecternBlock.resetBookState(player, level, lecternEntity.getBlockPos(), lecternEntity.getBlockState(), false);
                 if (!player.getInventory().add(bookStack)) {
-                    player.drop(bookStack, false);
+                    player.drop(bookStack, false, Prediction.SERVER_ONLY);
                 }
                 return InteractionResult.SUCCESS;
             } else if (lecternEntity.getBook().is(ItemsPM.GRIMOIRE.get())) {

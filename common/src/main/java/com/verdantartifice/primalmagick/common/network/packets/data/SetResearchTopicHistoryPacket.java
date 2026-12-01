@@ -21,6 +21,7 @@ import java.util.List;
  */
 public class SetResearchTopicHistoryPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("set_research_topic_history");
+    public static final CustomPacketPayload.Type<SetResearchTopicHistoryPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SetResearchTopicHistoryPacket> STREAM_CODEC = StreamCodec.ofMember(SetResearchTopicHistoryPacket::encode, SetResearchTopicHistoryPacket::decode);
 
     protected final AbstractResearchTopic<?> current;
@@ -31,8 +32,9 @@ public class SetResearchTopicHistoryPacket implements IMessageToServer {
         this.history = history;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SetResearchTopicHistoryPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SetResearchTopicHistoryPacket message, RegistryFriendlyByteBuf buf) {

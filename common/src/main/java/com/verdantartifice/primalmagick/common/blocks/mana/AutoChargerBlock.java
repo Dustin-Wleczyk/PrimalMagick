@@ -1,6 +1,6 @@
 package com.verdantartifice.primalmagick.common.blocks.mana;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.common.components.DataComponentsPM;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.base.IOwnedTileEntity;
@@ -43,8 +43,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  */
 public class AutoChargerBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<AutoChargerBlock> CODEC = simpleCodec(AutoChargerBlock::new);
-    
     public AutoChargerBlock(Block.Properties properties) {
         super(properties);
 
@@ -89,7 +87,7 @@ public class AutoChargerBlock extends BaseEntityBlock implements SimpleWaterlogg
                     // If the hand is empty and a wand is in the charger, remove the wand
                     ItemStack chargerStack = charger.removeItem();
                     if (!chargerStack.isEmpty() && !player.getInventory().add(chargerStack)) {
-                        player.drop(chargerStack, false);
+                        player.drop(chargerStack, false, Prediction.SERVER_ONLY);
                     }
                     player.getInventory().setChanged();
                     level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
@@ -137,9 +135,4 @@ public class AutoChargerBlock extends BaseEntityBlock implements SimpleWaterlogg
         }
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

@@ -1,7 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.blocks.misc.GlowFieldBlock;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.devices.SunlampTileEntity;
@@ -48,11 +46,6 @@ import java.util.Optional;
  * @see com.verdantartifice.primalmagick.common.blocks.misc.GlowFieldBlock
  */
 public class SunlampBlock extends BaseEntityBlock {
-    public static final MapCodec<SunlampBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            ResourceKey.codec(Registries.BLOCK).fieldOf("glowBlockKey").forGetter(b -> b.glowBlockKey),
-            propertiesCodec()
-    ).apply(instance, SunlampBlock::new));
-
     protected static final Logger LOGGER = LogManager.getLogger();
     public static final EnumProperty<Direction> ATTACHMENT = EnumProperty.create("attachment", Direction.class, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.UP, Direction.DOWN);
     
@@ -140,9 +133,4 @@ public class SunlampBlock extends BaseEntityBlock {
         });
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

@@ -34,7 +34,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:iron_grit_from_ore"
+        "recipes": "primalmagick:iron_grit_from_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

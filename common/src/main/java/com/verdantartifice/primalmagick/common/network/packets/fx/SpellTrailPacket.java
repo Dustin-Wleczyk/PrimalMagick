@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public class SpellTrailPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("spell_trail");
+    public static final CustomPacketPayload.Type<SpellTrailPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SpellTrailPacket> STREAM_CODEC = StreamCodec.ofMember(SpellTrailPacket::encode, SpellTrailPacket::decode);
 
     protected final double x;
@@ -35,8 +36,9 @@ public class SpellTrailPacket implements IMessageToClient {
         this(pos.x, pos.y, pos.z, color);
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SpellTrailPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SpellTrailPacket message, RegistryFriendlyByteBuf buf) {

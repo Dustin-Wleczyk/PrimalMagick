@@ -37,24 +37,22 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:all_of",
-          "terms": [
-            {
-              "condition": "minecraft:damage_source_properties",
-              "predicate": {
-                "tags": [
-                  {
-                    "expected": true,
-                    "id": "minecraft:is_fire"
-                  },
-                  {
-                    "expected": false,
-                    "id": "minecraft:bypasses_invulnerability"
-                  }
-                ]
-              }
+          "type": "minecraft:all_of",
+          "terms": {
+            "type": "minecraft:damage_source_properties",
+            "predicate": {
+              "tags": [
+                {
+                  "expected": true,
+                  "id": "#minecraft:is_fire"
+                },
+                {
+                  "expected": false,
+                  "id": "#minecraft:bypasses_invulnerability"
+                }
+              ]
             }
-          ]
+          }
         }
       },
       {
@@ -67,16 +65,16 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:damage_source_properties",
+          "type": "minecraft:damage_source_properties",
           "predicate": {
             "tags": [
               {
                 "expected": true,
-                "id": "minecraft:is_fall"
+                "id": "#minecraft:is_fall"
               },
               {
                 "expected": false,
-                "id": "minecraft:bypasses_invulnerability"
+                "id": "#minecraft:bypasses_invulnerability"
               }
             ]
           }
@@ -92,16 +90,16 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:damage_source_properties",
+          "type": "minecraft:damage_source_properties",
           "predicate": {
             "tags": [
               {
                 "expected": true,
-                "id": "minecraft:is_explosion"
+                "id": "#minecraft:is_explosion"
               },
               {
                 "expected": false,
-                "id": "minecraft:bypasses_invulnerability"
+                "id": "#minecraft:bypasses_invulnerability"
               }
             ]
           }
@@ -117,16 +115,16 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:damage_source_properties",
+          "type": "minecraft:damage_source_properties",
           "predicate": {
             "tags": [
               {
                 "expected": true,
-                "id": "minecraft:is_projectile"
+                "id": "#minecraft:is_projectile"
               },
               {
                 "expected": false,
-                "id": "minecraft:bypasses_invulnerability"
+                "id": "#minecraft:bypasses_invulnerability"
               }
             ]
           }
@@ -142,16 +140,16 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:damage_source_properties",
+          "type": "minecraft:damage_source_properties",
           "predicate": {
             "tags": [
               {
                 "expected": true,
-                "id": "primalmagick:is_magic"
+                "id": "#primalmagick:is_magic"
               },
               {
                 "expected": false,
-                "id": "minecraft:bypasses_invulnerability"
+                "id": "#minecraft:bypasses_invulnerability"
               }
             ]
           }
@@ -167,32 +165,32 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:damage_source_properties",
+          "type": "minecraft:damage_source_properties",
           "predicate": {
             "tags": [
               {
                 "expected": false,
-                "id": "minecraft:is_fire"
+                "id": "#minecraft:is_fire"
               },
               {
                 "expected": false,
-                "id": "minecraft:is_fall"
+                "id": "#minecraft:is_fall"
               },
               {
                 "expected": false,
-                "id": "minecraft:is_explosion"
+                "id": "#minecraft:is_explosion"
               },
               {
                 "expected": false,
-                "id": "minecraft:is_projectile"
+                "id": "#minecraft:is_projectile"
               },
               {
                 "expected": false,
-                "id": "primalmagick:is_magic"
+                "id": "#primalmagick:is_magic"
               },
               {
                 "expected": false,
-                "id": "minecraft:bypasses_invulnerability"
+                "id": "#minecraft:bypasses_invulnerability"
               }
             ]
           }

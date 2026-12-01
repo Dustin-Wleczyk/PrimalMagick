@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class SyncStatsPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("sync_stats");
+    public static final CustomPacketPayload.Type<SyncStatsPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncStatsPacket> STREAM_CODEC = StreamCodec.composite(
             PlayerStats.STREAM_CODEC, p -> p.packetStats,
             SyncStatsPacket::new);
@@ -30,8 +31,9 @@ public class SyncStatsPacket implements IMessageToClient {
         this.packetStats = stats;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SyncStatsPacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<SyncStatsPacket> ctx) {

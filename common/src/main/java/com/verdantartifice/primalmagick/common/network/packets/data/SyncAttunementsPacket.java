@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class SyncAttunementsPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("sync_attunements");
+    public static final CustomPacketPayload.Type<SyncAttunementsPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncAttunementsPacket> STREAM_CODEC = StreamCodec.composite(
             PlayerAttunements.STREAM_CODEC, p -> p.packetAttunements,
             SyncAttunementsPacket::new);
@@ -30,8 +31,9 @@ public class SyncAttunementsPacket implements IMessageToClient {
         this.packetAttunements = attunements;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SyncAttunementsPacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<SyncAttunementsPacket> ctx) {

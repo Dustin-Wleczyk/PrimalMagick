@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.test;
 
+import net.minecraft.world.item.DyeColor;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -13,7 +14,7 @@ public class TestUtils {
     public static final Identifier DEFAULT_TEMPLATE = ResourceUtils.loc("test/empty3x3x3");
 
     public static void placeBed(GameTestHelper helper, BlockPos bedPos) {
-        helper.setBlock(bedPos, Blocks.BLUE_BED);
+        helper.setBlock(bedPos, Blocks.BED.pick(DyeColor.BLUE));
         BlockState footState = helper.getBlockState(bedPos);
         BlockPos headPos = bedPos.relative(footState.getValue(BedBlock.FACING));
         helper.setBlock(headPos, footState.setValue(BedBlock.PART, BedPart.HEAD));

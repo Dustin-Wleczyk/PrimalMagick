@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:waxed_oxidized_chiseled_copper_from_beeswax"
+        "recipes": "primalmagick:waxed_oxidized_chiseled_copper_from_beeswax"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

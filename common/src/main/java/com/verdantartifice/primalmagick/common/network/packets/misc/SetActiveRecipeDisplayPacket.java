@@ -18,6 +18,7 @@ import java.util.Optional;
 
 public class SetActiveRecipeDisplayPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("set_active_recipe_display");
+    public static final CustomPacketPayload.Type<SetActiveRecipeDisplayPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SetActiveRecipeDisplayPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, p -> p.containerId,
             ByteBufCodecs.optional(RecipeDisplay.STREAM_CODEC), p -> p.displayOpt,
@@ -31,8 +32,9 @@ public class SetActiveRecipeDisplayPacket implements IMessageToClient {
         this.displayOpt = displayOpt;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SetActiveRecipeDisplayPacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<SetActiveRecipeDisplayPacket> ctx) {

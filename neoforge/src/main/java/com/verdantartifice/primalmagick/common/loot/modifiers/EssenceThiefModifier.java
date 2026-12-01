@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.loot.modifiers;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.loot.LootModifiers;
@@ -19,7 +21,7 @@ import org.jetbrains.annotations.NotNull;
 public class EssenceThiefModifier extends LootModifier {
     public static final MapCodec<EssenceThiefModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst).apply(inst, EssenceThiefModifier::new));
 
-    public EssenceThiefModifier(LootItemCondition[] conditionsIn, int priority) {
+    public EssenceThiefModifier(Optional<Holder<LootItemCondition>> conditionsIn, int priority) {
         super(conditionsIn, priority);
     }
 

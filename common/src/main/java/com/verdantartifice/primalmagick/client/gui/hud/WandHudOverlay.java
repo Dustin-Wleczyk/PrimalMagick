@@ -31,7 +31,7 @@ public class WandHudOverlay {
     
     public static boolean shouldRender() {
         Minecraft mc = Minecraft.getInstance();
-        return !mc.options.hideGui && mc.player != null && !mc.player.isSpectator() && Services.CONFIG.showWandHud() &&
+        return !mc.gui.hud.isHidden() && mc.player != null && !mc.player.isSpectator() && Services.CONFIG.showWandHud() &&
                 (mc.player.getMainHandItem().getItem() instanceof IWand || mc.player.getOffhandItem().getItem() instanceof IWand);
     }
     

@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:dissolution",
-  "category": "misc",
   "ingredient": "#c:cobblestones",
   "mana": {
     "sources": {

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_cooked_mutton"
+        "recipes": "primalmagick:salted_cooked_mutton"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.wolf.WolfSoundVariants;
 
 /**
@@ -51,7 +52,7 @@ public class PolymorphWolfSpellPayload extends AbstractPolymorphSpellPayload<Pol
 
     @Override
     protected EntityType<?> getNewEntityType() {
-        return EntityType.WOLF;
+        return EntityTypes.WOLF;
     }
 
     @Override

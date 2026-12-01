@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "key": {
     "I": "#primalmagick:ingots/hexium",
     "P": "primalmagick:magitech_parts_forbidden",

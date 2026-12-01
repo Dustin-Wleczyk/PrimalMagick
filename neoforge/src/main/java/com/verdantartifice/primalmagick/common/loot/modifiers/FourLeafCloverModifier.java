@@ -1,5 +1,7 @@
 package com.verdantartifice.primalmagick.common.loot.modifiers;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
@@ -22,7 +24,7 @@ public class FourLeafCloverModifier extends LootModifier {
     protected static final UniformInt DEFAULT_ROLLS = UniformInt.of(1, 1);
     public static final MapCodec<FourLeafCloverModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst).apply(inst, FourLeafCloverModifier::new));
 
-    public FourLeafCloverModifier(LootItemCondition[] conditions, int priority) {
+    public FourLeafCloverModifier(Optional<Holder<LootItemCondition>> conditions, int priority) {
         super(conditions, priority);
     }
 

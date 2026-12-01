@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public class OpenStaticBookScreenPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("open_static_book_screen");
+    public static final CustomPacketPayload.Type<OpenStaticBookScreenPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, OpenStaticBookScreenPacket> STREAM_CODEC = StreamCodec.ofMember(OpenStaticBookScreenPacket::encode, OpenStaticBookScreenPacket::decode);
 
     // TODO Can this be strongly typed as a ResourceKey<BookDefinition> instead?
@@ -41,8 +42,9 @@ public class OpenStaticBookScreenPacket implements IMessageToClient {
         this.bookType = bookType;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<OpenStaticBookScreenPacket> type() {
+        return TYPE;
     }
 
     public static void encode(OpenStaticBookScreenPacket message, RegistryFriendlyByteBuf buf) {

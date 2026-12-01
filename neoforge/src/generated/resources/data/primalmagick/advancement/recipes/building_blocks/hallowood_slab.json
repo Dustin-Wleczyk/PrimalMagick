@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:hallowood_slab"
+        "recipes": "primalmagick:hallowood_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

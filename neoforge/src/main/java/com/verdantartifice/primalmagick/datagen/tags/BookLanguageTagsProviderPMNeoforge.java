@@ -7,7 +7,7 @@ import com.verdantartifice.primalmagick.common.registries.RegistryKeysPM;
 import com.verdantartifice.primalmagick.common.tags.BookLanguageTagsPM;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.KeyTagProvider;
+import net.minecraft.data.tags.TagsProvider;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -17,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
  * 
  * @author Daedalus4096
  */
-public class BookLanguageTagsProviderPMNeoforge extends KeyTagProvider<BookLanguage> {
+public class BookLanguageTagsProviderPMNeoforge extends TagsProvider<BookLanguage> {
     public BookLanguageTagsProviderPMNeoforge(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
         super(output, RegistryKeysPM.BOOK_LANGUAGES, future, Constants.MOD_ID);
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:waxed_weathered_copper_chain_from_beeswax"
+        "recipes": "primalmagick:waxed_weathered_copper_chain_from_beeswax"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

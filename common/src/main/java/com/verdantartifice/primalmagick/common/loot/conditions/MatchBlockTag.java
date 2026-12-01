@@ -32,7 +32,7 @@ public class MatchBlockTag implements LootItemCondition {
     
     @Override
     public boolean test(LootContext context) {
-        BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
+        BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
         return state != null && state.is(this.tag);
     }
 

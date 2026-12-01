@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
  */
 public class PropMarkerPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("prop_marker");
+    public static final CustomPacketPayload.Type<PropMarkerPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, PropMarkerPacket> STREAM_CODEC = StreamCodec.ofMember(PropMarkerPacket::encode, PropMarkerPacket::decode);
 
     protected final BlockPos pos;
@@ -36,8 +37,9 @@ public class PropMarkerPacket implements IMessageToClient {
         this.lifetime = lifetime;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<PropMarkerPacket> type() {
+        return TYPE;
     }
 
     public static void encode(PropMarkerPacket message, RegistryFriendlyByteBuf buf) {

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_cooked_porkchop"
+        "recipes": "primalmagick:salted_cooked_porkchop"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

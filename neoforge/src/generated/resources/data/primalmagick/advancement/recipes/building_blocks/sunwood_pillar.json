@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:sunwood_pillar"
+        "recipes": "primalmagick:sunwood_pillar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

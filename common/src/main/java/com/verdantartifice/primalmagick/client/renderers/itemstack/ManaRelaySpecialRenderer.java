@@ -72,23 +72,39 @@ public class ManaRelaySpecialRenderer implements SpecialModelRenderer<DeviceTier
         SpriteId frameTexture = getFrameTexture(tier);
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
+        poseStack.rotate(Axis.ZP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(tilt));   // Tilt the frame onto its diagonal
         poseStack.scale(baseScale, baseScale, baseScale);
-        submitNodeCollector.submitModelPart(this.frameModel.root(), poseStack, frameTexture.renderType(RenderTypes::entitySolid), lightCoords, overlayCoords,
-                this.sprites.get(frameTexture), false, hasFoil, -1, null, outlineColor);
+        submitNodeCollector.submitModelPart(
+                this.frameModel.root(),
+                poseStack,
+                frameTexture.renderType(hasFoil ? RenderTypes::entitySolidGlint : RenderTypes::entitySolid),
+                lightCoords,
+                overlayCoords,
+                this.sprites.get(frameTexture),
+                -1,
+                outlineColor
+        );
         poseStack.popPose();
 
         // Draw the relay core
         final float coreScale = 0.375F;
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.ZP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(tilt));   // Tilt the core onto its diagonal
         poseStack.scale(baseScale, baseScale, baseScale);
         poseStack.scale(coreScale, coreScale, coreScale);
-        submitNodeCollector.submitModelPart(this.cubeModel.root(), poseStack, CORE_TEXTURE.renderType(RenderTypes::entitySolid), lightCoords, overlayCoords,
-                this.sprites.get(CORE_TEXTURE), false, hasFoil, ARGB.opaque(Sources.SKY.getColor()), null, outlineColor);
+        submitNodeCollector.submitModelPart(
+                this.cubeModel.root(),
+                poseStack,
+                CORE_TEXTURE.renderType(hasFoil ? RenderTypes::entitySolidGlint : RenderTypes::entitySolid),
+                lightCoords,
+                overlayCoords,
+                this.sprites.get(CORE_TEXTURE),
+                ARGB.opaque(Sources.SKY.getColor()),
+                outlineColor
+        );
         poseStack.popPose();
     }
 

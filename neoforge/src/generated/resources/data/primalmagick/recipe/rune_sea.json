@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shapeless_arcane",
-  "category": "arcane",
   "group": "source_runes",
   "ingredients": [
     "primalmagick:rune_unattuned",

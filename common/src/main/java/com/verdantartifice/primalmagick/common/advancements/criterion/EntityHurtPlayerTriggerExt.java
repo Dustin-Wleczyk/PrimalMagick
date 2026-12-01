@@ -2,14 +2,15 @@ package com.verdantartifice.primalmagick.common.advancements.criterion;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.DamagePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.predicates.DamagePredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -32,9 +33,9 @@ public class EntityHurtPlayerTriggerExt extends SimpleCriterionTrigger<EntityHur
         this.trigger(pPlayer, triggerInstance -> triggerInstance.matches(pPlayer, playerContext, pSource, pAmountDealt, pAmountDealt, false));
     }
     
-    public static record TriggerInstance(Optional<ContextAwarePredicate> player, Optional<DamagePredicate> damage) implements SimpleCriterionTrigger.SimpleInstance {
+    public static record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<DamagePredicate> damage) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<EntityHurtPlayerTriggerExt.TriggerInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(EntityHurtPlayerTriggerExt.TriggerInstance::player),
+                LootItemCondition.CODEC.optionalFieldOf("player").forGetter(EntityHurtPlayerTriggerExt.TriggerInstance::player),
                 DamagePredicate.CODEC.optionalFieldOf("damage").forGetter(EntityHurtPlayerTriggerExt.TriggerInstance::damage)
             ).apply(instance, EntityHurtPlayerTriggerExt.TriggerInstance::new));
 
@@ -50,11 +51,11 @@ public class EntityHurtPlayerTriggerExt extends SimpleCriterionTrigger<EntityHur
             if (this.damage.isPresent() && !this.damage.get().matches(pPlayer, pDamage, pDealt, pTaken, pBlocked)) {
                 return false;
             } else {
-                return !this.player.isPresent() || this.player.get().matches(pPlayerContext);
+                return !this.player.isPresent() || this.player.get().value().test(pPlayerContext);
             }
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
             return this.player;
         }
     }

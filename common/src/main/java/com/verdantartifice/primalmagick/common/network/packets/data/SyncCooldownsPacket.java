@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class SyncCooldownsPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("sync_cooldowns");
+    public static final CustomPacketPayload.Type<SyncCooldownsPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncCooldownsPacket> STREAM_CODEC = StreamCodec.composite(
             PlayerCooldowns.STREAM_CODEC, p -> p.packetCooldowns,
             SyncCooldownsPacket::new);
@@ -30,8 +31,9 @@ public class SyncCooldownsPacket implements IMessageToClient {
         this.packetCooldowns = cooldowns;
     }
     
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SyncCooldownsPacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<SyncCooldownsPacket> ctx) {

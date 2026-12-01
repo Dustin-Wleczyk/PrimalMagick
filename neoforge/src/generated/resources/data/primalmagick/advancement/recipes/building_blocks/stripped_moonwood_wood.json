@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:stripped_moonwood_wood"
+        "recipes": "primalmagick:stripped_moonwood_wood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

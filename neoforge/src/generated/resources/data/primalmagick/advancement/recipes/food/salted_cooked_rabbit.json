@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_cooked_rabbit"
+        "recipes": "primalmagick:salted_cooked_rabbit"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

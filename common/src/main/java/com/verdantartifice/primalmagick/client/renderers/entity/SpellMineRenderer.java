@@ -45,18 +45,18 @@ public class SpellMineRenderer extends EntityRenderer<SpellMineEntity, SpellMine
         double bob = 0.25D * Mth.sin(ticks * 0.1F);      // Calculate a vertical bobbing displacement
         poseStack.pushPose();
         poseStack.translate(0.0D, 0.5D + bob, 0.0D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.sin(ticks * 0.1F) * 180.0F)); // Spin the mine like a shulker bullet
-        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.cos(ticks * 0.1F) * 180.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(ticks * 0.15F) * 360.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(Mth.sin(ticks * 0.1F) * 180.0F)); // Spin the mine like a shulker bullet
+        poseStack.rotate(Axis.XP.rotationDegrees(Mth.cos(ticks * 0.1F) * 180.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(Mth.sin(ticks * 0.15F) * 360.0F));
         poseStack.scale(-0.5F, -0.5F, 0.5F);
         this.model.setupAnim(state);
 
         // Render the core of the mine
-        submitNodeCollector.submitModel(this.model, state, poseStack, this.model.renderType(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, coreColor, null, state.outlineColor, null);
+        submitNodeCollector.submitModel(this.model, state, poseStack, this.model.renderType(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, coreColor, null, state.outlineColor);
 
         // Render the transparent glow of the mine
         poseStack.scale(1.5F, 1.5F, 1.5F);
-        submitNodeCollector.submitModel(this.model, state, poseStack, TRANSLUCENT_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, glowColor, null, state.outlineColor, null);
+        submitNodeCollector.submitModel(this.model, state, poseStack, TRANSLUCENT_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, glowColor, null, state.outlineColor);
 
         poseStack.popPose();
         super.submit(state, poseStack, submitNodeCollector, camera);

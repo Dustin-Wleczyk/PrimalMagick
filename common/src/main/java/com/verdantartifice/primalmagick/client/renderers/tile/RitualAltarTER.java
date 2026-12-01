@@ -69,7 +69,7 @@ public class RitualAltarTER implements BlockEntityRenderer<RitualAltarTileEntity
         if (!renderState.stack.isEmpty()) {
             poseStack.pushPose();
             poseStack.translate(0.5D, 1.5D, 0.5D);
-            poseStack.mulPose(Axis.YP.rotationDegrees(renderState.stackRotation));   // Spin the stack around its Y-axis
+            poseStack.rotate(Axis.YP.rotationDegrees(renderState.stackRotation));   // Spin the stack around its Y-axis
             poseStack.scale(0.75F, 0.75F, 0.75F);
             SubModelRenderHelper.submitItemModel(
                     Services.ITEMS_REGISTRY.getKey(renderState.stack.getItem()),
@@ -90,13 +90,22 @@ public class RitualAltarTER implements BlockEntityRenderer<RitualAltarTileEntity
 
             poseStack.pushPose();
             poseStack.translate(0.5D, 2.5D, 0.5D);
-            poseStack.mulPose(Axis.YP.rotationDegrees(renderState.orbRotationY)); // Spin the orb like a shulker bullet
-            poseStack.mulPose(Axis.XP.rotationDegrees(renderState.orbRotationX));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(renderState.orbRotationZ));
+            poseStack.rotate(Axis.YP.rotationDegrees(renderState.orbRotationY)); // Spin the orb like a shulker bullet
+            poseStack.rotate(Axis.XP.rotationDegrees(renderState.orbRotationX));
+            poseStack.rotate(Axis.ZP.rotationDegrees(renderState.orbRotationZ));
             poseStack.scale(baseScale, baseScale, baseScale);
-            submitNodeCollector.submitModelPart(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid),
-                    renderState.lightCoords, OverlayTexture.NO_OVERLAY, this.context.sprites().get(CORE), renderState.orbColor,
-                    renderState.breakProgress);
+            submitNodeCollector.submitModelPart(
+                    this.manaCubeModel.root(),
+                    poseStack,
+                    CORE.renderType(RenderTypes::entitySolid),
+                    renderState.lightCoords,
+                    OverlayTexture.NO_OVERLAY,
+                    this.context.sprites().get(CORE),
+                    renderState.orbColor
+            );
+            if (renderState.breakProgress != null) {
+                submitNodeCollector.order(1).submitCrumblingOverlay(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.orbColor, renderState.breakProgress);
+            }
 
             // FIXME Uncomment once Fabulous graphics bug is fixed
 //            poseStack.scale(1.5F, 1.5F, 1.5F);

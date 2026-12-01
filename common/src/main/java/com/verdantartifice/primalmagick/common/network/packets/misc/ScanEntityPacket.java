@@ -28,6 +28,7 @@ import java.util.Objects;
  */
 public class ScanEntityPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("scan_entity");
+    public static final CustomPacketPayload.Type<ScanEntityPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, ScanEntityPacket> STREAM_CODEC = StreamCodec.composite(
             EntityReference.streamCodec(), p -> p.reference,
             ScanEntityPacket::new
@@ -41,8 +42,9 @@ public class ScanEntityPacket implements IMessageToServer {
         this.reference = reference;
     }
     
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<ScanEntityPacket> type() {
+        return TYPE;
     }
 
     public static void onMessage(PacketContext<ScanEntityPacket> ctx) {

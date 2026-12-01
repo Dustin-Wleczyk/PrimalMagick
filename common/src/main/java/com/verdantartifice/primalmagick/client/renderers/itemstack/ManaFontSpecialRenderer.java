@@ -56,12 +56,18 @@ public class ManaFontSpecialRenderer implements SpecialModelRenderer<Source> {
 
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(45.0F)); // Tilt the core onto its diagonal
-        poseStack.mulPose(Axis.XP.rotationDegrees(45.0F)); // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.ZP.rotationDegrees(45.0F)); // Tilt the core onto its diagonal
+        poseStack.rotate(Axis.XP.rotationDegrees(45.0F)); // Tilt the core onto its diagonal
         poseStack.scale(baseScale, baseScale, baseScale);
-        submitNodeCollector.submitModelPart(this.manaCubeModel.root(), poseStack, CORE.renderType(RenderTypes::entitySolid),
-                lightCoords, OverlayTexture.NO_OVERLAY, this.sprites.get(CORE), ARGB.opaque(coreColor),
-                null);
+        submitNodeCollector.submitModelPart(
+                this.manaCubeModel.root(),
+                poseStack,
+                CORE.renderType(RenderTypes::entitySolid),
+                lightCoords,
+                OverlayTexture.NO_OVERLAY,
+                this.sprites.get(CORE),
+                ARGB.opaque(coreColor)
+        );
         poseStack.popPose();
     }
 

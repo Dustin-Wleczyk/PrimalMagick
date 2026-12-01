@@ -2,7 +2,7 @@ package com.verdantartifice.primalmagick.common.tiles.base;
 
 import com.verdantartifice.primalmagick.common.capabilities.IItemHandlerPM;
 import com.verdantartifice.primalmagick.common.items.IItemHandlerChangeListener;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -16,7 +16,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -106,6 +111,21 @@ public abstract class AbstractTileSidedInventoryPM extends AbstractTilePM implem
     public abstract Optional<Integer> getInventoryIndexForFace(@NotNull Direction face);
     
     protected abstract NonNullList<IItemHandlerPM> createItemHandlers();
+
+    protected int getCookingFuelDuration(ServerLevel level, ItemStack fuel, ItemStack input, ItemStack output) {
+        if (!fuel.has(DataComponents.COOKING_FUEL)) {
+            return 0;
+        }
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.BLOCK_STATE, this.getBlockState())
+                .withParameter(LootContextParams.BLOCK_ENTITY, this)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(this.getBlockPos()))
+                .withParameter(LootContextParams.CONTAINER, new SimpleContainer(input.copy(), fuel.copy(), output.copy()))
+                .create(LootContextParamSets.CONTAINER_PROCESS);
+        LootContext context = new LootContext.Builder(params).create(Optional.empty());
+        return ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
+    }
+
 
     /**
      * This method is intended to provide access to the block entity item handler for a given face during Neoforge

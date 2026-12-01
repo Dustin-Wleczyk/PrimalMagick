@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "group": "primalite_ingot",
   "ingredients": [
     "#primalmagick:storage_blocks/primalite"

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:ritual_candle_light_gray"
+        "recipes": "primalmagick:ritual_candle_light_gray"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

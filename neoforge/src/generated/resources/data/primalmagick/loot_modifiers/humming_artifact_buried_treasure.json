@@ -1,14 +1,17 @@
 {
   "type": "primalmagick:add_item",
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:chests/buried_treasure"
-    },
-    {
-      "chance": 0.8,
-      "condition": "minecraft:random_chance"
-    }
-  ],
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/buried_treasure"
+      },
+      {
+        "type": "minecraft:random_chance",
+        "chance": 0.8
+      }
+    ]
+  },
   "item": "primalmagick:humming_artifact_unattuned"
 }

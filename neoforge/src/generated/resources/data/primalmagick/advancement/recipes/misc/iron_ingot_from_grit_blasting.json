@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:iron_ingot_from_grit_blasting"
+        "recipes": "primalmagick:iron_ingot_from_grit_blasting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

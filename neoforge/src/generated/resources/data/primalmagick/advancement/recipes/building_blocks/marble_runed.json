@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:marble_runed"
+        "recipes": "primalmagick:marble_runed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

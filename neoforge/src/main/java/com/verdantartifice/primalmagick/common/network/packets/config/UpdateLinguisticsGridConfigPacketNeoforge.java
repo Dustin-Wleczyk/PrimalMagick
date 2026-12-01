@@ -58,13 +58,10 @@ public class UpdateLinguisticsGridConfigPacketNeoforge implements CustomPacketPa
     public static void onMessage(final UpdateLinguisticsGridConfigPacketNeoforge message, final IPayloadContext context) {
         context.enqueueWork(() -> {
             GridDefinitionLoader.getOrCreateInstance().replaceGridDefinitions(message.gridDefs);
-        }).exceptionally(e -> {
-            LOGGER.error("Config task failed to replace linguistics grid data");
-            context.disconnect(Component.literal("Config task failed to replace linguistics grid data"));   // TODO Localize
+        }).thenRun(() -> context.reply(AcknowledgeLinguisticsGridConfigPacketNeoforge.INSTANCE)).exceptionally(e -> {
+            LOGGER.error("Config task failed to replace linguistics grid data", e);
+            context.disconnect(Component.literal("Config task failed to replace linguistics grid data"));
             return null;
-        }).thenAccept($ -> {
-            // Reply with acknowledgement
-            context.reply(AcknowledgeLinguisticsGridConfigPacketNeoforge.INSTANCE);
         });
     }
 }

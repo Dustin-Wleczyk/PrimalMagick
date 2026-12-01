@@ -17,6 +17,8 @@ import com.verdantartifice.primalmagick.common.tiles.base.IOwnedTileEntity;
 import com.verdantartifice.primalmagick.common.tiles.base.ITieredDeviceBlockEntity;
 import com.verdantartifice.primalmagick.platform.Services;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -33,7 +35,6 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -162,7 +163,7 @@ public abstract class AbstractCalcinatorTileEntity extends AbstractTileSidedInve
         
         // Create fuel handler
         retVal.set(FUEL_INV_INDEX, Services.ITEM_HANDLERS.builder(this.inventories.get(FUEL_INV_INDEX), this)
-                .itemValidFunction((_, stack) -> this.level != null && isFuel(stack, this.level.fuelValues()))
+                .itemValidFunction((_, stack) -> isFuel(stack))
                 .build());
 
         // Create output handler
@@ -219,13 +220,13 @@ public abstract class AbstractCalcinatorTileEntity extends AbstractTileSidedInve
         if (burningAtStart) {
             entity.burnTime--;
         }
-        if (!level.isClientSide()) {
+        if (level instanceof ServerLevel serverLevel) {
             ItemStack inputStack = entity.getItem(INPUT_INV_INDEX, 0);
             ItemStack fuelStack = entity.getItem(FUEL_INV_INDEX, 0);
             if (entity.isBurning() || !fuelStack.isEmpty() && !inputStack.isEmpty()) {
                 // If the calcinator isn't burning, but has meltable input in place, light it up
                 if (!entity.isBurning() && entity.canCalcinate(inputStack)) {
-                    entity.burnTime = Services.EVENTS.getBurnTime(fuelStack, null, level.fuelValues());
+                    entity.burnTime = entity.getCookingFuelDuration(serverLevel, fuelStack, inputStack, entity.getItem(OUTPUT_INV_INDEX, 0));
                     entity.burnTimeTotal = entity.burnTime;
                     if (entity.isBurning()) {
                         shouldMarkDirty = true;
@@ -286,8 +287,8 @@ public abstract class AbstractCalcinatorTileEntity extends AbstractTileSidedInve
 
     protected abstract int getCookTimeTotal();
 
-    public static boolean isFuel(ItemStack stack, FuelValues fuelValues) {
-        return Services.EVENTS.getBurnTime(stack, null, fuelValues) > 0;
+    public static boolean isFuel(ItemStack stack) {
+        return stack.has(DataComponents.COOKING_FUEL);
     }
 
     protected boolean canCalcinate(ItemStack inputStack) {

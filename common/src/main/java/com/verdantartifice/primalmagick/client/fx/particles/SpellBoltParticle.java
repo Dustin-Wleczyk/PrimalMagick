@@ -20,7 +20,7 @@ import java.util.List;
  * @author Daedalus4096
  */
 public class SpellBoltParticle extends Particle {
-    public static final ParticleRenderType RENDER_TYPE = new ParticleRenderType(ResourceUtils.loc("spell_bolt").toString());
+    public static final ParticleRenderType RENDER_TYPE = new ParticleRenderType(ResourceUtils.loc("spell_bolt").toString(), "SB");
 
     protected static final double MAX_DISPLACEMENT = 0.5D;
     protected static final double PERTURB_DISTANCE = 0.002D;

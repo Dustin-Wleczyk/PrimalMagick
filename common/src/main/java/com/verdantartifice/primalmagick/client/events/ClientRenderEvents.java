@@ -81,7 +81,7 @@ public class ClientRenderEvents {
     
     public static void onRenderTooltipGatherComponents(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements) {
         Minecraft mc = Minecraft.getInstance();
-        Screen gui = mc.screen;
+        Screen gui = mc.gui.screen();
 
         // Assemble the tooltip components for showing primal affinities on an item stack
         if (mc.level != null && gui instanceof AbstractContainerScreen && (Services.INPUT.isKeyDown(KeyBindings.VIEW_AFFINITY_KEY) != Services.CONFIG.showAffinities()) && !mc.mouseHandler.isMouseGrabbed() && stack != null && !stack.isEmpty()) {

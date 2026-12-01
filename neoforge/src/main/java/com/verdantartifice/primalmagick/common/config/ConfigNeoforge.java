@@ -75,7 +75,7 @@ public class ConfigNeoforge {
             // Only allow registration once
             throw new IllegalStateException("Primal Magick config spec is already registered!");
         }
-        container.registerConfig(ModConfig.Type.COMMON, ConfigNeoforge.COMMON_CONFIG_SPEC);
+        container.registerConfig(ModConfig.Type.LOCAL, ConfigNeoforge.COMMON_CONFIG_SPEC, "primalmagick-common.toml");
         container.registerConfig(ModConfig.Type.CLIENT, ConfigNeoforge.CLIENT_CONFIG_SPEC);
         IS_REGISTERED = true;
     }

@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.client.gui.screens;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.verdantartifice.primalmagick.client.books.ClientBookHelper;
 import com.verdantartifice.primalmagick.client.gui.widgets.StaticBookPageButton;
 import com.verdantartifice.primalmagick.common.books.BookType;
@@ -24,7 +25,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.HashMap;
 import java.util.List;
@@ -147,11 +147,11 @@ public class StaticBookViewScreen extends Screen {
             return true;
         } else {
             return switch (event.input()) {
-                case GLFW.GLFW_KEY_PAGE_UP -> {
+                case InputConstants.KEY_PAGEUP -> {
                     this.backButton.onPress(event);
                     yield true;
                 }
-                case GLFW.GLFW_KEY_PAGE_DOWN -> {
+                case InputConstants.KEY_PAGEDOWN -> {
                     this.forwardButton.onPress(event);
                     yield true;
                 }

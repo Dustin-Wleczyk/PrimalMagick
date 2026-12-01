@@ -4,8 +4,8 @@ import com.verdantartifice.primalmagick.common.crafting.ShapelessTagRecipe;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.RecipeUnlockedTrigger;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.Registries;
@@ -151,7 +151,7 @@ public class ShapelessTagRecipeBuilder {
     public void build(RecipeOutput output, ResourceKey<Recipe<?>> id) {
         this.validate(id);
         Advancement.Builder advancementBuilder = output.advancement().addCriterion("has_the_recipe", 
-                RecipeUnlockedTrigger.unlocked(id)).rewards(AdvancementRewards.Builder.recipe(id)).requirements(AdvancementRequirements.Strategy.OR);
+                RecipeUnlockedTrigger.unlocked(output.lookup(Registries.RECIPE).getOrThrow(id))).rewards(AdvancementRewards.Builder.recipe(id)).requirements(AdvancementRequirements.Strategy.OR);
         this.criteria.forEach(advancementBuilder::addCriterion);
         ShapelessTagRecipe recipe = new ShapelessTagRecipe(
                 new Recipe.CommonInfo(this.showNotification),

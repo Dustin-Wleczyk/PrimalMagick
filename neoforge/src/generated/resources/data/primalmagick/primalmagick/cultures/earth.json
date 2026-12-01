@@ -1,15 +1,5 @@
 {
-  "accentBlockState": {
-    "Name": "primalmagick:stained_skyglass_green",
-    "Properties": {
-      "down": "false",
-      "east": "false",
-      "north": "false",
-      "south": "false",
-      "up": "false",
-      "west": "false"
-    }
-  },
+  "accentBlockState": "primalmagick:stained_skyglass_green",
   "hiddenLootTable": "primalmagick:gameplay/library/hidden",
   "languageId": "primalmagick:earth",
   "shelfLootTable": "primalmagick:gameplay/library/earth",

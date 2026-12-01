@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:iron_ingot_from_grit_smelting"
+        "recipes": "primalmagick:iron_ingot_from_grit_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

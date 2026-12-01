@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.damagesource.DamageSourcesPM;
 import com.verdantartifice.primalmagick.common.rituals.IRitualPropBlock;
@@ -40,8 +39,6 @@ import java.awt.Color;
  * @author Daedalus4096
  */
 public class BloodletterBlock extends BaseEntityBlock implements IRitualPropBlock {
-    public static final MapCodec<BloodletterBlock> CODEC = simpleCodec(BloodletterBlock::new);
-    
     public static final BooleanProperty FILLED = BooleanProperty.create("filled");
     protected static final VoxelShape SHAPE = VoxelShapeUtils.fromModel(ResourceUtils.loc("block/bloodletter"));
     
@@ -144,9 +141,4 @@ public class BloodletterBlock extends BaseEntityBlock implements IRitualPropBloc
         return new BloodletterTileEntity(pos, state);
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

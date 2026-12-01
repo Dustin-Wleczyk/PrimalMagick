@@ -79,8 +79,8 @@ public class SanguineCrucibleTER implements BlockEntityRenderer<SanguineCrucible
         // Render the fluid layer of the crucible
         poseStack.pushPose();
         poseStack.translate(0.0D, renderState.fluidHeight, 0.0D);
-        poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
-        submitNodeCollector.submitCustomGeometry(poseStack, Sheets.cutoutBlockSheet(), (pose, vertexConsumer) -> {
+        poseStack.rotate(Axis.XP.rotationDegrees(90.0F));
+        submitNodeCollector.submitCustomGeometry(poseStack, Sheets.cutoutBlockItemSheet(), (pose, vertexConsumer) -> {
             vertexConsumer.addVertex(pose, 0, 1, 0.0F).setColor(R, G, B, 1.0F).setUv(sprite.getU0(), sprite.getV1()).setUv1(0, 0).setUv2(0, 240).setNormal(1, 0, 0).setLight(renderState.lightCoords);
             vertexConsumer.addVertex(pose, 1, 1, 0.0F).setColor(R, G, B, 1.0F).setUv(sprite.getU1(), sprite.getV1()).setUv1(0, 0).setUv2(0, 240).setNormal(1, 0, 0).setLight(renderState.lightCoords);
             vertexConsumer.addVertex(pose, 1, 0, 0.0F).setColor(R, G, B, 1.0F).setUv(sprite.getU1(), sprite.getV0()).setUv1(0, 0).setUv2(0, 240).setNormal(1, 0, 0).setLight(renderState.lightCoords);

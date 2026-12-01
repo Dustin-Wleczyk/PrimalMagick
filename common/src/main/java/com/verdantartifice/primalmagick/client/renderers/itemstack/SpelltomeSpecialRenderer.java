@@ -55,7 +55,13 @@ public class SpelltomeSpecialRenderer implements SpecialModelRenderer<DeviceTier
             boolean hasFoil,
             int outlineColor) {
         submitNodeCollector.submitModel(
-                this.model, this.state, poseStack, this.model.renderType(getTextureLocation(tier)), lightCoords, overlayCoords, outlineColor, null
+                this.model,
+                this.state,
+                poseStack,
+                this.model.renderType(getTextureLocation(tier)),
+                lightCoords,
+                overlayCoords,
+                outlineColor
         );
     }
 

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:moonwood_pillar"
+        "recipes": "primalmagick:moonwood_pillar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

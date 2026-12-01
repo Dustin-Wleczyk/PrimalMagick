@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:marble_hallowed_slab_from_marble_hallowed_stonecutting"
+        "recipes": "primalmagick:marble_hallowed_slab_from_marble_hallowed_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

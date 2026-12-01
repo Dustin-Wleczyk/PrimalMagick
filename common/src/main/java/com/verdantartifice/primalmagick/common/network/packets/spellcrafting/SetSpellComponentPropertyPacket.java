@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public class SetSpellComponentPropertyPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("set_spell_component_property");
+    public static final CustomPacketPayload.Type<SetSpellComponentPropertyPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SetSpellComponentPropertyPacket> STREAM_CODEC = StreamCodec.ofMember(
             SetSpellComponentPropertyPacket::encode, SetSpellComponentPropertyPacket::decode);
 
@@ -34,8 +35,9 @@ public class SetSpellComponentPropertyPacket implements IMessageToServer {
         this.value = value;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SetSpellComponentPropertyPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SetSpellComponentPropertyPacket message, RegistryFriendlyByteBuf buf) {

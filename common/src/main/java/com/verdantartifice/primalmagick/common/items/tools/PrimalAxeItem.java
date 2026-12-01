@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableMap;
 import com.verdantartifice.primalmagick.common.enchantments.EnchantmentsPM;
 import com.verdantartifice.primalmagick.common.items.IEnchantedByDefault;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -16,9 +15,9 @@ import java.util.Map;
  * 
  * @author Daedalus4096
  */
-public class PrimalAxeItem extends AxeItem implements IEnchantedByDefault {
+public class PrimalAxeItem extends Item implements IEnchantedByDefault {
     public PrimalAxeItem(ToolMaterial material, float attackDamage, float attackSpeed, Item.Properties builder) {
-        super(material, attackDamage, attackSpeed, builder);
+        super(builder.axe(material, attackDamage, attackSpeed));
     }
 
     @Override

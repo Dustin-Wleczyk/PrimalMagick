@@ -53,6 +53,9 @@ public class SidedInvWrapperPMNeoforge extends WorldlyContainerWrapper implement
         ItemStack retVal;
         try (Transaction tx = Transaction.openRoot()) {
             ItemResource resource = this.getResource(slot);
+            if (resource.isEmpty() || amount <= 0) {
+                return ItemStack.EMPTY;
+            }
             retVal = resource.toStack(this.extract(slot, resource, amount, tx));
             if (!simulate) {
                 tx.commit();
@@ -63,6 +66,9 @@ public class SidedInvWrapperPMNeoforge extends WorldlyContainerWrapper implement
 
     @Override
     public ItemStack extractItem(ItemStack stack, boolean simulate) {
+        if (stack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
         ItemStack retVal;
         try (Transaction tx = Transaction.openRoot()) {
             ItemResource resource = ItemResource.of(stack);
@@ -78,7 +84,8 @@ public class SidedInvWrapperPMNeoforge extends WorldlyContainerWrapper implement
     public boolean transactSlots(boolean simulate, List<SlotOperation> slotOperations) {
         boolean success;
         try (Transaction tx = Transaction.openRoot()) {
-            success = slotOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performSlotTransactionOperation(simulate, op, tx)));
+            // Stage every operation so later operations see earlier writes.
+            success = slotOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performSlotTransactionOperation(false, op, tx)));
             if (success && !simulate) {
                 tx.commit();
             }
@@ -104,7 +111,8 @@ public class SidedInvWrapperPMNeoforge extends WorldlyContainerWrapper implement
     public boolean transact(boolean simulate, List<HandlerOperation> handlerOperations) {
         boolean success;
         try (Transaction tx = Transaction.openRoot()) {
-            success = handlerOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performHandlerTransactionOperations(simulate, op, tx)));
+            // Stage every operation so later operations see earlier writes.
+            success = handlerOperations.stream().allMatch(op -> ItemStack.matches(op.stack(), this.performHandlerTransactionOperations(false, op, tx)));
             if (success && !simulate) {
                 tx.commit();
             }

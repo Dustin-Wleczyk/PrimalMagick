@@ -22,6 +22,7 @@ import javax.annotation.Nonnull;
  */
 public class RemovePropMarkerPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("remove_prop_marker");
+    public static final CustomPacketPayload.Type<RemovePropMarkerPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, RemovePropMarkerPacket> STREAM_CODEC = StreamCodec.ofMember(RemovePropMarkerPacket::encode, RemovePropMarkerPacket::decode);
 
     protected final BlockPos pos;
@@ -30,8 +31,9 @@ public class RemovePropMarkerPacket implements IMessageToClient {
         this.pos = pos;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<RemovePropMarkerPacket> type() {
+        return TYPE;
     }
 
     public static void encode(RemovePropMarkerPacket message, RegistryFriendlyByteBuf buf) {

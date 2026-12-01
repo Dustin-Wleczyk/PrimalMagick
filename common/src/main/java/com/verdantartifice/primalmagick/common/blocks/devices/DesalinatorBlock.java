@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.common.tiles.BlockEntityTypesPM;
 import com.verdantartifice.primalmagick.common.tiles.devices.DesalinatorTileEntity;
 import com.verdantartifice.primalmagick.common.util.ResourceUtils;
@@ -44,8 +43,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Daedalus4096
  */
 public class DesalinatorBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<DesalinatorBlock> CODEC = simpleCodec(DesalinatorBlock::new);
-
     protected static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     protected static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     protected static final VoxelShape SHAPE = VoxelShapeUtils.fromModel(ResourceUtils.loc("block/desalinator"));
@@ -54,11 +51,6 @@ public class DesalinatorBlock extends BaseEntityBlock implements SimpleWaterlogg
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
         this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

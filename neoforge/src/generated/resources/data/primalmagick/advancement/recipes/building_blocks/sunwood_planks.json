@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:sunwood_planks"
+        "recipes": "primalmagick:sunwood_planks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

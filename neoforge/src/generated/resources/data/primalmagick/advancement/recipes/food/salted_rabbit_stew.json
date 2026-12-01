@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:salted_rabbit_stew"
+        "recipes": "primalmagick:salted_rabbit_stew"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.items.ItemsPM;
 import com.verdantartifice.primalmagick.common.rituals.IRitualPropBlock;
@@ -40,8 +39,6 @@ import java.awt.Color;
  * @author Daedalus4096
  */
 public class IncenseBrazierBlock extends BaseEntityBlock implements IRitualPropBlock {
-    public static final MapCodec<IncenseBrazierBlock> CODEC = simpleCodec(IncenseBrazierBlock::new);
-    
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     protected static final VoxelShape SHAPE = VoxelShapeUtils.fromModel(ResourceUtils.loc("block/incense_brazier"));
 
@@ -157,9 +154,4 @@ public class IncenseBrazierBlock extends BaseEntityBlock implements IRitualPropB
         return 5.0F;
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

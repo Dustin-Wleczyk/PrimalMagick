@@ -2,7 +2,6 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:loot_table",
@@ -24,7 +23,7 @@
           "weight": 20
         }
       ],
-      "rolls": 6.0
+      "rolls": 6
     }
   ],
   "random_sequence": "primalmagick:gameplay/library/forbidden"

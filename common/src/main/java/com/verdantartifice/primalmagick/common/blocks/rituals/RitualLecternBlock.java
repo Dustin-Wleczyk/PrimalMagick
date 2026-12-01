@@ -1,7 +1,7 @@
 package com.verdantartifice.primalmagick.common.blocks.rituals;
 
+import net.minecraft.util.Prediction;
 import com.google.common.collect.Maps;
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.FxDispatcher;
 import com.verdantartifice.primalmagick.common.network.PacketHandler;
 import com.verdantartifice.primalmagick.common.network.packets.misc.OpenEnchantedBookScreenPacket;
@@ -57,8 +57,6 @@ import java.util.Map;
  * @author Daedalus4096
  */
 public class RitualLecternBlock extends BaseEntityBlock implements IRitualPropBlock {
-    public static final MapCodec<RitualLecternBlock> CODEC = simpleCodec(RitualLecternBlock::new);
-    
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty HAS_BOOK = BlockStateProperties.HAS_BOOK;
 
@@ -160,7 +158,7 @@ public class RitualLecternBlock extends BaseEntityBlock implements IRitualPropBl
                         ItemStack stack = bookStack.copy();
                         lecternTile.removeItem();
                         if (!player.getInventory().add(stack)) {
-                            player.drop(stack, false);
+                            player.drop(stack, false, Prediction.SERVER_ONLY);
                         }
                         player.getInventory().setChanged();
                         worldIn.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
@@ -193,7 +191,7 @@ public class RitualLecternBlock extends BaseEntityBlock implements IRitualPropBl
                         ItemStack stack = bookStack.copy();
                         lecternTile.removeItem();
                         if (!pPlayer.getInventory().add(stack)) {
-                            pPlayer.drop(stack, false);
+                            pPlayer.drop(stack, false, Prediction.SERVER_ONLY);
                         }
                         pPlayer.getInventory().setChanged();
                         pLevel.playSound(null, pPos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4F, 1.0F);
@@ -261,9 +259,4 @@ public class RitualLecternBlock extends BaseEntityBlock implements IRitualPropBl
         level.updateNeighbourForOutputSignal(pos, state.getBlock());
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

@@ -10,10 +10,8 @@ import com.verdantartifice.primalmagick.common.research.keys.ResearchEntryKey;
 import com.verdantartifice.primalmagick.common.research.keys.RuneEnchantmentKey;
 import com.verdantartifice.primalmagick.common.research.keys.StackCraftedKey;
 import com.verdantartifice.primalmagick.common.research.keys.TagCraftedKey;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -41,10 +40,10 @@ public class ResearchCompletedTrigger extends SimpleCriterionTrigger<ResearchCom
         this.trigger(player, triggerInstance -> triggerInstance.matches(completedKey));
     }
     
-    public static record TriggerInstance(Optional<ContextAwarePredicate> player, AbstractResearchKey<?> researchKey) implements SimpleCriterionTrigger.SimpleInstance {
+    public static record TriggerInstance(Optional<Holder<LootItemCondition>> player, AbstractResearchKey<?> researchKey) implements SimpleCriterionTrigger.SimpleInstance {
         public static Codec<ResearchCompletedTrigger.TriggerInstance> codec() {
             return RecordCodecBuilder.create(instance -> instance.group(
-                    EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(ResearchCompletedTrigger.TriggerInstance::player), 
+                    LootItemCondition.CODEC.optionalFieldOf("player").forGetter(ResearchCompletedTrigger.TriggerInstance::player),
                     AbstractResearchKey.dispatchCodec().fieldOf("researchKey").forGetter(ResearchCompletedTrigger.TriggerInstance::researchKey)
                 ).apply(instance, ResearchCompletedTrigger.TriggerInstance::new));
         }
@@ -85,7 +84,7 @@ public class ResearchCompletedTrigger extends SimpleCriterionTrigger<ResearchCom
             return this.researchKey.equals(completedKey);
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
            return this.player;
         }
     }

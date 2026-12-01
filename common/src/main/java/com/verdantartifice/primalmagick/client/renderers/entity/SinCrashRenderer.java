@@ -64,18 +64,18 @@ public class SinCrashRenderer extends EntityRenderer<SinCrashEntity, SpellProjec
         int glowColor = ARGB.color(ARGB.as8BitChannel(0.5F), state.color);
         poseStack.pushPose();
         poseStack.translate(0.0D, 0.15D, 0.0D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.sin(ticks * 0.1F) * 180.0F)); // Spin the projectile like a shulker bullet
-        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.cos(ticks * 0.1F) * 180.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(ticks * 0.15F) * 360.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(Mth.sin(ticks * 0.1F) * 180.0F)); // Spin the projectile like a shulker bullet
+        poseStack.rotate(Axis.XP.rotationDegrees(Mth.cos(ticks * 0.1F) * 180.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(Mth.sin(ticks * 0.15F) * 360.0F));
         poseStack.scale(-0.5F, -0.5F, 0.5F);
         this.model.setupAnim(state);
 
         // Render the core of the projectile
-        submitNodeCollector.submitModel(this.model, state, poseStack, this.model.renderType(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, coreColor, null, state.outlineColor, null);
+        submitNodeCollector.submitModel(this.model, state, poseStack, this.model.renderType(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, coreColor, null, state.outlineColor);
 
         // Render the transparent glow of the mine
         poseStack.scale(1.5F, 1.5F, 1.5F);
-        submitNodeCollector.submitModel(this.model, state, poseStack, TRANSLUCENT_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, glowColor, null, state.outlineColor, null);
+        submitNodeCollector.submitModel(this.model, state, poseStack, TRANSLUCENT_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, glowColor, null, state.outlineColor);
 
         poseStack.popPose();
         super.submit(state, poseStack, submitNodeCollector, camera);

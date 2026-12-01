@@ -1,6 +1,5 @@
 package com.verdantartifice.primalmagick.common.blocks.devices;
 
-import com.mojang.serialization.MapCodec;
 import com.verdantartifice.primalmagick.client.fx.particles.ParticleTypesPM;
 import com.verdantartifice.primalmagick.common.sources.Sources;
 import net.minecraft.core.BlockPos;
@@ -20,8 +19,6 @@ import org.jetbrains.annotations.NotNull;
  * @author Daedalus4096
  */
 public class VoidTurbineBlock extends AbstractWindGeneratorBlock {
-    public static final MapCodec<VoidTurbineBlock> CODEC = simpleCodec(VoidTurbineBlock::new);
-    
     public VoidTurbineBlock(Block.Properties properties) {
         super(properties);
     }
@@ -65,9 +62,4 @@ public class VoidTurbineBlock extends AbstractWindGeneratorBlock {
         return startPoint.add(new Vec3(facing.step()).scale(lineOfSightPower));
     }
 
-    @Override
-    @NotNull
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

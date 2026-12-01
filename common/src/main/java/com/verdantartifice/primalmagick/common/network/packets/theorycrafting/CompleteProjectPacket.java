@@ -29,6 +29,7 @@ import net.minecraft.util.RandomSource;
  */
 public class CompleteProjectPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("complete_project");
+    public static final CustomPacketPayload.Type<CompleteProjectPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, CompleteProjectPacket> STREAM_CODEC = StreamCodec.ofMember(CompleteProjectPacket::encode, CompleteProjectPacket::decode);
 
     protected final int windowId;
@@ -37,8 +38,9 @@ public class CompleteProjectPacket implements IMessageToServer {
         this.windowId = windowId;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<CompleteProjectPacket> type() {
+        return TYPE;
     }
 
     public static void encode(CompleteProjectPacket message, RegistryFriendlyByteBuf buf) {

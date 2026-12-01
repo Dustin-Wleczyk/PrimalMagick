@@ -17,12 +17,14 @@ import net.minecraft.resources.Identifier;
  */
 public class OpenGrimoireScreenPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("open_grimoire_screen");
+    public static final CustomPacketPayload.Type<OpenGrimoireScreenPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, OpenGrimoireScreenPacket> STREAM_CODEC = StreamCodec.ofMember(OpenGrimoireScreenPacket::encode, OpenGrimoireScreenPacket::decode);
 
     public OpenGrimoireScreenPacket() {}
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<OpenGrimoireScreenPacket> type() {
+        return TYPE;
     }
 
     public static void encode(OpenGrimoireScreenPacket message, RegistryFriendlyByteBuf buf) {

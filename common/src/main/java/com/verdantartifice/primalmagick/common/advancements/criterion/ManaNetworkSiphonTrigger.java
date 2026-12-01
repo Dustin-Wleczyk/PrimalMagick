@@ -2,11 +2,11 @@ package com.verdantartifice.primalmagick.common.advancements.criterion;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -26,9 +26,9 @@ public class ManaNetworkSiphonTrigger extends SimpleCriterionTrigger<ManaNetwork
         this.trigger(player, triggerInstance -> triggerInstance.matches(value));
     }
 
-    public record TriggerInstance(Optional<ContextAwarePredicate> player, int threshold) implements SimpleCriterionTrigger.SimpleInstance {
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, int threshold) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<ManaNetworkSiphonTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(ManaNetworkSiphonTrigger.TriggerInstance::player),
+                LootItemCondition.CODEC.optionalFieldOf("player").forGetter(ManaNetworkSiphonTrigger.TriggerInstance::player),
                 Codec.INT.fieldOf("threshold").forGetter(ManaNetworkSiphonTrigger.TriggerInstance::threshold)
         ).apply(instance, ManaNetworkSiphonTrigger.TriggerInstance::new));
 
@@ -40,7 +40,7 @@ public class ManaNetworkSiphonTrigger extends SimpleCriterionTrigger<ManaNetwork
             return value >= this.threshold;
         }
 
-        public Optional<ContextAwarePredicate> player() {
+        public Optional<Holder<LootItemCondition>> player() {
             return this.player;
         }
     }

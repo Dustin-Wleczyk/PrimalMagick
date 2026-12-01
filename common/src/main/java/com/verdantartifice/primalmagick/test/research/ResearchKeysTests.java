@@ -19,7 +19,7 @@ import com.verdantartifice.primalmagick.test.AbstractBaseTest;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityReference;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -67,9 +67,9 @@ public class ResearchKeysTests extends AbstractBaseTest {
     
     public static void entity_scan(GameTestHelper helper) {
         var player = makeMockServerPlayer(helper);
-        var key = new EntityScanKey(EntityType.BAT);
+        var key = new EntityScanKey(EntityTypes.BAT);
         assertFalse(helper, key.isKnownBy(player), "Baseline expectation failed");
-        ResearchManager.setScanned(EntityReference.of(new Bat(EntityType.BAT, player.level())), player);
+        ResearchManager.setScanned(EntityReference.of(new Bat(EntityTypes.BAT, player.level())), player);
         assertTrue(helper, key.isKnownBy(player), "Key not known");
         helper.succeed();
     }

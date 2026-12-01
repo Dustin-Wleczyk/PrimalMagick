@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class SyncResearchFlagsPacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("sync_research_flags");
+    public static final CustomPacketPayload.Type<SyncResearchFlagsPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncResearchFlagsPacket> STREAM_CODEC = StreamCodec.ofMember(SyncResearchFlagsPacket::encode, SyncResearchFlagsPacket::decode);
 
     protected final ResearchEntryKey key;
@@ -48,8 +49,9 @@ public class SyncResearchFlagsPacket implements IMessageToServer {
         this.isRead = isRead;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<SyncResearchFlagsPacket> type() {
+        return TYPE;
     }
 
     public static void encode(SyncResearchFlagsPacket message, RegistryFriendlyByteBuf buf) {

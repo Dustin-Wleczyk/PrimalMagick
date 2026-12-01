@@ -1,5 +1,6 @@
 package com.verdantartifice.primalmagick.common.network.packets.misc;
 
+import net.minecraft.util.Prediction;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceItem;
 import com.verdantartifice.primalmagick.common.items.essence.EssenceType;
 import com.verdantartifice.primalmagick.common.network.packets.IMessageToServer;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  */
 public class WithdrawCaskEssencePacket implements IMessageToServer {
     public static final Identifier CHANNEL = ResourceUtils.loc("withdraw_cask_essence");
+    public static final CustomPacketPayload.Type<WithdrawCaskEssencePacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, WithdrawCaskEssencePacket> STREAM_CODEC = StreamCodec.ofMember(WithdrawCaskEssencePacket::encode, WithdrawCaskEssencePacket::decode);
 
     protected final EssenceType essenceType;
@@ -38,8 +40,9 @@ public class WithdrawCaskEssencePacket implements IMessageToServer {
         this.caskPos = pos;
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<WithdrawCaskEssencePacket> type() {
+        return TYPE;
     }
 
     public static void encode(WithdrawCaskEssencePacket message, RegistryFriendlyByteBuf buf) {
@@ -70,7 +73,7 @@ public class WithdrawCaskEssencePacket implements IMessageToServer {
                     caskTile.setEssenceCount(message.essenceType, message.essenceSource, newCount);
                     ItemStack stack = EssenceItem.getEssence(message.essenceType, message.essenceSource, toRemove);
                     if (!player.getInventory().add(stack)) {
-                        player.drop(stack, false);
+                        player.drop(stack, false, Prediction.SERVER_ONLY);
                     }
                 }
             }

@@ -1,6 +1,5 @@
 {
   "type": "primalmagick:shaped_arcane",
-  "category": "arcane",
   "key": {
     "C": "primalmagick:wand_charger",
     "E": "#c:gems/emerald",

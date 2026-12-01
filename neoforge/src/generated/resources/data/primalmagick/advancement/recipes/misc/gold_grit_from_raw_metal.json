@@ -34,7 +34,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "primalmagick:gold_grit_from_raw_metal"
+        "recipes": "primalmagick:gold_grit_from_raw_metal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

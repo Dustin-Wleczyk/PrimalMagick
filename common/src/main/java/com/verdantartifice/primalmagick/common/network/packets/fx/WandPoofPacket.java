@@ -20,6 +20,7 @@ import javax.annotation.Nonnull;
  */
 public class WandPoofPacket implements IMessageToClient {
     public static final Identifier CHANNEL = ResourceUtils.loc("wand_poof");
+    public static final CustomPacketPayload.Type<WandPoofPacket> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<RegistryFriendlyByteBuf, WandPoofPacket> STREAM_CODEC = StreamCodec.ofMember(WandPoofPacket::encode, WandPoofPacket::decode);
 
     protected final double x;
@@ -42,8 +43,9 @@ public class WandPoofPacket implements IMessageToClient {
         this(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, color, sound, facing);
     }
 
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
+    @Override
+    public CustomPacketPayload.Type<WandPoofPacket> type() {
+        return TYPE;
     }
 
     public static void encode(WandPoofPacket message, RegistryFriendlyByteBuf buf) {
